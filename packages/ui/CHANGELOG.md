@@ -1,5 +1,11 @@
 # @williange/ui
 
+## 0.2.1
+
+### Patch Changes
+
+- Corrige overflow, sobreposição e cortes dos componentes em telas estreitas; melhora navegação, listas, cartões, progresso e gráficos.
+
 ## 0.2.0
 
 ### Minor Changes
