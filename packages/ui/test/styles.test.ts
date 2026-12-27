@@ -27,4 +27,20 @@ describe('styles.css', () => {
     expect(css.trim().startsWith('@layer theme, base, ds-ui, components, utilities;')).toBe(true);
     expect(css).toMatch(/@layer ds-ui \{/);
   });
+
+  it('media query e @container só usam os breakpoints dos tokens (em rem)', async () => {
+    const { breakpoints } = await import('@williange/tokens');
+    const allowed = new Set(Object.values(breakpoints as Record<string, number>).map((px) => `${px / 16}rem`));
+    const used = [...css.matchAll(/@(?:media|container)[^{]*?\(\s*(?:width|min-width|max-width)\s*(?:<|>|<=|>=|:)\s*([\d.]+[a-z]+)/g)].map((m) => m[1]);
+    expect(used.length).toBeGreaterThan(5);
+    expect(used.filter((u) => !allowed.has(u))).toEqual([]);
+    expect(css).not.toMatch(/@media[^{]*\d+px/);
+  });
+
+  it('tela de toque: controles compactos sobem pra 44px', () => {
+    const coarse = css.slice(css.indexOf('@media (pointer: coarse)'));
+    for (const sel of ['.ui-btn--sm', '.ui-icon-btn', '.ui-toggle-group--sm .ui-toggle', '.ui-select__item', '.ui-slider__thumb::before']) expect(coarse).toContain(sel);
+    expect(coarse).toMatch(/font-size: max\(1rem, var\(--ds-type-body-size\)\)/);
+  });
 });
+

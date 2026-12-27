@@ -3,6 +3,7 @@ import * as SL from '@radix-ui/react-slider';
 import * as TG from '@radix-ui/react-toggle-group';
 import { forwardRef, useEffect, useId, useRef, useState, type ChangeEvent, type ReactNode, type TextareaHTMLAttributes } from 'react';
 import { cn } from '../lib/cn';
+import { useScrollEdges } from '../lib/responsive';
 import { formatCentsInput, parseBRL } from '../lib/money';
 import { CheckIcon, FileIcon, UploadIcon, XIcon } from '../lib/icons';
 import { Checkbox } from './Checkbox';
@@ -226,12 +227,14 @@ export function ToggleGroup(props: ToggleGroupProps) {
       ))}
     </>
   );
-  const cls = cn('ui-toggle-group', `ui-toggle-group--${variant}`, `ui-toggle-group--${size}`, className);
+  const sc = useScrollEdges<HTMLDivElement>();
+  const seg = variant === 'segmented';
+  const cls = cn('ui-toggle-group', `ui-toggle-group--${variant}`, `ui-toggle-group--${size}`, seg && 'ui-scroll-x', className);
   if (props.type === 'single') {
     const cur = props.value ?? innerS;
     const v = cur === '' && allOption != null ? ALL : cur;
     return (
-      <TG.Root type="single" className={cls} aria-label={props['aria-label']} disabled={disabled} value={v}
+      <TG.Root ref={seg ? sc : undefined} type="single" className={cls} aria-label={props['aria-label']} disabled={disabled} value={v}
         onValueChange={(n) => {
           const next = n === ALL ? '' : n;
           if (n === '' && allOption == null) return; // single sem "Todas": não deixa desmarcar tudo
@@ -245,7 +248,7 @@ export function ToggleGroup(props: ToggleGroupProps) {
   const cur = props.value ?? innerM;
   const v = cur.length === 0 && allOption != null ? [ALL] : cur;
   return (
-    <TG.Root type="multiple" className={cls} aria-label={props['aria-label']} disabled={disabled} value={v}
+    <TG.Root ref={seg ? sc : undefined} type="multiple" className={cls} aria-label={props['aria-label']} disabled={disabled} value={v}
       onValueChange={(n) => {
         const picked = n.includes(ALL) && !v.includes(ALL) ? [] : n.filter((x) => x !== ALL);
         if (props.value === undefined) setInnerM(picked);

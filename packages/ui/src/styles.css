@@ -753,6 +753,14 @@
   /* Tabela larga (sem cartões): primeira coluna presa ao rolar de lado. */
   .ui-table--sticky-first :is(th, td):first-child { position: sticky; left: 0; z-index: 1; background: var(--ds-color-surface); }
 
+  /* ---------- Lista que rola de lado (abas, navegação, botões colados) ---------- */
+  /* useScrollEdges marca data-scroll-start/end; a borda desbota pra mostrar que tem mais pra lá. A aba atual é rolada pra ficar à vista. */
+  .ui-scroll-x { --ui-fade: 32px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-padding-inline: var(--ui-fade); -webkit-overflow-scrolling: touch; }
+  .ui-scroll-x::-webkit-scrollbar { display: none; }
+  .ui-scroll-x[data-scroll-end] { -webkit-mask-image: linear-gradient(to right, currentColor calc(100% - var(--ui-fade)), transparent); mask-image: linear-gradient(to right, currentColor calc(100% - var(--ui-fade)), transparent); }
+  .ui-scroll-x[data-scroll-start] { -webkit-mask-image: linear-gradient(to left, currentColor calc(100% - var(--ui-fade)), transparent); mask-image: linear-gradient(to left, currentColor calc(100% - var(--ui-fade)), transparent); }
+  .ui-scroll-x[data-scroll-start][data-scroll-end] { -webkit-mask-image: linear-gradient(to right, transparent, currentColor var(--ui-fade), currentColor calc(100% - var(--ui-fade)), transparent); mask-image: linear-gradient(to right, transparent, currentColor var(--ui-fade), currentColor calc(100% - var(--ui-fade)), transparent); }
+
   /* ---------- Steps horizontal no celular: rótulo embaixo some, fica só o atual ---------- */
   @media (width < 40rem) {
     .ui-steps--horizontal .ui-steps__item:not([data-state="current"]) .ui-steps__desc { display: none; }

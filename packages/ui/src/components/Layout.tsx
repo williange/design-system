@@ -4,6 +4,7 @@ import { forwardRef, useId, useState, type ComponentPropsWithoutRef, type Elemen
 import { cn } from '../lib/cn';
 import { CheckIcon, ChevronDownIcon, CopyIcon } from '../lib/icons';
 import { Amount } from './Feedback';
+import { useScrollEdges } from '../lib/responsive';
 
 /* ---------------------------------------------------------------- AppHeader / NavBar */
 
@@ -29,9 +30,10 @@ export interface NavBarProps {
 /** Navegação principal entre telas. A atual leva aria-current="page" (e não só cor). */
 export function NavBar({ items, current, linkAs: L = 'a', variant = 'tabs', label = 'Principal', className }: NavBarProps) {
   const isCur = (it: NavItem) => (typeof current === 'function' ? current(it) : current === it.href);
+  const list = useScrollEdges<HTMLUListElement>();
   return (
     <nav aria-label={label} className={cn('ui-nav', `ui-nav--${variant}`, className)}>
-      <ul className="ui-nav__list">
+      <ul className={cn('ui-nav__list', variant !== 'bottom' && 'ui-scroll-x')} ref={list}>
         {items.map((it) => {
           const on = isCur(it);
           return (

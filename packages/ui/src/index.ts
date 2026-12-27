@@ -34,6 +34,9 @@ export { AppHeader, NavBar, Disclosure, Accordion, AccordionItem, TransactionLis
 export { ShareBar, BarList, EditableTable, TicketCard, Countdown, useCountdown, formatClock, daysUntil, SpeechPlayer, ColorModeToggle, useColorMode, colorModeScript,
   type ShareBarProps, type ShareItem, type BarListProps, type BarListItem, type EditableTableProps, type EditableColumn, type TicketCardProps,
   type CountdownProps, type UseCountdown, type SpeechPlayerProps, type ColorMode, type ColorModeToggleProps } from './components/Data';
+// Layout responsivo
+export { Container, Section, Grid, Stack, PageHeader, type ContainerProps, type SectionProps, type GridProps, type StackProps, type PageHeaderProps } from './components/Page';
+export { useMediaQuery, useBreakpoint, useScrollEdges } from './lib/responsive';
 // Utilidades
 export { parseBRL, formatCentsInput } from './lib/money';
 export { cn } from './lib/cn';
