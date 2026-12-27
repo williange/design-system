@@ -186,6 +186,14 @@
         }
       }
     },
+    "on-gradient": {
+      "$value": "{color.somar.petroleo.100}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
     "focus": {
       "$value": "{color.azul.300}",
       "$extensions": {
