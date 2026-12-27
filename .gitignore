@@ -2,3 +2,5 @@ node_modules
 .turbo
 storybook-static
 *.log
+apps/docs/gallery/dist
+packages/ui/dist

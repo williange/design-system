@@ -1,0 +1,105 @@
+import type { ReactNode } from 'react';
+import {
+  Bar, BarChart as RBarChart, CartesianGrid, Cell, Line, LineChart as RLineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
+} from 'recharts';
+import { formatNumber, formatPercent } from '../lib/format';
+import { ChartFrame } from './ChartFrame';
+import { ChartTooltip } from './ChartTooltip';
+import { seriesColor, type ChartColor } from './palette';
+
+export interface Series { key: string; label: string; color?: ChartColor }
+type Row = Record<string, string | number>;
+interface CommonProps {
+  title: ReactNode;
+  description?: ReactNode;
+  height?: number;
+  /** Formata valores no eixo, tooltip e tabela escondida. Padrão: número pt-BR. Use formatBRL pra dinheiro. */
+  format?: (v: number) => string;
+  className?: string;
+}
+export interface CartesianChartProps extends CommonProps {
+  data: Row[];
+  /** Campo do eixo X (ex.: "mes"). */
+  x: string;
+  series: Series[];
+}
+
+const AXIS = { stroke: 'var(--ds-color-line)', tick: { fill: 'var(--ds-color-ink-muted)', fontSize: 12 }, tickLine: false } as const;
+const GRID = { stroke: 'var(--ds-color-line)', strokeDasharray: '3 4', vertical: false } as const;
+const CURSOR = { fill: 'var(--ds-color-surface-raised)' };
+const compact = (format: (v: number) => string) => (v: number) => (Math.abs(v) >= 1000 ? new Intl.NumberFormat('pt-BR', { notation: 'compact', maximumFractionDigits: 1 }).format(v) : format(v));
+const tableOf = (data: Row[], x: string, series: Series[], format: (v: number) => string) => ({
+  columns: [x, ...series.map((s) => s.label)],
+  rows: data.map((d) => [String(d[x]), ...series.map((s) => format(Number(d[s.key])))]),
+});
+
+/** Barras por categoria/período. Ex.: entrada × saída por mês com color 'success' e 'danger'. */
+export function BarChart({ title, description, data, x, series, height, format = formatNumber, className, stacked }: CartesianChartProps & { stacked?: boolean }) {
+  const legend = series.map((s, i) => ({ label: s.label, color: seriesColor(i, s.color) }));
+  return (
+    <ChartFrame title={title} description={description} height={height} legend={legend} table={tableOf(data, x, series, format)} className={className}>
+      <ResponsiveContainer width="100%" height="100%">
+        <RBarChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }} barGap={4}>
+          <CartesianGrid {...GRID} />
+          <XAxis dataKey={x} {...AXIS} />
+          <YAxis {...AXIS} axisLine={false} width={56} tickFormatter={compact(format)} />
+          <Tooltip cursor={CURSOR} content={(p: any) => <ChartTooltip {...p} format={format} />} />
+          {series.map((s, i) => (
+            <Bar key={s.key} dataKey={s.key} name={s.label} fill={seriesColor(i, s.color)} radius={stacked ? 0 : [4, 4, 0, 0]} stackId={stacked ? 'a' : undefined} maxBarSize={40} isAnimationActive={false} />
+          ))}
+        </RBarChart>
+      </ResponsiveContainer>
+    </ChartFrame>
+  );
+}
+
+/** Linha ao longo do tempo (ex.: saldo por mês). */
+export function LineChart({ title, description, data, x, series, height, format = formatNumber, className }: CartesianChartProps) {
+  const legend = series.map((s, i) => ({ label: s.label, color: seriesColor(i, s.color) }));
+  return (
+    <ChartFrame title={title} description={description} height={height} legend={legend} table={tableOf(data, x, series, format)} className={className}>
+      <ResponsiveContainer width="100%" height="100%">
+        <RLineChart data={data} margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
+          <CartesianGrid {...GRID} />
+          <XAxis dataKey={x} {...AXIS} />
+          <YAxis {...AXIS} axisLine={false} width={56} tickFormatter={compact(format)} />
+          <Tooltip cursor={{ stroke: 'var(--ds-color-line)' }} content={(p: any) => <ChartTooltip {...p} format={format} />} />
+          {series.map((s, i) => (
+            <Line key={s.key} type="monotone" dataKey={s.key} name={s.label} stroke={seriesColor(i, s.color)} strokeWidth={2.5}
+              dot={{ r: 3, fill: 'var(--ds-color-surface)', strokeWidth: 2 }} activeDot={{ r: 5 }} isAnimationActive={false} />
+          ))}
+        </RLineChart>
+      </ResponsiveContainer>
+    </ChartFrame>
+  );
+}
+
+export interface DonutChartProps extends CommonProps {
+  data: { name: string; value: number; color?: ChartColor }[];
+  /** Texto no centro (ex.: total). */
+  centerLabel?: ReactNode;
+}
+
+/** Rosca de partes de um total (ex.: gasto por categoria). Até 4 fatias; agrupe o resto em "Outros". */
+export function DonutChart({ title, description, data, height = 220, format = formatNumber, centerLabel, className }: DonutChartProps) {
+  const total = data.reduce((s, d) => s + d.value, 0) || 1;
+  const legend = data.map((d, i) => ({ label: `${d.name} · ${formatPercent(d.value / total).replace('+', '')}`, color: seriesColor(i, d.color) }));
+  return (
+    <ChartFrame
+      title={title} description={description} height={height} legend={legend} className={className}
+      table={{ columns: ['Parte', 'Valor', 'Fatia'], rows: data.map((d) => [d.name, format(d.value), formatPercent(d.value / total).replace('+', '')]) }}
+    >
+      <div className="ui-donut">
+        <ResponsiveContainer width="100%" height="100%">
+          <PieChart>
+            <Tooltip content={(p: any) => <ChartTooltip {...p} label="" format={format} />} />
+            <Pie data={data} dataKey="value" nameKey="name" innerRadius="62%" outerRadius="92%" paddingAngle={2} stroke="var(--ds-color-surface)" strokeWidth={2} isAnimationActive={false}>
+              {data.map((d, i) => <Cell key={d.name} fill={seriesColor(i, d.color)} />)}
+            </Pie>
+          </PieChart>
+        </ResponsiveContainer>
+        {centerLabel && <div className="ui-donut__center">{centerLabel}</div>}
+      </div>
+    </ChartFrame>
+  );
+}

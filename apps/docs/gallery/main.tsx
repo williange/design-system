@@ -1,0 +1,88 @@
+// Prévia estática das histórias do Storybook numa página só (sem iframes), pra publicar como artefato.
+// Gera com: pnpm --filter @williange/docs gallery
+import '@williange/tokens/css/all.css';
+import '@williange/ui/styles.css';
+import '../src/docs.css';
+import './gallery.css';
+import { themeNames, type ThemeName } from '@williange/tokens';
+import { ToastProvider, TooltipProvider } from '@williange/ui';
+import { useEffect, useState, type ReactNode } from 'react';
+import { createRoot } from 'react-dom/client';
+import * as Base from '../src/Base.stories';
+import * as Estrutura from '../src/Estrutura.stories';
+import * as Padroes from '../src/Padroes.stories';
+import * as Temas from '../src/Temas.stories';
+import * as Fundamentos from '../src/Fundamentos.stories';
+
+type Mod = Record<string, any>;
+const GROUPS: { title: string; mod: Mod }[] = [
+  { title: 'Base', mod: Base }, { title: 'Estrutura', mod: Estrutura }, { title: 'Padrões dos apps', mod: Padroes },
+  { title: 'Temas lado a lado', mod: Temas }, { title: 'Fundamentos (tokens)', mod: Fundamentos },
+];
+const slug = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const STORIES = GROUPS.flatMap((g) => Object.entries(g.mod).filter(([k, v]) => k !== 'default' && v && typeof v.render === 'function')
+  .map(([k, v]) => ({ group: g.title, name: (v.name as string) ?? k, id: slug(g.title + '-' + ((v.name as string) ?? k)), render: v.render })));
+const LABEL: Record<ThemeName, string> = { somar: 'Somar', pista: 'Pista', prateleira: 'Prateleira' };
+
+type St = { app: ThemeName; mode: 'light' | 'dark' };
+function load(): St {
+  try { const s = JSON.parse(localStorage.getItem('ds-gallery') || '{}'); return { app: themeNames.includes(s.app) ? s.app : 'somar', mode: s.mode === 'dark' ? 'dark' : 'light' }; }
+  catch { return { app: 'somar', mode: 'light' }; }
+}
+
+function Story({ render, app, mode }: { render: any; app: string; mode: string }) {
+  return <>{render({}, { globals: { app, mode } })}</>;
+}
+
+function App() {
+  const [st, setSt] = useState<St>(load);
+  useEffect(() => {
+    document.documentElement.dataset.app = st.app;
+    document.documentElement.dataset.theme = st.mode;
+    try { localStorage.setItem('ds-gallery', JSON.stringify(st)); } catch {}
+  }, [st]);
+  const seg = (items: [string, ReactNode][], cur: string, on: (v: string) => void, label: string) => (
+    <div className="g-seg" role="group" aria-label={label}>
+      {items.map(([v, l]) => <button key={v} aria-pressed={cur === v} onClick={() => on(v)}>{l}</button>)}
+    </div>
+  );
+  let lastGroup = '';
+  return (
+    <TooltipProvider>
+      <ToastProvider>
+        <header className="g-bar">
+          <strong className="g-brand">@williange/ui</strong>
+          {seg(themeNames.map((t) => [t, LABEL[t]]), st.app, (v) => setSt((s) => ({ ...s, app: v as ThemeName })), 'App')}
+          {seg([['light', 'Claro'], ['dark', 'Escuro']], st.mode, (v) => setSt((s) => ({ ...s, mode: v as 'light' | 'dark' })), 'Modo')}
+        </header>
+        <nav className="g-nav scroll" aria-label="Seções">
+          {GROUPS.map((g) => <a key={g.title} href={'#' + STORIES.find((s) => s.group === g.title)!.id}>{g.title}</a>)}
+        </nav>
+        <main className="g-main">
+          <section className="g-intro">
+            <h1>Componentes dos apps, um tema por app</h1>
+            <p>Os mesmos componentes React (Radix) no Somar, no Pista e no Prateleira. Nenhuma cor fixa: tudo lê os tokens <code>--ds-color-*</code>. Troque o app e o modo no topo. Valores de exemplo.</p>
+            <ul className="g-figs">
+              <li><b>15</b><span>componentes</span></li><li><b>3 × 2</b><span>temas × modos</span></li><li><b>30</b><span>testes, com axe</span></li><li><b>0</b><span>cores fixas no CSS</span></li>
+            </ul>
+          </section>
+          {STORIES.map((s) => {
+            const head = s.group !== lastGroup ? <h2 className="g-group">{(lastGroup = s.group)}</h2> : null;
+            return (
+              <div key={s.id}>
+                {head}
+                <section id={s.id} className="g-story" aria-label={s.name}>
+                  <p className="g-name">{s.name}</p>
+                  <div className="ds-canvas g-canvas" data-app={st.app} data-theme={st.mode}><Story render={s.render} app={st.app} mode={st.mode} /></div>
+                </section>
+              </div>
+            );
+          })}
+        </main>
+        <footer className="g-foot">Gerado das histórias do Storybook de @williange/ui 0.1.0. Prévia privada; nada publicado em registro de pacotes.</footer>
+      </ToastProvider>
+    </TooltipProvider>
+  );
+}
+
+createRoot(document.getElementById('root')!).render(<App />);

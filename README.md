@@ -1,11 +1,14 @@
 # Design system dos apps (`@williange`)
 
-Uma base de tokens com **um tema por app**, cada um em claro e escuro. Componentes (Radix) vêm na próxima etapa.
+Uma base de tokens com **um tema por app**, cada um em claro e escuro, e os componentes React (Radix) em cima dela.
 
 | Pacote | O que é |
 |---|---|
 | `packages/tokens` → `@williange/tokens` | Fonte DTCG em `src/`, build com Style Dictionary 5. Gera CSS vars, tema Tailwind v4, preset Tailwind v3, objeto TS (web e React Native), JSON |
+| `packages/ui` → `@williange/ui` | Componentes React (Radix) estilizados só pelos tokens. Ver `packages/ui/README.md` |
 | `apps/docs` → `@williange/docs` | Storybook 11 com troca de app e modo + prévia estática de um arquivo (`preview/index.html`) |
+
+**Levar pra um app:** veja [`docs/USO-NOS-APPS.md`](docs/USO-NOS-APPS.md) (instalação pelo GitHub Packages, CSS do tema, Tailwind e o trecho pro CLAUDE.md do app).
 
 ## Temas
 
@@ -58,7 +61,7 @@ Escuro: segue o sistema; `data-theme="dark"` ou `"light"` no `<html>` força. Va
 | `pnpm rename-scope @novo` | Troca o escopo em todo o repo |
 | `pnpm changeset` | Registra mudança de versão |
 
-## Ainda não feito (espera seu sim)
+## Publicação
 
-- Enviar pro repo privado `williange/design-system` (o Willian cria) e publicar no GitHub Packages. O escopo já é `@williange`, que o GitHub Packages exige (escopo = dono da conta).
-- Trocar os apps pra consumir o pacote.
+- O workflow `Release` publica no GitHub Packages (privado) a cada push na `main` as versões que ainda não estão no registro. Mudança nova entra com `pnpm changeset`, e o workflow abre o PR de versão.
+- A troca de cada app pro design system fica com o repo do app (guia em `docs/USO-NOS-APPS.md`).

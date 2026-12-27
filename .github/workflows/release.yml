@@ -1,0 +1,35 @@
+# Publica @williange/tokens e @williange/ui no GitHub Packages (privado) a cada push na main.
+# Com arquivos em .changeset/: abre o PR "Versão dos pacotes" que sobe as versões.
+# Sem changeset pendente: publica as versões que ainda não estão no registro (as já publicadas são puladas).
+name: Release
+on:
+  push:
+    branches: [main]
+concurrency: release-${{ github.ref }}
+permissions:
+  contents: write
+  pull-requests: write
+  packages: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://npm.pkg.github.com
+          scope: '@williange'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - uses: changesets/action@v1
+        with:
+          publish: pnpm release
+          version: pnpm changeset version
+          title: 'chore: versão dos pacotes'
+          commit: 'chore: versão dos pacotes'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
