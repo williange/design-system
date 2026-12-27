@@ -48,12 +48,12 @@ export function BarChart({ title, description, data, x, series, height, format =
   return (
     <ChartFrame title={title} description={description ?? (reference ? `Linha: ${reference.label}` : undefined)} height={height} legend={legend} table={tableOf(data, x, series, format)} className={className}>
       <ResponsiveContainer width="100%" height="100%">
-        <RBarChart data={data} layout={horiz ? 'vertical' : 'horizontal'} margin={{ top: 8, right: horiz ? 24 : 8, bottom: 0, left: 0 }} barGap={4}>
+        <RBarChart data={data} layout={horiz ? 'vertical' : 'horizontal'} margin={{ top: horiz && reference ? 24 : 8, right: horiz ? 24 : 8, bottom: 0, left: 0 }} barGap={4}>
           <CartesianGrid {...GRID} vertical={horiz} horizontal={!horiz} />
           {horiz ? (
             <>
               <XAxis type="number" {...AXIS} tickFormatter={compact(format)} />
-              <YAxis type="category" dataKey={x} {...AXIS} axisLine={false} width={96} />
+              <YAxis type="category" dataKey={x} {...AXIS} axisLine={false} width={112} />
             </>
           ) : (
             <>
@@ -67,7 +67,7 @@ export function BarChart({ title, description, data, x, series, height, format =
           ))}
           {reference && (
             <ReferenceLine {...(horiz ? { x: reference.value } : { y: reference.value })} stroke="var(--ds-color-ink)" strokeWidth={2} strokeDasharray="6 4"
-              label={{ value: reference.label, position: horiz ? 'top' : 'insideTopRight', fill: 'var(--ds-color-ink)', fontSize: 12 }} ifOverflow="extendDomain" />
+              label={{ value: reference.label, position: horiz ? 'top' : 'insideBottomRight', fill: 'var(--ds-color-ink)', fontSize: 12 }} ifOverflow="extendDomain" />
           )}
         </RBarChart>
       </ResponsiveContainer>

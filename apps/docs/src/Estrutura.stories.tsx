@@ -10,7 +10,7 @@ export default meta;
 export const Cartoes: StoryObj = {
   name: 'Card',
   render: () => (
-    <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))' }}>
+    <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))' }}>
       <Card>
         <CardHeader><CardTitle>Orçamento de dezembro</CardTitle><CardDescription>Atualizado hoje às 8h23</CardDescription></CardHeader>
         <CardContent>Faltam R$ 1.164,90 pro limite do mês.</CardContent>

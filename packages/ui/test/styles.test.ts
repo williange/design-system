@@ -27,4 +27,20 @@ describe('styles.css', () => {
     expect(css.trim().startsWith('@layer theme, base, ds-ui, components, utilities;')).toBe(true);
     expect(css).toMatch(/@layer ds-ui \{/);
   });
+
+  it('mantém proteções contra sobreposição e corte em telas estreitas', () => {
+    expect(css).toMatch(/\.ui-table-wrap\s*\{[^}]*position:\s*relative/);
+    expect(css).toMatch(/\.ui-nav__list\s*>\s*li\s*\{[^}]*flex:\s*none/);
+    expect(css).toMatch(/\.ui-progress__top\s*\{[^}]*flex-wrap:\s*wrap/);
+    expect(css).toMatch(/\.ui-progress__over\s*\{[^}]*white-space:\s*nowrap/);
+    expect(css).toMatch(/\.ui-ticket__top\s*\{[^}]*flex-wrap:\s*wrap/);
+    expect(css).toMatch(/\.ui-ticket__tag\s*\{[^}]*flex:\s*none/);
+    expect(css).toMatch(/\.ui-ticket__dash\s*\{[^}]*min-width:/);
+    expect(css).toMatch(/\.ui-input-group__addon\s*\{[^}]*flex:\s*none/);
+    expect(css).toMatch(/\.ui-kv__row\s*\{[^}]*flex-wrap:\s*wrap/);
+    expect(css).toMatch(/\.ui-kv--num\s+\.ui-kv__value\s*\{[^}]*white-space:\s*nowrap/);
+    expect(css).toMatch(/\.ui-steps__text\s*\{[^}]*min-width:\s*0/);
+    expect(css).toMatch(/@media\s*\(max-width:\s*480px\)\s*\{[^}]*\.ui-txlist__row/);
+    expect(css).toMatch(/@media\s*\(max-width:\s*480px\)\s*\{[^}]*\.ui-steps--horizontal/);
+  });
 });

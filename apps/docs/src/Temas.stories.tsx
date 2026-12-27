@@ -38,7 +38,7 @@ function Amostra({ app }: { app: ThemeName }) {
 export const Matriz: StoryObj = {
   name: 'Três temas × claro/escuro',
   render: () => (
-    <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', margin: 'calc(-1 * var(--ds-space-8))' }}>
+    <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))', margin: 'calc(-1 * var(--ds-canvas-pad, var(--ds-space-8)))' }}>
       {themeNames.flatMap((app) => (['light', 'dark'] as const).map((mode) => (
         <section key={app + mode} data-app={app} data-theme={mode} className="ds-canvas" style={{ minHeight: 0, padding: 20 }} aria-label={`${LABEL[app]}, ${mode === 'light' ? 'claro' : 'escuro'}`}>
           <h2 className="ds-h2" style={{ marginTop: 0 }}>{LABEL[app]} · {mode === 'light' ? 'claro' : 'escuro'}</h2>
