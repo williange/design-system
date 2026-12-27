@@ -198,6 +198,29 @@ describe('Select com valor vazio (correção 0.3)', () => {
     expect(screen.getByRole('combobox')).toHaveTextContent('Todas');
     expect(hidden().value).toBe('');
   });
+  it('vazio sem opção vazia preserva o placeholder', () => {
+    render(<Select aria-label="Categoria" value="" placeholder="Escolha" options={[{ value: 'mercado', label: 'Mercado' }]} />);
+    expect(screen.getByRole('combobox')).toHaveTextContent('Escolha');
+    expect(screen.getByRole('combobox')).toHaveAttribute('data-placeholder');
+  });
+  it('a opção vazia não colide com um valor legítimo igual ao marcador interno', async () => {
+    const fn = vi.fn();
+    render(<Select aria-label="Categoria" defaultValue="" onValueChange={fn}
+      options={[{ value: '', label: 'Todas' }, { value: '__ds-empty__', label: 'Valor real' }]} />);
+    expect(screen.getByRole('combobox')).toHaveTextContent('Todas');
+    await userEvent.click(screen.getByRole('combobox'));
+    await userEvent.click(await screen.findByRole('option', { name: 'Valor real' }));
+    expect(fn).toHaveBeenLastCalledWith('__ds-empty__');
+    expect(screen.getByRole('combobox')).toHaveTextContent('Valor real');
+  });
+  it('não envia valor desabilitado e associa o input escondido ao formulário externo', () => {
+    const options = [{ value: '', label: 'Todas' }, { value: 'mercado', label: 'Mercado' }];
+    const { container, rerender } = render(<><form id="externo" /><Select form="externo" aria-label="Categoria" name="cat" defaultValue="" options={options} /></>);
+    const formEl = () => container.querySelector('form')!;
+    expect(new FormData(formEl()).get('cat')).toBe('');
+    rerender(<><form id="externo" /><Select form="externo" aria-label="Categoria" name="cat" defaultValue="" options={options} disabled /></>);
+    expect(new FormData(formEl()).has('cat')).toBe(false);
+  });
   it('controlado com "" mostra a opção vazia, não o placeholder', () => {
     render(<Select aria-label="Mês" value="" placeholder="Escolha" options={[{ value: '', label: 'Todos os meses' }, { value: '12', label: 'Dezembro' }]} />);
     expect(screen.getByRole('combobox')).toHaveTextContent('Todos os meses');
