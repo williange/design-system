@@ -1,0 +1,198 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": {
+      "$value": "{color.somar.petroleo.950}"
+    },
+    "surface": {
+      "$value": "{color.somar.petroleo.800}"
+    },
+    "surface-raised": {
+      "$value": "{color.somar.petroleo.750}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "ink": {
+      "$value": "{color.somar.petroleo.100}"
+    },
+    "ink-muted": {
+      "$value": "{color.somar.petroleo.300}"
+    },
+    "line": {
+      "$value": "{color.somar.petroleo.700}"
+    },
+    "primary": {
+      "$value": "{color.somar.coral.400}"
+    },
+    "on-primary": {
+      "$value": "{color.somar.petroleo.950}"
+    },
+    "primary-text": {
+      "$value": "{color.somar.coral.400}"
+    },
+    "accent": {
+      "$value": "{color.somar.roxo.300}"
+    },
+    "on-accent": {
+      "$value": "{color.somar.petroleo.950}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "highlight": {
+      "$value": "{color.somar.coral.900}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "on-highlight": {
+      "$value": "{color.somar.coral.300}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "panel": {
+      "$value": "{color.somar.petroleo.975}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "on-panel": {
+      "$value": "{color.somar.petroleo.100}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "success": {
+      "$value": "{color.somar.verde.300}"
+    },
+    "success-bg": {
+      "$value": "{color.somar.verde.900}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "danger": {
+      "$value": "{color.somar.vermelho.300}"
+    },
+    "danger-bg": {
+      "$value": "{color.somar.vermelho.900}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "on-danger": {
+      "$value": "{color.somar.petroleo.950}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "warning": {
+      "$value": "{color.ambar.300}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "warning-bg": {
+      "$value": "{color.ambar.900}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "info": {
+      "$value": "{color.azul.300}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "info-bg": {
+      "$value": "{color.azul.900}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "neutral": {
+      "$value": "{color.somar.petroleo.300}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "neutral-bg": {
+      "$value": "{color.somar.petroleo.750}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "chart": {
+      "1": {
+        "$value": "{color.azul.300}"
+      },
+      "2": {
+        "$value": "{color.violeta.300}"
+      },
+      "3": {
+        "$value": "{color.ciano.300}"
+      },
+      "4": {
+        "$value": "{color.cinza.400}"
+      }
+    },
+    "gradient": {
+      "start": {
+        "$value": "{color.somar.petroleo.800}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "end": {
+        "$value": "{color.somar.petroleo.950}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      }
+    },
+    "focus": {
+      "$value": "{color.azul.300}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    }
+  }
+}

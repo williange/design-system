@@ -1,0 +1,103 @@
+/* Gerado. Tailwind v3: presets: [require('@wg/tokens/tailwind/preset')] + importar css/<tema>.css. */
+module.exports = {
+  "theme": {
+    "extend": {
+      "colors": {
+        "bg": "var(--ds-color-bg)",
+        "surface": "var(--ds-color-surface)",
+        "surface-raised": "var(--ds-color-surface-raised)",
+        "ink": "var(--ds-color-ink)",
+        "ink-muted": "var(--ds-color-ink-muted)",
+        "line": "var(--ds-color-line)",
+        "primary": "var(--ds-color-primary)",
+        "on-primary": "var(--ds-color-on-primary)",
+        "primary-text": "var(--ds-color-primary-text)",
+        "accent": "var(--ds-color-accent)",
+        "on-accent": "var(--ds-color-on-accent)",
+        "highlight": "var(--ds-color-highlight)",
+        "on-highlight": "var(--ds-color-on-highlight)",
+        "panel": "var(--ds-color-panel)",
+        "on-panel": "var(--ds-color-on-panel)",
+        "success": "var(--ds-color-success)",
+        "success-bg": "var(--ds-color-success-bg)",
+        "danger": "var(--ds-color-danger)",
+        "danger-bg": "var(--ds-color-danger-bg)",
+        "on-danger": "var(--ds-color-on-danger)",
+        "warning": "var(--ds-color-warning)",
+        "warning-bg": "var(--ds-color-warning-bg)",
+        "info": "var(--ds-color-info)",
+        "info-bg": "var(--ds-color-info-bg)",
+        "neutral": "var(--ds-color-neutral)",
+        "neutral-bg": "var(--ds-color-neutral-bg)",
+        "chart-1": "var(--ds-color-chart-1)",
+        "chart-2": "var(--ds-color-chart-2)",
+        "chart-3": "var(--ds-color-chart-3)",
+        "chart-4": "var(--ds-color-chart-4)",
+        "gradient-start": "var(--ds-color-gradient-start)",
+        "gradient-end": "var(--ds-color-gradient-end)",
+        "focus": "var(--ds-color-focus)"
+      },
+      "fontFamily": {
+        "display": "var(--ds-font-display)",
+        "sans": "var(--ds-font-body)",
+        "num": "var(--ds-font-num)"
+      },
+      "borderRadius": {
+        "sm": "var(--ds-radius-sm)",
+        "md": "var(--ds-radius-md)",
+        "lg": "var(--ds-radius-lg)",
+        "xl": "var(--ds-radius-xl)",
+        "pill": "var(--ds-radius-pill)"
+      },
+      "fontSize": {
+        "title": [
+          "var(--ds-type-title-size)",
+          {
+            "lineHeight": "var(--ds-type-title-line)",
+            "fontWeight": "var(--ds-type-title-weight)"
+          }
+        ],
+        "section": [
+          "var(--ds-type-section-size)",
+          {
+            "lineHeight": "var(--ds-type-section-line)",
+            "fontWeight": "var(--ds-type-section-weight)"
+          }
+        ],
+        "body": [
+          "var(--ds-type-body-size)",
+          {
+            "lineHeight": "var(--ds-type-body-line)",
+            "fontWeight": "var(--ds-type-body-weight)"
+          }
+        ],
+        "meta": [
+          "var(--ds-type-meta-size)",
+          {
+            "lineHeight": "var(--ds-type-meta-line)",
+            "fontWeight": "var(--ds-type-meta-weight)"
+          }
+        ],
+        "eyebrow": [
+          "var(--ds-type-eyebrow-size)",
+          {
+            "lineHeight": "var(--ds-type-eyebrow-line)",
+            "fontWeight": "var(--ds-type-eyebrow-weight)"
+          }
+        ]
+      },
+      "spacing": {},
+      "transitionTimingFunction": {
+        "standard": "var(--ds-easing-standard)",
+        "enter": "var(--ds-easing-enter)",
+        "exit": "var(--ds-easing-exit)"
+      },
+      "minHeight": {
+        "touch": "var(--ds-size-touch)"
+      },
+      "minWidth": {
+        "touch": "var(--ds-size-touch)"
+      }
+    }
+  }
+};

@@ -1,0 +1,73 @@
+{
+  "fontFamily": {
+    "$type": "fontFamily",
+    "nunito": {
+      "$value": [
+        "Nunito",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "nunitoSans": {
+      "$value": [
+        "Nunito Sans",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "archivo": {
+      "$value": [
+        "Archivo",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "atkinson": {
+      "$value": [
+        "Atkinson Hyperlegible",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "bricolage": {
+      "$value": [
+        "Bricolage Grotesque",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "inter": {
+      "$value": [
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "mono": {
+      "$value": [
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "monospace"
+      ]
+    }
+  },
+  "fontWeight": {
+    "$type": "fontWeight",
+    "regular": {
+      "$value": 400
+    },
+    "medium": {
+      "$value": 500
+    },
+    "semibold": {
+      "$value": 600
+    },
+    "bold": {
+      "$value": 700
+    },
+    "extrabold": {
+      "$value": 800
+    }
+  }
+}

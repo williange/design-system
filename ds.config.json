@@ -1,0 +1,7 @@
+{
+  "$comment": "Escopo provisório. Para trocar: pnpm rename-scope @novo-escopo",
+  "scope": "@wg",
+  "cssPrefix": "ds",
+  "themes": ["somar", "pista", "prateleira"],
+  "modes": ["light", "dark"]
+}

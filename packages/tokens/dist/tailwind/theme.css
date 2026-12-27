@@ -1,0 +1,75 @@
+/* Gerado por @wg/tokens (scripts/build.mjs). Não edite: mude src/ e rode pnpm build. */
+/* Tailwind v4. Em globals.css:
+   @import "tailwindcss";
+   @import "@wg/tokens/css/<tema>.css";
+   @import "@wg/tokens/tailwind/theme.css";
+   Uso: bg-bg text-ink bg-primary text-on-primary text-success fill-chart-1 font-display rounded-md text-title */
+
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]) *) { @slot; }
+  }
+}
+
+@theme inline {
+  --color-bg: var(--ds-color-bg);
+  --color-surface: var(--ds-color-surface);
+  --color-surface-raised: var(--ds-color-surface-raised);
+  --color-ink: var(--ds-color-ink);
+  --color-ink-muted: var(--ds-color-ink-muted);
+  --color-line: var(--ds-color-line);
+  --color-primary: var(--ds-color-primary);
+  --color-on-primary: var(--ds-color-on-primary);
+  --color-primary-text: var(--ds-color-primary-text);
+  --color-accent: var(--ds-color-accent);
+  --color-on-accent: var(--ds-color-on-accent);
+  --color-highlight: var(--ds-color-highlight);
+  --color-on-highlight: var(--ds-color-on-highlight);
+  --color-panel: var(--ds-color-panel);
+  --color-on-panel: var(--ds-color-on-panel);
+  --color-success: var(--ds-color-success);
+  --color-success-bg: var(--ds-color-success-bg);
+  --color-danger: var(--ds-color-danger);
+  --color-danger-bg: var(--ds-color-danger-bg);
+  --color-on-danger: var(--ds-color-on-danger);
+  --color-warning: var(--ds-color-warning);
+  --color-warning-bg: var(--ds-color-warning-bg);
+  --color-info: var(--ds-color-info);
+  --color-info-bg: var(--ds-color-info-bg);
+  --color-neutral: var(--ds-color-neutral);
+  --color-neutral-bg: var(--ds-color-neutral-bg);
+  --color-chart-1: var(--ds-color-chart-1);
+  --color-chart-2: var(--ds-color-chart-2);
+  --color-chart-3: var(--ds-color-chart-3);
+  --color-chart-4: var(--ds-color-chart-4);
+  --color-gradient-start: var(--ds-color-gradient-start);
+  --color-gradient-end: var(--ds-color-gradient-end);
+  --color-focus: var(--ds-color-focus);
+  --font-display: var(--ds-font-display);
+  --font-sans: var(--ds-font-body);
+  --font-num: var(--ds-font-num);
+  --radius-sm: var(--ds-radius-sm);
+  --radius-md: var(--ds-radius-md);
+  --radius-lg: var(--ds-radius-lg);
+  --radius-xl: var(--ds-radius-xl);
+  --radius-pill: var(--ds-radius-pill);
+  --text-title: var(--ds-type-title-size);
+  --text-title--line-height: var(--ds-type-title-line);
+  --text-title--font-weight: var(--ds-type-title-weight);
+  --text-section: var(--ds-type-section-size);
+  --text-section--line-height: var(--ds-type-section-line);
+  --text-section--font-weight: var(--ds-type-section-weight);
+  --text-body: var(--ds-type-body-size);
+  --text-body--line-height: var(--ds-type-body-line);
+  --text-body--font-weight: var(--ds-type-body-weight);
+  --text-meta: var(--ds-type-meta-size);
+  --text-meta--line-height: var(--ds-type-meta-line);
+  --text-meta--font-weight: var(--ds-type-meta-weight);
+  --text-eyebrow: var(--ds-type-eyebrow-size);
+  --text-eyebrow--line-height: var(--ds-type-eyebrow-line);
+  --text-eyebrow--font-weight: var(--ds-type-eyebrow-weight);
+  --ease-standard: var(--ds-easing-standard);
+  --ease-enter: var(--ds-easing-enter);
+  --ease-exit: var(--ds-easing-exit);
+}

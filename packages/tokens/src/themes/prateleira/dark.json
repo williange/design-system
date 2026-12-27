@@ -1,0 +1,168 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": {
+      "$value": "{color.prateleira.folha.950}"
+    },
+    "surface": {
+      "$value": "{color.prateleira.folha.900}"
+    },
+    "surface-raised": {
+      "$value": "{color.prateleira.folha.850}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "ink": {
+      "$value": "{color.prateleira.folha.75}"
+    },
+    "ink-muted": {
+      "$value": "{color.prateleira.folha.400}"
+    },
+    "line": {
+      "$value": "{color.prateleira.folha.800}"
+    },
+    "primary": {
+      "$value": "{color.prateleira.garrafa.300}"
+    },
+    "on-primary": {
+      "$value": "{color.prateleira.garrafa.950}"
+    },
+    "primary-text": {
+      "$value": "{color.prateleira.garrafa.300}"
+    },
+    "accent": {
+      "$value": "{color.prateleira.garrafa.300}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "on-accent": {
+      "$value": "{color.prateleira.garrafa.950}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "highlight": {
+      "$value": "{color.prateleira.garrafa.900}"
+    },
+    "on-highlight": {
+      "$value": "{color.prateleira.garrafa.300}"
+    },
+    "panel": {
+      "$value": "{color.prateleira.folha.975}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "on-panel": {
+      "$value": "{color.prateleira.folha.75}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "success": {
+      "$value": "{color.prateleira.pedra.300}"
+    },
+    "success-bg": {
+      "$value": "{color.prateleira.pedra.900}"
+    },
+    "danger": {
+      "$value": "{color.prateleira.vermelho.300}"
+    },
+    "danger-bg": {
+      "$value": "{color.prateleira.vermelho.950}"
+    },
+    "on-danger": {
+      "$value": "{color.prateleira.folha.950}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "warning": {
+      "$value": "{color.prateleira.ambar.300}"
+    },
+    "warning-bg": {
+      "$value": "{color.prateleira.ambar.950}"
+    },
+    "info": {
+      "$value": "{color.prateleira.azul.300}"
+    },
+    "info-bg": {
+      "$value": "{color.prateleira.azul.950}"
+    },
+    "neutral": {
+      "$value": "{color.prateleira.pedra.300}"
+    },
+    "neutral-bg": {
+      "$value": "{color.prateleira.pedra.900}"
+    },
+    "chart": {
+      "1": {
+        "$value": "{color.azul.300}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "2": {
+        "$value": "{color.violeta.300}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "3": {
+        "$value": "{color.ciano.300}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "4": {
+        "$value": "{color.cinza.400}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      }
+    },
+    "gradient": {
+      "start": {
+        "$value": "{color.prateleira.garrafa.900}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "end": {
+        "$value": "{color.prateleira.folha.950}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      }
+    },
+    "focus": {
+      "$value": "{color.prateleira.garrafa.300}"
+    }
+  }
+}

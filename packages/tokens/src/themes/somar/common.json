@@ -1,0 +1,191 @@
+{
+  "font": {
+    "$type": "fontFamily",
+    "display": {
+      "$value": "{fontFamily.nunito}"
+    },
+    "body": {
+      "$value": "{fontFamily.nunitoSans}"
+    },
+    "num": {
+      "$value": "{fontFamily.nunitoSans}"
+    }
+  },
+  "weight": {
+    "$type": "fontWeight",
+    "display": {
+      "$value": "{fontWeight.extrabold}"
+    },
+    "body": {
+      "$value": "{fontWeight.regular}"
+    },
+    "strong": {
+      "$value": "{fontWeight.bold}"
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": {
+      "$value": "{radiusScale.12}"
+    },
+    "md": {
+      "$value": "{radiusScale.18}"
+    },
+    "lg": {
+      "$value": "{radiusScale.28}"
+    },
+    "xl": {
+      "$value": "{radiusScale.36}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "pill": {
+      "$value": "{radiusScale.pill}"
+    }
+  },
+  "type": {
+    "title": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{fontSize.28}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "line": {
+        "$type": "dimension",
+        "$value": "{lineHeight.34}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{fontWeight.extrabold}"
+      },
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.display}"
+      }
+    },
+    "section": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{fontSize.18}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "line": {
+        "$type": "dimension",
+        "$value": "{lineHeight.24}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{fontWeight.extrabold}"
+      },
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.display}"
+      }
+    },
+    "body": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{fontSize.16}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "line": {
+        "$type": "dimension",
+        "$value": "{lineHeight.24}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{fontWeight.regular}"
+      },
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.body}"
+      }
+    },
+    "meta": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{fontSize.13}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "line": {
+        "$type": "dimension",
+        "$value": "{lineHeight.18}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{fontWeight.regular}"
+      },
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.body}"
+      }
+    },
+    "eyebrow": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{fontSize.12}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "line": {
+        "$type": "dimension",
+        "$value": "{lineHeight.16}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{fontWeight.bold}"
+      },
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.body}"
+      }
+    }
+  }
+}

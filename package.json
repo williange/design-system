@@ -1,0 +1,23 @@
+{
+  "name": "wg-design-system",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "dev": "turbo run dev",
+    "storybook": "pnpm --filter @wg/docs storybook",
+    "build-storybook": "turbo run build-storybook",
+    "rename-scope": "node scripts/rename-scope.mjs",
+    "changeset": "changeset"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.0",
+    "turbo": "^2.11.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

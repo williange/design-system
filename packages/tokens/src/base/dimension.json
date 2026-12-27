@@ -1,0 +1,174 @@
+{
+  "space": {
+    "0": {
+      "$value": "0px"
+    },
+    "1": {
+      "$value": "4px"
+    },
+    "2": {
+      "$value": "8px"
+    },
+    "3": {
+      "$value": "12px"
+    },
+    "4": {
+      "$value": "16px"
+    },
+    "5": {
+      "$value": "20px"
+    },
+    "6": {
+      "$value": "24px"
+    },
+    "8": {
+      "$value": "32px"
+    },
+    "10": {
+      "$value": "40px"
+    },
+    "12": {
+      "$value": "48px"
+    },
+    "16": {
+      "$value": "64px"
+    },
+    "$type": "dimension"
+  },
+  "size": {
+    "$type": "dimension",
+    "touch": {
+      "$value": "44px",
+      "$description": "Alvo de toque mínimo (WCAG 2.5.8 / Apple HIG)"
+    }
+  },
+  "fontSize": {
+    "11": {
+      "$value": "11px"
+    },
+    "12": {
+      "$value": "12px"
+    },
+    "13": {
+      "$value": "13px"
+    },
+    "14": {
+      "$value": "14px"
+    },
+    "15": {
+      "$value": "15px"
+    },
+    "16": {
+      "$value": "16px"
+    },
+    "17": {
+      "$value": "17px"
+    },
+    "18": {
+      "$value": "18px"
+    },
+    "20": {
+      "$value": "20px"
+    },
+    "22": {
+      "$value": "22px"
+    },
+    "24": {
+      "$value": "24px"
+    },
+    "28": {
+      "$value": "28px"
+    },
+    "32": {
+      "$value": "32px"
+    },
+    "36": {
+      "$value": "36px"
+    },
+    "44": {
+      "$value": "44px"
+    },
+    "$type": "dimension"
+  },
+  "lineHeight": {
+    "14": {
+      "$value": "14px"
+    },
+    "16": {
+      "$value": "16px"
+    },
+    "18": {
+      "$value": "18px"
+    },
+    "20": {
+      "$value": "20px"
+    },
+    "22": {
+      "$value": "22px"
+    },
+    "24": {
+      "$value": "24px"
+    },
+    "26": {
+      "$value": "26px"
+    },
+    "28": {
+      "$value": "28px"
+    },
+    "30": {
+      "$value": "30px"
+    },
+    "34": {
+      "$value": "34px"
+    },
+    "38": {
+      "$value": "38px"
+    },
+    "40": {
+      "$value": "40px"
+    },
+    "48": {
+      "$value": "48px"
+    },
+    "$type": "dimension"
+  },
+  "radiusScale": {
+    "0": {
+      "$value": "0px"
+    },
+    "4": {
+      "$value": "4px"
+    },
+    "6": {
+      "$value": "6px"
+    },
+    "8": {
+      "$value": "8px"
+    },
+    "10": {
+      "$value": "10px"
+    },
+    "12": {
+      "$value": "12px"
+    },
+    "14": {
+      "$value": "14px"
+    },
+    "18": {
+      "$value": "18px"
+    },
+    "22": {
+      "$value": "22px"
+    },
+    "28": {
+      "$value": "28px"
+    },
+    "36": {
+      "$value": "36px"
+    },
+    "$type": "dimension",
+    "pill": {
+      "$value": "999px"
+    }
+  }
+}

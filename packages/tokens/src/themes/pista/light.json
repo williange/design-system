@@ -1,0 +1,178 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": {
+      "$value": "{color.white}"
+    },
+    "surface": {
+      "$value": "{color.pista.grafite.50}"
+    },
+    "surface-raised": {
+      "$value": "{color.white}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "ink": {
+      "$value": "{color.pista.grafite.925}"
+    },
+    "ink-muted": {
+      "$value": "{color.pista.grafite.500}"
+    },
+    "line": {
+      "$value": "{color.pista.grafite.200}"
+    },
+    "primary": {
+      "$value": "{color.pista.grafite.925}"
+    },
+    "on-primary": {
+      "$value": "{color.pista.amarelo.400}"
+    },
+    "primary-text": {
+      "$value": "{color.pista.grafite.925}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "accent": {
+      "$value": "{color.pista.amarelo.400}"
+    },
+    "on-accent": {
+      "$value": "{color.pista.grafite.925}"
+    },
+    "highlight": {
+      "$value": "{color.pista.amarelo.400}"
+    },
+    "on-highlight": {
+      "$value": "{color.pista.grafite.925}"
+    },
+    "panel": {
+      "$value": "{color.pista.grafite.925}"
+    },
+    "on-panel": {
+      "$value": "{color.pista.grafite.75}"
+    },
+    "success": {
+      "$value": "{color.pista.verde.600}"
+    },
+    "success-bg": {
+      "$value": "{color.somar.verde.100}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "danger": {
+      "$value": "{color.pista.vermelho.600}"
+    },
+    "danger-bg": {
+      "$value": "{color.somar.vermelho.100}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "on-danger": {
+      "$value": "{color.white}"
+    },
+    "warning": {
+      "$value": "{color.ambar.700}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "warning-bg": {
+      "$value": "{color.ambar.100}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "info": {
+      "$value": "{color.azul.600}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "info-bg": {
+      "$value": "{color.azul.100}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "neutral": {
+      "$value": "{color.pista.grafite.500}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "neutral-bg": {
+      "$value": "{color.pista.grafite.50}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "chart": {
+      "1": {
+        "$value": "{color.azul.600}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "2": {
+        "$value": "{color.violeta.600}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "3": {
+        "$value": "{color.ciano.600}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "4": {
+        "$value": "{color.cinza.500}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      }
+    },
+    "gradient": {
+      "start": {
+        "$value": "{color.pista.amarelo.400}"
+      },
+      "end": {
+        "$value": "{color.pista.amarelo.500}"
+      }
+    },
+    "focus": {
+      "$value": "{color.pista.grafite.925}"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@wg/docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static --quiet && node scripts/preview.mjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "dependencies": {
+    "@wg/tokens": "workspace:*",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "11.1.0",
+    "storybook": "11.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.1.0"
+  }
+}

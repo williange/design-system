@@ -1,0 +1,198 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": {
+      "$value": "{color.somar.petroleo.50}"
+    },
+    "surface": {
+      "$value": "{color.white}"
+    },
+    "surface-raised": {
+      "$value": "{color.somar.petroleo.100}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "ink": {
+      "$value": "{color.somar.petroleo.900}"
+    },
+    "ink-muted": {
+      "$value": "{color.somar.petroleo.500}"
+    },
+    "line": {
+      "$value": "{color.somar.petroleo.200}"
+    },
+    "primary": {
+      "$value": "{color.somar.coral.500}"
+    },
+    "on-primary": {
+      "$value": "{color.somar.petroleo.900}"
+    },
+    "primary-text": {
+      "$value": "{color.somar.coral.700}"
+    },
+    "accent": {
+      "$value": "{color.somar.roxo.600}"
+    },
+    "on-accent": {
+      "$value": "{color.white}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "highlight": {
+      "$value": "{color.somar.coral.100}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "on-highlight": {
+      "$value": "{color.somar.petroleo.900}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "panel": {
+      "$value": "{color.somar.petroleo.900}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "on-panel": {
+      "$value": "{color.somar.petroleo.100}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "success": {
+      "$value": "{color.somar.verde.700}"
+    },
+    "success-bg": {
+      "$value": "{color.somar.verde.100}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "danger": {
+      "$value": "{color.somar.vermelho.700}"
+    },
+    "danger-bg": {
+      "$value": "{color.somar.vermelho.100}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "on-danger": {
+      "$value": "{color.white}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "warning": {
+      "$value": "{color.ambar.700}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "warning-bg": {
+      "$value": "{color.ambar.100}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "info": {
+      "$value": "{color.azul.600}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "info-bg": {
+      "$value": "{color.azul.100}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "neutral": {
+      "$value": "{color.somar.petroleo.500}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "neutral-bg": {
+      "$value": "{color.somar.petroleo.100}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "chart": {
+      "1": {
+        "$value": "{color.azul.600}"
+      },
+      "2": {
+        "$value": "{color.violeta.600}"
+      },
+      "3": {
+        "$value": "{color.ciano.600}"
+      },
+      "4": {
+        "$value": "{color.cinza.500}"
+      }
+    },
+    "gradient": {
+      "start": {
+        "$value": "{color.somar.petroleo.900}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "end": {
+        "$value": "{color.somar.petroleo.700}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      }
+    },
+    "focus": {
+      "$value": "{color.azul.600}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    }
+  }
+}
