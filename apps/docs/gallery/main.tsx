@@ -69,7 +69,7 @@ function App() {
             <h1>Componentes dos apps, um tema por app</h1>
             <p>Os mesmos componentes React (Radix) no Somar, no Pista e no Prateleira. Nenhuma cor fixa: tudo lê os tokens <code>--ds-color-*</code>. Troque o app e o modo no topo. Valores de exemplo.</p>
             <ul className="g-figs">
-              <li><b>15</b><span>componentes</span></li><li><b>3 × 2</b><span>temas × modos</span></li><li><b>30</b><span>testes, com axe</span></li><li><b>0</b><span>cores fixas no CSS</span></li>
+              <li><b>51</b><span>componentes</span></li><li><b>3 × 2</b><span>temas × modos</span></li><li><b>308</b><span>testes, com axe</span></li><li><b>0</b><span>cores fixas no CSS</span></li>
             </ul>
           </section>
           {STORIES.map((s) => {
@@ -85,7 +85,7 @@ function App() {
             );
           })}
         </main>
-        <footer className="g-foot">Gerado das histórias do Storybook de @williange/ui 0.1.0. Prévia privada; nada publicado em registro de pacotes.</footer>
+        <footer className="g-foot">Gerado das histórias do Storybook de @williange/ui 0.2. Prévia privada.</footer>
       </ToastProvider>
     </TooltipProvider>
   );
