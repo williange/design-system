@@ -58,7 +58,7 @@ test('preset Tailwind v3 aponta pras variáveis', async () => {
 
 test('layout: breakpoints iguais aos do Tailwind (sm a 2xl), containers e clamp fluido', async () => {
   const { breakpoints, containers, media, fluid, themes } = await import(path.join(pkg, 'dist/ts/index.js'));
-  assert.deepEqual(breakpoints, { sm: 640, md: 768, lg: 1024, xl: 1280, '2xl': 1536, '3xl': 1920, '4xl': 2560 });
+  assert.deepEqual(breakpoints, { sm: 640, md: 768, lg: 1024, xl: 1280, '2xl': 1536, '3xl': 1920, '4xl': 2560, '5xl': 3840 });
   assert.equal(containers.content, 1200);
   assert.equal(media.md, '(min-width: 48rem)');
   assert.equal(fluid['space-gutter'].min, 16);
@@ -100,18 +100,26 @@ test('Tailwind v4: breakpoints 3xl/4xl, max-w-content e px-gutter', async () => 
   assert.match(out, /padding-inline: var\(--ds-space-gutter\)/);
 });
 
-test('tela muito larga: degraus em 3xl e 4xl, sem salto na tipografia em 2560px', async () => {
-  const { largeScreen } = await import(path.join(pkg, 'dist/ts/index.js'));
+test('tela muito larga: conteúdo mais largo em 1920, zoom da página em 2560 (1,5x) e 3840 (2x), desligável', async () => {
+  const { largeScreen, zoom, breakpoints } = await import(path.join(pkg, 'dist/ts/index.js'));
   assert.equal(largeScreen['3xl']['container-content'], 1440);
-  assert.equal(largeScreen['4xl']['size-touch'], 52);
-  const css = read('dist/css/pista.css');
-  const ultra = css.slice(css.lastIndexOf('@media (width >= 160rem)'));
-  const base = css.slice(css.indexOf(':root, [data-app="pista"] {'));
-  const val = (src, name) => src.match(new RegExp(`--ds-${name}: ([^;]+);`))[1];
-  const at = (v, vw) => { const m = v.match(/^clamp\(([\d.]+)rem, (-?[\d.]+)rem \+ (-?[\d.]+)vw, ([\d.]+)rem\)$/); const [lo, b, s, hi] = m.slice(1).map(Number); return Math.min(hi * 16, Math.max(lo * 16, b * 16 + (s * vw) / 100)); };
-  for (const role of ['title', 'body', 'meta']) {
-    const a = at(val(base, `type-${role}-size`), 2560), b = at(val(ultra, `type-${role}-size`), 2560);
-    assert.ok(Math.abs(a - b) < 0.6, `${role}: ${a} em 2560 antes e ${b} depois`);
-    assert.ok(at(val(ultra, `type-${role}-size`), 3840) > a, `${role} cresce até 3840`);
+  assert.deepEqual(zoom, { '4xl': 1.5, '5xl': 2 });
+  assert.equal(breakpoints['5xl'], 3840);
+  for (const f of ['somar.css', 'all.css']) {
+    const css = read(`dist/css/${f}`);
+    assert.match(css, /@media \(width >= 160rem\) \{\n  :root:not\(\[data-zoom="off"\]\) \{\n    zoom: 1\.5;/);
+    assert.match(css, /@media \(width >= 240rem\) \{\n  :root:not\(\[data-zoom="off"\]\) \{\n    zoom: 2;/);
+  }
+});
+
+test('com zoom, nenhum valor fluido continua crescendo depois de 2560px (não soma vw com zoom)', () => {
+  for (const t of cfg.themes) {
+    const tok = json(`dist/json/${t}.light.json`);
+    for (const [k, v] of Object.entries(tok)) {
+      const m = String(v).match(/^clamp\(([\d.]+)rem, (-?[\d.]+)rem \+ (-?[\d.]+)vw, ([\d.]+)rem\)$/);
+      if (!m) continue;
+      const [lo, b, s, hi] = m.slice(1).map(Number);
+      assert.ok(b * 16 + (s * 2560) / 100 >= hi * 16 - 0.01, `${t} ${k} já está no máximo em 2560px`);
+    }
   }
 });

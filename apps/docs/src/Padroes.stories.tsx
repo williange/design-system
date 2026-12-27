@@ -5,7 +5,7 @@ import { CATEGORIAS, MESES, SIMULADOS, TX } from './samples';
 
 const meta: Meta = { title: 'Componentes/Padrões dos apps' };
 export default meta;
-const grid = { display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))' } as const;
+const grid = { display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 240px), 1fr))' } as const;
 
 /** A seta segue o sinal; a cor depende de `upIs` (gasto subir é ruim). Sempre com palavra pra leitor de tela. */
 export const CardDeNumero: StoryObj = {

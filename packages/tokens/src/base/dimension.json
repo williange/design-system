@@ -43,9 +43,6 @@
             "max": "64px",
             "from": "320px",
             "to": "1600px"
-          },
-          "steps": {
-            "4xl": "96px"
           }
         }
       }
@@ -59,9 +56,6 @@
             "max": "64px",
             "from": "320px",
             "to": "1920px"
-          },
-          "steps": {
-            "4xl": "88px"
           }
         }
       }
@@ -71,25 +65,11 @@
     "$type": "dimension",
     "touch": {
       "$value": "44px",
-      "$description": "Alvo de toque mínimo (WCAG 2.5.8 / Apple HIG)",
-      "$extensions": {
-        "ds": {
-          "steps": {
-            "4xl": "52px"
-          }
-        }
-      }
+      "$description": "Alvo de toque mínimo (WCAG 2.5.8 / Apple HIG)"
     },
     "touch-compact": {
       "$value": "36px",
-      "$description": "Altura de controle compacto (botão sm). Só com mouse: em tela de toque os componentes sobem pra size.touch.",
-      "$extensions": {
-        "ds": {
-          "steps": {
-            "4xl": "44px"
-          }
-        }
-      }
+      "$description": "Altura de controle compacto (botão sm). Só com mouse: em tela de toque os componentes sobem pra size.touch."
     }
   },
   "fontSize": {

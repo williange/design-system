@@ -13,6 +13,8 @@
   "below-3xl": "(width < 120rem)",
   "4xl": "(min-width: 160rem)",
   "below-4xl": "(width < 160rem)",
+  "5xl": "(min-width: 240rem)",
+  "below-5xl": "(width < 240rem)",
   "touch": "(pointer: coarse)",
   "mouse": "(hover: hover) and (pointer: fine)",
   "reduced-motion": "(prefers-reduced-motion: reduce)"

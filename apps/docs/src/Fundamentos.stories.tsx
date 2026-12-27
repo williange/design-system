@@ -50,7 +50,7 @@ export const Contraste: S = {
     return (
       <div>
         <Head title="Contraste" sub="WCAG 2.x. Texto precisa de 4,5:1; gráfico e anel de foco, 3:1. Calculado no build e travado em teste." />
-        <table className="ds-table" style={{ marginTop: 24 }}>
+        <div className="ds-scroll" tabIndex={0} role="region" aria-label="Tabela de contraste" style={{ marginTop: 24 }}><table className="ds-table">
           <thead><tr><th>Texto</th><th>Fundo</th><th>Amostra</th><th style={{ textAlign: 'right' }}>Razão</th><th style={{ textAlign: 'right' }}>Mínimo</th><th>OK</th></tr></thead>
           <tbody>
             {rows.map((r) => (
@@ -61,7 +61,7 @@ export const Contraste: S = {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
     );
   },
@@ -77,8 +77,8 @@ export const Tipografia: S = {
         <Head title="Tipografia" sub={`Título em ${t.font.display}, texto em ${t.font.body}, números em ${t.font.num} com algarismos tabulares.`} />
         <div style={{ marginTop: 24, display: 'grid', gap: 20 }}>
           {roles.map(([role, v]) => (
-            <div key={role} style={{ display: 'grid', gridTemplateColumns: '160px 1fr', gap: 16, alignItems: 'baseline', borderBottom: '1px solid var(--ds-color-line)', paddingBottom: 12 }}>
-              <div className="ds-meta"><strong>{role}</strong><br />{v.size}/{v.line} · {v.weight}{isProvisional(app, mode, `type-${role}-size`) && <> · <span className="ds-badge">provisório</span></>}</div>
+            <div key={role} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 10rem) minmax(0, 1fr)', gap: 16, alignItems: 'baseline', overflowWrap: 'anywhere', borderBottom: '1px solid var(--ds-color-line)', paddingBottom: 12 }}>
+              <div className="ds-meta"><strong>{role}</strong><br />{v.size}/{v.line} no celular, cresce na tela larga · {v.weight}{isProvisional(app, mode, `type-${role}-size`) && <> · <span className="ds-badge">provisório</span></>}</div>
               <div style={{ fontFamily: `var(--ds-type-${role}-family)`, fontSize: `var(--ds-type-${role}-size)`, lineHeight: `var(--ds-type-${role}-line)`, fontWeight: `var(--ds-type-${role}-weight)` as any, textTransform: role === 'eyebrow' ? 'uppercase' : undefined, letterSpacing: role === 'eyebrow' ? '0.06em' : undefined }}>
                 {role === 'eyebrow' ? 'Próxima etapa' : 'Saldo do mês: R$ 3.284,90'}
               </div>

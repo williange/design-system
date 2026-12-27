@@ -13,7 +13,7 @@ export const Pista: StoryObj = {
       <div style={{ display: 'flex', gap: 24, alignItems: 'center', flexWrap: 'wrap' }}>
         <PistaLogo size={40} /><PistaLogo /><PistaMark title="Pista" size={48} />
       </div>
-      <ul style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(96px, 1fr))', gap: 12, padding: 0, margin: 0, listStyle: 'none' }}>
+      <ul style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 96px), 1fr))', gap: 12, padding: 0, margin: 0, listStyle: 'none' }}>
         {Object.entries(pistaIcons).map(([name, Icon]) => (
           <li key={name} className="ds-card" style={{ display: 'grid', justifyItems: 'center', gap: 8, padding: 12 }}>
             <Icon width={28} height={28} />

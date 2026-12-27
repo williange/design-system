@@ -23,6 +23,7 @@
   --ds-breakpoint-2xl: 1536px;
   --ds-breakpoint-3xl: 1920px;
   --ds-breakpoint-4xl: 2560px;
+  --ds-breakpoint-5xl: 3840px;
   --ds-container-narrow: 640px;
   --ds-container-content: 1200px;
   --ds-container-wide: 1600px;
@@ -30,6 +31,8 @@
   --ds-viewport-min: 320px;
   --ds-viewport-max: 1920px;
   --ds-viewport-ultra: 3840px;
+  --ds-zoom-4xl: 1.5;
+  --ds-zoom-5xl: 2;
   --ds-duration-fast: 120ms;
   --ds-duration-base: 200ms;
   --ds-duration-slow: 320ms;
@@ -44,14 +47,13 @@
   }
 }
 @media (width >= 160rem) {
-  :root {
-    --ds-space-gutter: clamp(4rem, 0rem + 2.5vw, 6rem);
-    --ds-space-section: clamp(4rem, 1rem + 1.875vw, 5.5rem);
-    --ds-size-touch: 52px;
-    --ds-size-touch-compact: 44px;
-    --ds-container-narrow: 760px;
-    --ds-container-content: 1680px;
-    --ds-container-wide: 2240px;
+  :root:not([data-zoom="off"]) {
+    zoom: 1.5;
+  }
+}
+@media (width >= 240rem) {
+  :root:not([data-zoom="off"]) {
+    zoom: 2;
   }
 }
 :root, [data-app="pista"] {
@@ -111,16 +113,16 @@
   --ds-type-section-weight: 800;
   --ds-type-section-family: Archivo, system-ui, sans-serif;
   --ds-type-section-stretch: 82%;
-  --ds-type-body-size: clamp(1rem, 0.8393rem + 0.1786vw, 1.125rem);
-  --ds-type-body-line: clamp(1.5rem, 1.2589rem + 0.2679vw, 1.6875rem);
+  --ds-type-body-size: clamp(1rem, 0.875rem + 0.1563vw, 1.0625rem);
+  --ds-type-body-line: clamp(1.5rem, 1.25rem + 0.3125vw, 1.625rem);
   --ds-type-body-weight: 400;
   --ds-type-body-family: "Atkinson Hyperlegible", system-ui, sans-serif;
-  --ds-type-meta-size: clamp(0.8125rem, 0.7321rem + 0.0893vw, 0.875rem);
-  --ds-type-meta-line: clamp(1.125rem, 1.0446rem + 0.0893vw, 1.1875rem);
+  --ds-type-meta-size: clamp(0.8125rem, 0.6875rem + 0.1563vw, 0.875rem);
+  --ds-type-meta-line: clamp(1.125rem, 1rem + 0.1563vw, 1.1875rem);
   --ds-type-meta-weight: 400;
   --ds-type-meta-family: "Atkinson Hyperlegible", system-ui, sans-serif;
-  --ds-type-eyebrow-size: clamp(0.75rem, 0.6696rem + 0.0893vw, 0.8125rem);
-  --ds-type-eyebrow-line: clamp(1rem, 0.9196rem + 0.0893vw, 1.0625rem);
+  --ds-type-eyebrow-size: clamp(0.75rem, 0.625rem + 0.1563vw, 0.8125rem);
+  --ds-type-eyebrow-line: clamp(1rem, 0.875rem + 0.1563vw, 1.0625rem);
   --ds-type-eyebrow-weight: 700;
   --ds-type-eyebrow-family: "Atkinson Hyperlegible", system-ui, sans-serif;
 }
@@ -199,18 +201,4 @@
   --ds-color-gradient-end: #1a1d22;
   --ds-color-on-gradient: #e6e6e0;
   --ds-color-focus: #d9b95e;
-}
-@media (width >= 160rem) {
-  :root, [data-app="pista"] {
-    --ds-type-title-size: clamp(2.5rem, 1.75rem + 0.4688vw, 2.875rem);
-    --ds-type-title-line: clamp(2.6875rem, 1.9375rem + 0.4688vw, 3.0625rem);
-    --ds-type-section-size: clamp(1.4375rem, 1.0625rem + 0.2344vw, 1.625rem);
-    --ds-type-section-line: clamp(1.5625rem, 1.0625rem + 0.3125vw, 1.8125rem);
-    --ds-type-body-size: clamp(1.125rem, 0.75rem + 0.2344vw, 1.3125rem);
-    --ds-type-body-line: clamp(1.6875rem, 1.1875rem + 0.3125vw, 1.9375rem);
-    --ds-type-meta-size: clamp(0.875rem, 0.625rem + 0.1563vw, 1rem);
-    --ds-type-meta-line: clamp(1.1875rem, 0.8125rem + 0.2344vw, 1.375rem);
-    --ds-type-eyebrow-size: clamp(0.8125rem, 0.5625rem + 0.1563vw, 0.9375rem);
-    --ds-type-eyebrow-line: clamp(1.0625rem, 0.6875rem + 0.2344vw, 1.25rem);
-  }
 }

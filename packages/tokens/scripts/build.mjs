@@ -17,7 +17,7 @@ fs.rmSync(dist, { recursive: true, force: true });
 const out = (rel, text) => { const f = path.join(dist, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); };
 
 const SEMANTIC_ROOTS = ['color', 'font', 'weight', 'radius', 'type'];
-const SHARED_ROOTS = ['space', 'size', 'duration', 'easing', 'breakpoint', 'container', 'viewport'];
+const SHARED_ROOTS = ['space', 'size', 'duration', 'easing', 'breakpoint', 'container', 'viewport', 'zoom'];
 const REM = 16;
 const r4 = (n) => String(Math.round(n * 10000) / 10000);
 /** clamp() que cresce em linha reta de `from` a `to` (largura da tela). Limites em rem pra respeitar o zoom do usuário. */
@@ -85,7 +85,7 @@ const sharedDecls = decls(pick(any, SHARED_ROOTS));
 const tokPx = (name) => parseFloat(any.find((t) => t.name === name).value);
 const BP = Object.fromEntries(any.filter((t) => t.path[0] === 'breakpoint').map((t) => [t.path[1], parseFloat(t.value)]));
 const ULTRA = tokPx('viewport-ultra');
-const STEP_ORDER = ['3xl', '4xl'];
+const STEP_ORDER = ['3xl', '4xl', '5xl'];
 /** Valor em px de um token fluido numa largura de tela. */
 const pxAt = (t, vw) => {
   const lo = parseFloat(t.value), hi = parseFloat(t.fluid.max), a = parseFloat(t.fluid.from ?? '320px'), b = parseFloat(t.fluid.to ?? '1920px');
@@ -100,15 +100,10 @@ const stepDecl = (t, bp, value, indent) => {
 const sharedSteps = STEP_ORDER.map((bp) => {
   const ts = pick(any, SHARED_ROOTS).filter((t) => t.steps?.[bp]);
   return ts.length ? `@media (width >= ${r4(BP[bp] / REM)}rem) {\n  :root {\n${ts.map((t) => stepDecl(t, bp, t.steps[bp], '    ')).join('\n')}\n  }\n}` : '';
-}).filter(Boolean).join('\n');
-/** 4xl em diante: a tipografia fluida ganha mais 15% até 3840px (continua de onde parou em 2560). */
-const TYPE_ULTRA = 1.15;
-const typeUltra = (tokens, sel) => {
-  const ts = tokens.filter((t) => t.path[0] === 'type' && t.fluid);
-  if (!ts.length) return '';
-  const lines = ts.map((t) => { const at = pxAt(t, BP['4xl']); return `    --${P}-${t.name}: ${fluidClamp(at, Math.round(at * TYPE_ULTRA), BP['4xl'], ULTRA)};`; });
-  return `@media (width >= ${r4(BP['4xl'] / REM)}rem) {\n  ${sel} {\n${lines.join('\n')}\n  }\n}`;
-};
+}).filter(Boolean).concat(
+  // Zoom da página em 2K/4K sem escala do sistema. Os valores fluidos já estão no máximo nessas larguras (clamp limita), então o zoom não soma com vw.
+  pick(any, SHARED_ROOTS).filter((t) => t.path[0] === 'zoom').map((t) => `@media (width >= ${r4(BP[t.path[1]] / REM)}rem) {\n  :root:not([data-zoom="off"]) {\n    zoom: ${t.value};\n  }\n}`),
+).join('\n');
 
 // ---- CSS por tema (um app importa só o seu) e all.css (docs, troca de tema) ----
 let all = `${header}:root {\n${sharedDecls}\n}\n${sharedSteps}\n`;
@@ -120,7 +115,6 @@ for (const theme of cfg.themes) {
     `${rootSel} {\n  color-scheme: light;\n${decls(L)}\n}`,
     `@media (prefers-color-scheme: dark) {\n  ${rootSel.split(', ').map((s) => `${s}:not([data-theme="light"])`).join(', ')} {\n    color-scheme: dark;\n${decls(D, '    ')}\n  }\n}`,
     `${rootSel.split(', ').map((s) => `${s}[data-theme="dark"]`).join(', ')} {\n  color-scheme: dark;\n${decls(D)}\n}`,
-    typeUltra(L, rootSel),
   ].filter(Boolean).join('\n');
   out(`css/${theme}.css`, `${header}/* Tema ${theme}. Claro por padrão; escuro pelo sistema ou com data-theme="dark" no <html>. */\n:root {\n${sharedDecls}\n}\n${sharedSteps}\n${block(`:root, ${sel}`)}\n`);
   all += `${block(sel)}\n`;
@@ -155,7 +149,7 @@ const remOf = (v) => (String(v).endsWith('px') ? `${r4(parseFloat(v) / REM)}rem`
 const bps = shared.filter((t) => t.path[0] === 'breakpoint');
 const containers = shared.filter((t) => t.path[0] === 'container');
 const twStatic = [...bps.map((t) => `  --breakpoint-${t.path[1]}: ${remOf(t.value)};`), ...containers.map((t) => `  --container-${t.path[1]}: ${remOf(t.value)};`)];
-out('tailwind/theme.css', `${header}/* Tailwind v4. Em globals.css:\n   @import "tailwindcss";\n   @import "@williange/tokens/css/<tema>.css";\n   @import "@williange/tokens/tailwind/theme.css";\n   Uso: bg-bg text-ink bg-primary text-on-primary text-success fill-chart-1 font-display rounded-md text-title\n   Layout: sm: a 4xl: (3xl = 1920, 4xl = 2560), max-w-content mx-auto px-gutter, py-section, @container + @sm:\n   Os breakpoints sm a 2xl são os mesmos do Tailwind; só 3xl e 4xl são novos. */\n\n@theme {\n${twStatic.join('\n')}\n}\n\n@custom-variant dark {\n  &:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }\n  @media (prefers-color-scheme: dark) {\n    &:where(:root:not([data-theme="light"]) *) { @slot; }\n  }\n}\n\n@theme inline {\n${tw.join('\n')}\n}\n`);
+out('tailwind/theme.css', `${header}/* Tailwind v4. Em globals.css:\n   @import "tailwindcss";\n   @import "@williange/tokens/css/<tema>.css";\n   @import "@williange/tokens/tailwind/theme.css";\n   Uso: bg-bg text-ink bg-primary text-on-primary text-success fill-chart-1 font-display rounded-md text-title\n   Layout: sm: a 5xl: (3xl = 1920, 4xl = 2560, 5xl = 3840), max-w-content mx-auto px-gutter, py-section, @container + @sm:\n   Os breakpoints sm a 2xl são os mesmos do Tailwind; 3xl, 4xl e 5xl são novos. Em 4xl e 5xl a página cresce por zoom (1,5x e 2x). */\n\n@theme {\n${twStatic.join('\n')}\n}\n\n@custom-variant dark {\n  &:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }\n  @media (prefers-color-scheme: dark) {\n    &:where(:root:not([data-theme="light"]) *) { @slot; }\n  }\n}\n\n@theme inline {\n${tw.join('\n')}\n}\n`);
 
 const preset = { theme: { extend: { colors: {}, fontFamily: {}, borderRadius: {}, fontSize: {}, spacing: {}, transitionTimingFunction: {}, minHeight: {}, minWidth: {} } } };
 const ex = preset.theme.extend;
@@ -241,7 +235,8 @@ export const breakpoints = ${JSON.stringify(Object.fromEntries(bps.map((t) => [t
 export const containers = ${JSON.stringify(Object.fromEntries(containers.map((t) => [t.path[1], num(t.value)])))};
 /** Media queries prontas: matchMedia(media.md), useMediaQuery(media['below-sm']). Mesmas do css/media.css. */
 export const media = ${JSON.stringify(media)};
-/** Degraus de tela muito larga: a partir de 3xl (1920) e 4xl (2560) estes tokens ficam maiores. */
+/** Telas muito largas. 3xl (1920): conteúdo mais largo (largeScreen). 4xl (2560) e 5xl (3840): a página inteira cresce por zoom (zoom), como a escala do sistema. */
+export const zoom = ${JSON.stringify(Object.fromEntries(pick(any, SHARED_ROOTS).filter((t) => t.path[0] === 'zoom').map((t) => [t.path[1], t.value])))};
 export const largeScreen = ${JSON.stringify(Object.fromEntries(STEP_ORDER.map((bp) => [bp, Object.fromEntries(pick(any, SHARED_ROOTS).filter((t) => t.steps?.[bp]).map((t) => [t.name, num(t.steps[bp])]))])))};
 /** Valores fluidos: mínimo e máximo (px) e o clamp() usado no CSS. O número em \`themes\` é o mínimo (celular, React Native). */
 export const fluid = ${JSON.stringify(Object.fromEntries(any.filter((t) => t.fluid && t.path[0] === 'space').map((t) => [t.name, { min: parseFloat(t.value), max: parseFloat(t.fluid.max), css: cssValue(t) }])))};
@@ -261,7 +256,8 @@ export declare const breakpoints: Record<Breakpoint, number>;
 export declare const containers: { ${containers.map((t) => `${t.path[1]}: ${typeof num(t.value) === 'number' ? 'number' : 'string'}`).join('; ')} };
 export declare const media: Record<Breakpoint | \`below-\${Breakpoint}\` | 'touch' | 'mouse' | 'reduced-motion', string>;
 export declare const fluid: Record<string, { min: number; max: number; css: string }>;
-export declare const largeScreen: Record<'3xl' | '4xl', Record<string, number | string>>;
+export declare const largeScreen: Record<'3xl' | '4xl' | '5xl', Record<string, number | string>>;
+export declare const zoom: { '4xl': number; '5xl': number };
 `;
 // Forma (tipos) do tema: derivada do primeiro tema claro
 out('ts/index.d.ts', dts.replace(/__Shape__/g, '__S').replace('export declare const themes', `type __S = ${shape(themesObj[cfg.themes[0]].light)};\nexport declare const themes`).replace(/\{"(\w+)":/g, '{ $1:').replace(/,"(\w+)":/g, ', $1:').replace(/"(\w[\w-]*)":/g, '"$1":'));

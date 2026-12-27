@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import {
+  Text,
   Bar, BarChart as RBarChart, CartesianGrid, Cell, Line, LineChart as RLineChart, Pie, PieChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts';
 import { formatNumber, formatPercent } from '../lib/format';
@@ -25,8 +26,14 @@ export interface CartesianChartProps extends CommonProps {
 }
 
 const AXIS = { stroke: 'var(--ds-color-line)', tick: { fill: 'var(--ds-color-ink-muted)', fontSize: 12 }, tickLine: false } as const;
-/** Eixo da categoria: pula rótulos que não cabem (celular) em vez de sobrepor. */
+/** Eixo do tempo (linha): pula rótulos que não cabem (celular) em vez de sobrepor. */
 const CAT_AXIS = { ...AXIS, interval: 'preserveStartEnd', minTickGap: 12 } as const;
+/** Rótulo de categoria (barras): todos aparecem, quebrando em até 2 linhas na largura da própria barra. */
+function CatTick(p: any) {
+  const band = p.width && p.visibleTicksCount ? p.width / p.visibleTicksCount : 80;
+  return <Text x={p.x} y={p.y + 4} width={Math.max(32, band - 6)} maxLines={2} textAnchor="middle" verticalAnchor="start" fill="var(--ds-color-ink-muted)" fontSize={12}>{String(p.payload?.value ?? '')}</Text>;
+}
+const BAR_CAT_AXIS = { ...AXIS, interval: 0, tick: <CatTick />, height: 40 } as const;
 const GRID = { stroke: 'var(--ds-color-line)', strokeDasharray: '3 4', vertical: false } as const;
 const CURSOR = { fill: 'var(--ds-color-surface-raised)' };
 const compact = (format: (v: number) => string) => (v: number) => (Math.abs(v) >= 1000 ? new Intl.NumberFormat('pt-BR', { notation: 'compact', maximumFractionDigits: 1 }).format(v) : format(v));
@@ -59,7 +66,7 @@ export function BarChart({ title, description, data, x, series, height, format =
             </>
           ) : (
             <>
-              <XAxis dataKey={x} {...CAT_AXIS} />
+              <XAxis dataKey={x} {...BAR_CAT_AXIS} />
               <YAxis {...AXIS} axisLine={false} width={56} tickFormatter={compact(format)} />
             </>
           )}

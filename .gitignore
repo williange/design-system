@@ -4,3 +4,6 @@ storybook-static
 *.log
 apps/docs/gallery/dist
 packages/ui/dist
+apps/docs/screenshots/
+apps/docs/test-results/
+apps/docs/playwright-report/

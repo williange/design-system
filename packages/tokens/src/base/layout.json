@@ -28,7 +28,11 @@
     },
     "4xl": {
       "$value": "2560px",
-      "$description": "QHD, 4K com escala, ultra wide."
+      "$description": "QHD/2K sem escala do sistema. Daqui em diante a página inteira cresce (zoom 1,5x)."
+    },
+    "5xl": {
+      "$value": "3840px",
+      "$description": "4K sem escala do sistema. Zoom 2x: a página fica como num Full HD, só que nítida."
     }
   },
   "container": {
@@ -36,14 +40,7 @@
     "$description": "Largura máxima do conteúdo. Numa tela de 4K o conteúdo para nessa largura e fica centralizado.",
     "narrow": {
       "$value": "640px",
-      "$description": "Formulário, leitura, login.",
-      "$extensions": {
-        "ds": {
-          "steps": {
-            "4xl": "760px"
-          }
-        }
-      }
+      "$description": "Formulário, leitura, login."
     },
     "content": {
       "$value": "1200px",
@@ -51,8 +48,7 @@
       "$extensions": {
         "ds": {
           "steps": {
-            "3xl": "1440px",
-            "4xl": "1680px"
+            "3xl": "1440px"
           }
         }
       }
@@ -63,8 +59,7 @@
       "$extensions": {
         "ds": {
           "steps": {
-            "3xl": "1840px",
-            "4xl": "2240px"
+            "3xl": "1840px"
           }
         }
       }
@@ -86,7 +81,19 @@
     },
     "ultra": {
       "$value": "3840px",
-      "$description": "4K sem escala. De 4xl (2560) até aqui, letra, campos e margens dão mais um degrau."
+      "$description": "4K sem escala. Mesmo valor de breakpoint.5xl."
+    }
+  },
+  "zoom": {
+    "$type": "number",
+    "$description": "Telas 2K/4K sem escala do sistema: a página inteira cresce (CSS zoom no <html>) em vez de virar uma coluna estreita no meio. Desliga com data-zoom=\"off\" no <html>. Com escala do sistema (Windows 150%, macOS Retina) a largura em CSS já é menor e o zoom nem entra.",
+    "4xl": {
+      "$value": 1.5,
+      "$description": "De 2560px: a página fica como numa tela de 1707px, 1,5x maior."
+    },
+    "5xl": {
+      "$value": 2,
+      "$description": "De 3840px: a página fica como num Full HD, 2x maior."
     }
   }
 }

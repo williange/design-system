@@ -116,9 +116,9 @@
         "$extensions": {
           "ds": {
             "fluid": {
-              "max": "17px",
-              "from": "1440px",
-              "to": "2560px"
+              "max": "16px",
+              "from": "1280px",
+              "to": "1920px"
             }
           }
         }
@@ -144,8 +144,8 @@
           "ds": {
             "fluid": {
               "max": "13px",
-              "from": "1440px",
-              "to": "2560px"
+              "from": "1280px",
+              "to": "1920px"
             }
           }
         }
@@ -171,8 +171,8 @@
           "ds": {
             "fluid": {
               "max": "12px",
-              "from": "1440px",
-              "to": "2560px"
+              "from": "1280px",
+              "to": "1920px"
             }
           }
         }

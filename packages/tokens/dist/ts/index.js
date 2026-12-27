@@ -120,7 +120,8 @@ export const themes = {
         "xl": 1280,
         "2xl": 1536,
         "3xl": 1920,
-        "4xl": 2560
+        "4xl": 2560,
+        "5xl": 3840
       },
       "container": {
         "narrow": 640,
@@ -132,6 +133,10 @@ export const themes = {
         "min": 320,
         "max": 1920,
         "ultra": 3840
+      },
+      "zoom": {
+        "4xl": 1.5,
+        "5xl": 2
       },
       "duration": {
         "fast": 120,
@@ -282,7 +287,8 @@ export const themes = {
         "xl": 1280,
         "2xl": 1536,
         "3xl": 1920,
-        "4xl": 2560
+        "4xl": 2560,
+        "5xl": 3840
       },
       "container": {
         "narrow": 640,
@@ -294,6 +300,10 @@ export const themes = {
         "min": 320,
         "max": 1920,
         "ultra": 3840
+      },
+      "zoom": {
+        "4xl": 1.5,
+        "5xl": 2
       },
       "duration": {
         "fast": 120,
@@ -446,7 +456,8 @@ export const themes = {
         "xl": 1280,
         "2xl": 1536,
         "3xl": 1920,
-        "4xl": 2560
+        "4xl": 2560,
+        "5xl": 3840
       },
       "container": {
         "narrow": 640,
@@ -458,6 +469,10 @@ export const themes = {
         "min": 320,
         "max": 1920,
         "ultra": 3840
+      },
+      "zoom": {
+        "4xl": 1.5,
+        "5xl": 2
       },
       "duration": {
         "fast": 120,
@@ -608,7 +623,8 @@ export const themes = {
         "xl": 1280,
         "2xl": 1536,
         "3xl": 1920,
-        "4xl": 2560
+        "4xl": 2560,
+        "5xl": 3840
       },
       "container": {
         "narrow": 640,
@@ -620,6 +636,10 @@ export const themes = {
         "min": 320,
         "max": 1920,
         "ultra": 3840
+      },
+      "zoom": {
+        "4xl": 1.5,
+        "5xl": 2
       },
       "duration": {
         "fast": 120,
@@ -772,7 +792,8 @@ export const themes = {
         "xl": 1280,
         "2xl": 1536,
         "3xl": 1920,
-        "4xl": 2560
+        "4xl": 2560,
+        "5xl": 3840
       },
       "container": {
         "narrow": 640,
@@ -784,6 +805,10 @@ export const themes = {
         "min": 320,
         "max": 1920,
         "ultra": 3840
+      },
+      "zoom": {
+        "4xl": 1.5,
+        "5xl": 2
       },
       "duration": {
         "fast": 120,
@@ -934,7 +959,8 @@ export const themes = {
         "xl": 1280,
         "2xl": 1536,
         "3xl": 1920,
-        "4xl": 2560
+        "4xl": 2560,
+        "5xl": 3840
       },
       "container": {
         "narrow": 640,
@@ -946,6 +972,10 @@ export const themes = {
         "min": 320,
         "max": 1920,
         "ultra": 3840
+      },
+      "zoom": {
+        "4xl": 1.5,
+        "5xl": 2
       },
       "duration": {
         "fast": 120,
@@ -1101,7 +1131,8 @@ export const vars = {
     "xl": "var(--ds-breakpoint-xl)",
     "2xl": "var(--ds-breakpoint-2xl)",
     "3xl": "var(--ds-breakpoint-3xl)",
-    "4xl": "var(--ds-breakpoint-4xl)"
+    "4xl": "var(--ds-breakpoint-4xl)",
+    "5xl": "var(--ds-breakpoint-5xl)"
   },
   "container": {
     "narrow": "var(--ds-container-narrow)",
@@ -1113,6 +1144,10 @@ export const vars = {
     "min": "var(--ds-viewport-min)",
     "max": "var(--ds-viewport-max)",
     "ultra": "var(--ds-viewport-ultra)"
+  },
+  "zoom": {
+    "4xl": "var(--ds-zoom-4xl)",
+    "5xl": "var(--ds-zoom-5xl)"
   },
   "duration": {
     "fast": "var(--ds-duration-fast)",
@@ -1133,12 +1168,13 @@ export function getTheme(name, mode = 'light') {
 }
 
 /** Breakpoints em px (iguais em todos os temas). Pra matchMedia use `media`. */
-export const breakpoints = {"sm":640,"md":768,"lg":1024,"xl":1280,"2xl":1536,"3xl":1920,"4xl":2560};
+export const breakpoints = {"sm":640,"md":768,"lg":1024,"xl":1280,"2xl":1536,"3xl":1920,"4xl":2560,"5xl":3840};
 /** Larguras máximas de conteúdo (px, menos prose que é em ch). */
 export const containers = {"narrow":640,"content":1200,"wide":1600,"prose":"68ch"};
 /** Media queries prontas: matchMedia(media.md), useMediaQuery(media['below-sm']). Mesmas do css/media.css. */
-export const media = {"sm":"(min-width: 40rem)","below-sm":"(width < 40rem)","md":"(min-width: 48rem)","below-md":"(width < 48rem)","lg":"(min-width: 64rem)","below-lg":"(width < 64rem)","xl":"(min-width: 80rem)","below-xl":"(width < 80rem)","2xl":"(min-width: 96rem)","below-2xl":"(width < 96rem)","3xl":"(min-width: 120rem)","below-3xl":"(width < 120rem)","4xl":"(min-width: 160rem)","below-4xl":"(width < 160rem)","touch":"(pointer: coarse)","mouse":"(hover: hover) and (pointer: fine)","reduced-motion":"(prefers-reduced-motion: reduce)"};
-/** Degraus de tela muito larga: a partir de 3xl (1920) e 4xl (2560) estes tokens ficam maiores. */
-export const largeScreen = {"3xl":{"container-content":1440,"container-wide":1840},"4xl":{"space-gutter":96,"space-section":88,"size-touch":52,"size-touch-compact":44,"container-narrow":760,"container-content":1680,"container-wide":2240}};
+export const media = {"sm":"(min-width: 40rem)","below-sm":"(width < 40rem)","md":"(min-width: 48rem)","below-md":"(width < 48rem)","lg":"(min-width: 64rem)","below-lg":"(width < 64rem)","xl":"(min-width: 80rem)","below-xl":"(width < 80rem)","2xl":"(min-width: 96rem)","below-2xl":"(width < 96rem)","3xl":"(min-width: 120rem)","below-3xl":"(width < 120rem)","4xl":"(min-width: 160rem)","below-4xl":"(width < 160rem)","5xl":"(min-width: 240rem)","below-5xl":"(width < 240rem)","touch":"(pointer: coarse)","mouse":"(hover: hover) and (pointer: fine)","reduced-motion":"(prefers-reduced-motion: reduce)"};
+/** Telas muito largas. 3xl (1920): conteúdo mais largo (largeScreen). 4xl (2560) e 5xl (3840): a página inteira cresce por zoom (zoom), como a escala do sistema. */
+export const zoom = {"4xl":1.5,"5xl":2};
+export const largeScreen = {"3xl":{"container-content":1440,"container-wide":1840},"4xl":{},"5xl":{}};
 /** Valores fluidos: mínimo e máximo (px) e o clamp() usado no CSS. O número em `themes` é o mínimo (celular, React Native). */
 export const fluid = {"space-gutter":{"min":16,"max":64,"css":"clamp(1rem, 0.25rem + 3.75vw, 4rem)"},"space-section":{"min":24,"max":64,"css":"clamp(1.5rem, 1rem + 2.5vw, 4rem)"}};

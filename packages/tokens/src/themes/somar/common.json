@@ -129,9 +129,9 @@
           "ds": {
             "status": "provisorio",
             "fluid": {
-              "max": "18px",
-              "from": "1440px",
-              "to": "2560px"
+              "max": "17px",
+              "from": "1280px",
+              "to": "1920px"
             }
           }
         }
@@ -163,8 +163,8 @@
             "status": "provisorio",
             "fluid": {
               "max": "14px",
-              "from": "1440px",
-              "to": "2560px"
+              "from": "1280px",
+              "to": "1920px"
             }
           }
         }
@@ -196,8 +196,8 @@
             "status": "provisorio",
             "fluid": {
               "max": "13px",
-              "from": "1440px",
-              "to": "2560px"
+              "from": "1280px",
+              "to": "1920px"
             }
           }
         }

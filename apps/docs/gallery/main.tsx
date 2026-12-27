@@ -18,10 +18,11 @@ import * as Retorno from '../src/Retorno.stories';
 import * as Navegacao from '../src/Navegacao.stories';
 import * as Dados from '../src/Dados.stories';
 import * as Marcas from '../src/Marcas.stories';
+import * as Responsivo from '../src/Responsivo.stories';
 
 type Mod = Record<string, any>;
 const GROUPS: { title: string; mod: Mod }[] = [
-  { title: 'Base', mod: Base }, { title: 'Formulários', mod: Formularios }, { title: 'Retorno e estado', mod: Retorno }, { title: 'Estrutura', mod: Estrutura },
+  { title: 'Layout responsivo', mod: Responsivo }, { title: 'Base', mod: Base }, { title: 'Formulários', mod: Formularios }, { title: 'Retorno e estado', mod: Retorno }, { title: 'Estrutura', mod: Estrutura },
   { title: 'Navegação', mod: Navegacao }, { title: 'Padrões dos apps', mod: Padroes }, { title: 'Dados, tempo e mídia', mod: Dados }, { title: 'Marca Pista', mod: Marcas },
   { title: 'Temas lado a lado', mod: Temas }, { title: 'Fundamentos (tokens)', mod: Fundamentos },
 ];
@@ -31,7 +32,12 @@ const STORIES = GROUPS.flatMap((g) => Object.entries(g.mod).filter(([k, v]) => k
 const LABEL: Record<ThemeName, string> = { somar: 'Somar', pista: 'Pista', prateleira: 'Prateleira' };
 
 type St = { app: ThemeName; mode: 'light' | 'dark' };
+// ?app=pista&mode=dark fixa o tema (link direto, testes). ?bare=1 tira a moldura: cada história ocupa a tela toda (teste de 320px a 4K).
+const Q = new URLSearchParams(location.search);
+const BARE = Q.has('bare');
 function load(): St {
+  const qa = Q.get('app'), qm = Q.get('mode');
+  if (qa && themeNames.includes(qa as ThemeName)) return { app: qa as ThemeName, mode: qm === 'dark' ? 'dark' : 'light' };
   try { const s = JSON.parse(localStorage.getItem('ds-gallery') || '{}'); return { app: themeNames.includes(s.app) ? s.app : 'somar', mode: s.mode === 'dark' ? 'dark' : 'light' }; }
   catch { return { app: 'somar', mode: 'light' }; }
 }
@@ -53,6 +59,18 @@ function App() {
     </div>
   );
   let lastGroup = '';
+  if (BARE) return (
+    <TooltipProvider><ToastProvider>
+      <main className="g-bare">
+        {STORIES.map((s) => (
+          <section key={s.id} id={s.id} className="g-story" aria-label={s.name} data-group={s.group}>
+            <p className="g-name">{s.group} · {s.name}</p>
+            <div className="ds-canvas g-canvas" data-app={st.app} data-theme={st.mode}><Story render={s.render} app={st.app} mode={st.mode} /></div>
+          </section>
+        ))}
+      </main>
+    </ToastProvider></TooltipProvider>
+  );
   return (
     <TooltipProvider>
       <ToastProvider>
@@ -64,12 +82,12 @@ function App() {
         <nav className="g-nav scroll" aria-label="Seções">
           {GROUPS.map((g) => <a key={g.title} href={'#' + STORIES.find((s) => s.group === g.title)!.id}>{g.title}</a>)}
         </nav>
-        <main className="g-main">
+        <main className="g-main ui-container ui-container--wide">
           <section className="g-intro">
             <h1>Componentes dos apps, um tema por app</h1>
-            <p>Os mesmos componentes React (Radix) no Somar, no Pista e no Prateleira. Nenhuma cor fixa: tudo lê os tokens <code>--ds-color-*</code>. Troque o app e o modo no topo. Valores de exemplo.</p>
+            <p>Os mesmos componentes React (Radix) no Somar, no Pista e no Prateleira, de um celular de 320px a uma tela 4K. Nenhuma cor fixa: tudo lê os tokens <code>--ds-color-*</code>. Troque o app e o modo no topo. Valores de exemplo.</p>
             <ul className="g-figs">
-              <li><b>51</b><span>componentes</span></li><li><b>3 × 2</b><span>temas × modos</span></li><li><b>308</b><span>testes, com axe</span></li><li><b>0</b><span>cores fixas no CSS</span></li>
+              <li><b>56</b><span>componentes</span></li><li><b>3 × 2</b><span>temas × modos</span></li><li><b>308</b><span>testes, com axe</span></li><li><b>0</b><span>cores fixas no CSS</span></li>
             </ul>
           </section>
           {STORIES.map((s) => {
@@ -85,7 +103,7 @@ function App() {
             );
           })}
         </main>
-        <footer className="g-foot">Gerado das histórias do Storybook de @williange/ui 0.2. Prévia privada.</footer>
+        <footer className="g-foot ui-container ui-container--wide">Gerado das histórias do Storybook de @williange/ui 0.3 (responsivo de 320px a 4K). Prévia privada.</footer>
       </ToastProvider>
     </TooltipProvider>
   );

@@ -1,12 +1,13 @@
 .ds-canvas {
-  min-height: 100vh; padding: var(--ds-space-8);
+  --ds-canvas-pad: clamp(16px, 4vw, 32px);
+  min-height: 100vh; padding: var(--ds-canvas-pad);
   background: var(--ds-color-bg); color: var(--ds-color-ink);
   font-family: var(--ds-font-body); font-size: var(--ds-type-body-size); line-height: var(--ds-type-body-line);
 }
 .ds-h1 { font-family: var(--ds-font-display); font-weight: var(--ds-weight-display); font-size: var(--ds-type-title-size); line-height: var(--ds-type-title-line); margin: 0 0 var(--ds-space-2); }
 .ds-h2 { font-family: var(--ds-font-display); font-weight: var(--ds-weight-display); font-size: var(--ds-type-section-size); line-height: var(--ds-type-section-line); margin: var(--ds-space-8) 0 var(--ds-space-3); }
 .ds-meta { color: var(--ds-color-ink-muted); font-size: var(--ds-type-meta-size); line-height: var(--ds-type-meta-line); }
-.ds-grid { display: grid; gap: var(--ds-space-3); grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.ds-grid { display: grid; gap: var(--ds-space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); }
 .ds-swatch { border: 1px solid var(--ds-color-line); border-radius: var(--ds-radius-md); overflow: hidden; background: var(--ds-color-surface); }
 .ds-swatch-chip { height: 64px; display: flex; align-items: center; justify-content: center; font-weight: var(--ds-weight-strong); }
 .ds-swatch-body { padding: var(--ds-space-2) var(--ds-space-3); font-size: var(--ds-type-meta-size); line-height: var(--ds-type-meta-line); }
@@ -21,3 +22,8 @@
 .ds-btn:active { transform: scale(.97); }
 .ds-btn:focus-visible { outline: 3px solid var(--ds-color-focus); outline-offset: 2px; }
 .ds-btn.sec { background: transparent; color: var(--ds-color-ink); box-shadow: inset 0 0 0 1.5px var(--ds-color-line); }
+
+/* Sai do recuo do canvas (cabeçalho de app de ponta a ponta). */
+.ds-bleed { margin: calc(-1 * var(--ds-canvas-pad)); }
+.ds-scroll { position: relative; overflow-x: auto; max-width: 100%; }
+p.ds-meta { max-width: var(--ds-container-prose); }
