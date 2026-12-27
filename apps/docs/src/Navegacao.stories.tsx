@@ -21,9 +21,9 @@ export const Cabecalho: StoryObj = {
     const app = (ctx?.globals as any)?.app ?? 'somar';
     const logo = app === 'pista' ? <a href="#inicio" aria-label="Pista, início"><PistaLogo /></a> : <Brand>{app === 'somar' ? 'Somar' : 'Prateleira'}</Brand>;
     return (
-      <div style={{ display: 'grid', gap: 32, margin: 'calc(-1 * var(--ds-space-8))', paddingBottom: 80 }}>
+      <div style={{ display: 'grid', gap: 32, margin: 'calc(-1 * var(--ds-canvas-pad, var(--ds-space-8)))', paddingBottom: 80 }}>
         <AppHeader sticky={false} logo={logo} nav={<NavBar items={ITEMS} current="#simulado" />} actions={<ColorModeToggle iconOnly />} />
-        <div style={{ padding: '0 var(--ds-space-8)', display: 'grid', gap: 20 }}>
+        <div style={{ padding: '0 var(--ds-canvas-pad, var(--ds-space-8))', display: 'grid', gap: 20 }}>
           <h1 className="ds-h1">AppHeader e NavBar</h1>
           <NavBar label="Seções do mês" variant="pills" current="#gastos" items={[{ href: '#resumo', label: 'Resumo' }, { href: '#gastos', label: 'Gastos' }, { href: '#metas', label: 'Metas' }]} />
           <p className="ds-meta">No celular, `variant="bottom"` vira a barra fixa embaixo (ícone sobre o texto). Aqui ela aparece em linha pra caber na página.</p>
