@@ -1,8 +1,8 @@
-/* Gerado por @wg/tokens (scripts/build.mjs). Não edite: mude src/ e rode pnpm build. */
+/* Gerado por @williange/tokens (scripts/build.mjs). Não edite: mude src/ e rode pnpm build. */
 /* Tailwind v4. Em globals.css:
    @import "tailwindcss";
-   @import "@wg/tokens/css/<tema>.css";
-   @import "@wg/tokens/tailwind/theme.css";
+   @import "@williange/tokens/css/<tema>.css";
+   @import "@williange/tokens/tailwind/theme.css";
    Uso: bg-bg text-ink bg-primary text-on-primary text-success fill-chart-1 font-display rounded-md text-title */
 
 @custom-variant dark {

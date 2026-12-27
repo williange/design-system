@@ -52,7 +52,7 @@ for (const theme of cfg.themes) {
 }
 
 const pick = (tokens, roots) => tokens.filter((t) => roots.includes(t.path[0]) && (roots === SHARED_ROOTS || t.semantic));
-const header = `/* Gerado por @wg/tokens (scripts/build.mjs). Não edite: mude src/ e rode pnpm build. */\n`;
+const header = `/* Gerado por @williange/tokens (scripts/build.mjs). Não edite: mude src/ e rode pnpm build. */\n`;
 const any = data[cfg.themes[0]].light;
 const sharedDecls = decls(pick(any, SHARED_ROOTS));
 
@@ -91,7 +91,7 @@ for (const t of sem) {
   if (root === 'type' && rest[1] === 'size') tw.push(`  --text-${rest[0]}: ${v};\n  --text-${rest[0]}--line-height: var(--${P}-type-${rest[0]}-line);\n  --text-${rest[0]}--font-weight: var(--${P}-type-${rest[0]}-weight);`);
 }
 for (const t of pick(any, SHARED_ROOTS)) if (t.path[0] === 'easing') tw.push(`  --ease-${t.path[1]}: var(--${P}-${t.name});`);
-out('tailwind/theme.css', `${header}/* Tailwind v4. Em globals.css:\n   @import "tailwindcss";\n   @import "@wg/tokens/css/<tema>.css";\n   @import "@wg/tokens/tailwind/theme.css";\n   Uso: bg-bg text-ink bg-primary text-on-primary text-success fill-chart-1 font-display rounded-md text-title */\n\n@custom-variant dark {\n  &:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }\n  @media (prefers-color-scheme: dark) {\n    &:where(:root:not([data-theme="light"]) *) { @slot; }\n  }\n}\n\n@theme inline {\n${tw.join('\n')}\n}\n`);
+out('tailwind/theme.css', `${header}/* Tailwind v4. Em globals.css:\n   @import "tailwindcss";\n   @import "@williange/tokens/css/<tema>.css";\n   @import "@williange/tokens/tailwind/theme.css";\n   Uso: bg-bg text-ink bg-primary text-on-primary text-success fill-chart-1 font-display rounded-md text-title */\n\n@custom-variant dark {\n  &:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }\n  @media (prefers-color-scheme: dark) {\n    &:where(:root:not([data-theme="light"]) *) { @slot; }\n  }\n}\n\n@theme inline {\n${tw.join('\n')}\n}\n`);
 
 const preset = { theme: { extend: { colors: {}, fontFamily: {}, borderRadius: {}, fontSize: {}, spacing: {}, transitionTimingFunction: {}, minHeight: {}, minWidth: {} } } };
 const ex = preset.theme.extend;
@@ -106,7 +106,7 @@ for (const t of pick(any, SHARED_ROOTS)) {
   if (t.path[0] === 'easing') ex.transitionTimingFunction[t.path[1]] = `var(--${P}-${t.name})`;
   if (t.path[0] === 'size') { ex.minHeight[t.path[1]] = `var(--${P}-${t.name})`; ex.minWidth[t.path[1]] = `var(--${P}-${t.name})`; }
 }
-out('tailwind/preset.cjs', `/* Gerado. Tailwind v3: presets: [require('@wg/tokens/tailwind/preset')] + importar css/<tema>.css. */\nmodule.exports = ${JSON.stringify(preset, null, 2)};\n`);
+out('tailwind/preset.cjs', `/* Gerado. Tailwind v3: presets: [require('@williange/tokens/tailwind/preset')] + importar css/<tema>.css. */\nmodule.exports = ${JSON.stringify(preset, null, 2)};\n`);
 
 // ---- TS / React Native ----
 const toObj = (tokens, roots) => {
@@ -173,4 +173,4 @@ out('ts/index.d.ts', dts.replace(/__Shape__/g, '__S').replace('export declare co
 let fails = 0;
 for (const [k, rows] of Object.entries(contrastAll)) for (const r of rows) if (!r.pass) { fails++; console.log(`  contraste abaixo: ${k} ${r.fg} sobre ${r.bg} = ${r.ratio} (mín ${r.min})`); }
 const nTok = Object.values(data).flatMap((m) => Object.values(m)).reduce((a, t) => a + t.length, 0);
-console.log(`@wg/tokens: ${cfg.themes.length} temas x ${cfg.modes.length} modos, ${sem.length} tokens semânticos por tema, ${nTok} resolvidos, ${fails} pares abaixo do mínimo de contraste.`);
+console.log(`@williange/tokens: ${cfg.themes.length} temas x ${cfg.modes.length} modos, ${sem.length} tokens semânticos por tema, ${nTok} resolvidos, ${fails} pares abaixo do mínimo de contraste.`);

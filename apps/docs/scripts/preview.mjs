@@ -1,5 +1,5 @@
 // Gera preview/index.html: prévia estática (um arquivo só) dos tokens, com troca de app e modo.
-// Uso: pnpm --filter @wg/docs preview  (depois de pnpm build)
+// Uso: pnpm --filter @williange/docs preview  (depois de pnpm build)
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const req = createRequire(import.meta.url);
-const tokDist = path.dirname(path.dirname(req.resolve('@wg/tokens')));
+const tokDist = path.dirname(path.dirname(req.resolve('@williange/tokens')));
 const read = (p) => fs.readFileSync(path.join(tokDist, p), 'utf8');
 const { themes, themeNames } = await import(path.join(tokDist, 'ts/index.js'));
 const meta = JSON.parse(read('json/meta.json'));
@@ -114,17 +114,17 @@ footer{max-width:1240px;margin:0 auto;padding:24px 20px 40px;font-size:13px;colo
   <section id="uso"><h2>Como usar num app</h2>
     <p class="muted">Next.js + Tailwind v4, em <code>app/globals.css</code>:</p>
     <pre><button class="btn sec cp" data-copy="c1">Copiar</button><code id="c1">@import "tailwindcss";
-@import "@wg/tokens/css/somar.css";
-@import "@wg/tokens/tailwind/theme.css";
+@import "@williange/tokens/css/somar.css";
+@import "@williange/tokens/tailwind/theme.css";
 
 /* &lt;button class="bg-primary text-on-primary rounded-md font-display"&gt; */</code></pre>
     <p class="muted" style="margin-top:16px">React Native ou estilo inline:</p>
-    <pre><button class="btn sec cp" data-copy="c2">Copiar</button><code id="c2">import { getTheme } from '@wg/tokens';
+    <pre><button class="btn sec cp" data-copy="c2">Copiar</button><code id="c2">import { getTheme } from '@williange/tokens';
 const t = getTheme('pista', 'dark');
 // t.color.primary === '${esc(themes.pista.dark.color.primary)}', t.space[4] === 16, t.radius.md === 6</code></pre>
   </section>
 </main>
-<footer>Gerado de @wg/tokens 0.1.0 (escopo provisório). Prévia privada; nada publicado em registro de pacotes.</footer>
+<footer>Gerado de @williange/tokens 0.1.0 (escopo provisório). Prévia privada; nada publicado em registro de pacotes.</footer>
 </div>
 <script>
 {

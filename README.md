@@ -1,11 +1,11 @@
-# Design system dos apps (escopo provisório `@wg`)
+# Design system dos apps (`@williange`)
 
 Uma base de tokens com **um tema por app**, cada um em claro e escuro. Componentes (Radix) vêm na próxima etapa.
 
 | Pacote | O que é |
 |---|---|
-| `packages/tokens` → `@wg/tokens` | Fonte DTCG em `src/`, build com Style Dictionary 5. Gera CSS vars, tema Tailwind v4, preset Tailwind v3, objeto TS (web e React Native), JSON |
-| `apps/docs` → `@wg/docs` | Storybook 11 com troca de app e modo + prévia estática de um arquivo (`preview/index.html`) |
+| `packages/tokens` → `@williange/tokens` | Fonte DTCG em `src/`, build com Style Dictionary 5. Gera CSS vars, tema Tailwind v4, preset Tailwind v3, objeto TS (web e React Native), JSON |
+| `apps/docs` → `@williange/docs` | Storybook 11 com troca de app e modo + prévia estática de um arquivo (`preview/index.html`) |
 
 ## Temas
 
@@ -31,8 +31,8 @@ Regras que vieram dos canais: no Somar o coral é só marca, gráfico em azul/ro
 ```css
 /* app/globals.css (Next.js + Tailwind v4) */
 @import "tailwindcss";
-@import "@wg/tokens/css/somar.css";
-@import "@wg/tokens/tailwind/theme.css";
+@import "@williange/tokens/css/somar.css";
+@import "@williange/tokens/tailwind/theme.css";
 ```
 
 ```tsx
@@ -40,7 +40,7 @@ Regras que vieram dos canais: no Somar o coral é só marca, gráfico em azul/ro
 ```
 
 ```ts
-import { getTheme, vars } from '@wg/tokens';
+import { getTheme, vars } from '@williange/tokens';
 const t = getTheme('pista', 'dark');   // RN: t.space[4] === 16, t.radius.md === 6
 style={{ color: vars.color.ink }}       // 'var(--ds-color-ink)'
 ```
@@ -54,11 +54,11 @@ Escuro: segue o sistema; `data-theme="dark"` ou `"light"` no `<html>` força. Va
 | `pnpm build` | Gera `packages/tokens/dist` |
 | `pnpm test` | Chaves iguais em todos os temas, contraste WCAG, tipos TS, Tailwind v4 compila, preset v3 |
 | `pnpm storybook` | Storybook em :6006 |
-| `pnpm --filter @wg/docs preview` | Gera a prévia estática |
+| `pnpm --filter @williange/docs preview` | Gera a prévia estática |
 | `pnpm rename-scope @novo` | Troca o escopo em todo o repo |
 | `pnpm changeset` | Registra mudança de versão |
 
 ## Ainda não feito (espera seu sim)
 
-- Repo no GitHub e publicação no GitHub Packages. O GitHub Packages exige que o escopo seja o dono no GitHub, então lá o nome teria que ser `@williange/...` (ou uma organização sua).
+- Enviar pro repo privado `williange/design-system` (o Willian cria) e publicar no GitHub Packages. O escopo já é `@williange`, que o GitHub Packages exige (escopo = dono da conta).
 - Trocar os apps pra consumir o pacote.

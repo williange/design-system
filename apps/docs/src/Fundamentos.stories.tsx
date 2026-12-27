@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { themes, type ThemeName, type Mode } from '@wg/tokens';
+import { themes, type ThemeName, type Mode } from '@williange/tokens';
 import { COLOR_GROUPS, hex, isProvisional, onFor, refOf, contrast } from './lib';
 
 const meta: Meta = { title: 'Fundamentos' };

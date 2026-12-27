@@ -1,12 +1,12 @@
 {
-  "name": "wg-design-system",
+  "name": "design-system",
   "private": true,
   "packageManager": "pnpm@10.28.0",
   "scripts": {
     "build": "turbo run build",
     "test": "turbo run test",
     "dev": "turbo run dev",
-    "storybook": "pnpm --filter @wg/docs storybook",
+    "storybook": "pnpm --filter @williange/docs storybook",
     "build-storybook": "turbo run build-storybook",
     "rename-scope": "node scripts/rename-scope.mjs",
     "changeset": "changeset"

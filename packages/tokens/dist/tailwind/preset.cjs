@@ -1,4 +1,4 @@
-/* Gerado. Tailwind v3: presets: [require('@wg/tokens/tailwind/preset')] + importar css/<tema>.css. */
+/* Gerado. Tailwind v3: presets: [require('@williange/tokens/tailwind/preset')] + importar css/<tema>.css. */
 module.exports = {
   "theme": {
     "extend": {

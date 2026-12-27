@@ -1,5 +1,5 @@
 {
-  "name": "@wg/tokens",
+  "name": "@williange/tokens",
   "version": "0.1.0",
   "description": "Tokens de design (primitivos + semântica) com um tema por app, claro e escuro.",
   "type": "module",

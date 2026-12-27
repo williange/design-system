@@ -1,7 +1,7 @@
 import type { Preview } from '@storybook/react-vite';
-import '@wg/tokens/css/all.css';
+import '@williange/tokens/css/all.css';
 import '../src/docs.css';
-import { themeNames } from '@wg/tokens';
+import { themeNames } from '@williange/tokens';
 
 const preview: Preview = {
   globalTypes: {

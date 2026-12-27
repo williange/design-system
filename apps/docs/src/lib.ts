@@ -1,6 +1,6 @@
-import { themes, type ThemeName, type Mode } from '@wg/tokens';
-import meta from '@wg/tokens/json/meta.json';
-import contrastData from '@wg/tokens/json/contrast.json';
+import { themes, type ThemeName, type Mode } from '@williange/tokens';
+import meta from '@williange/tokens/json/meta.json';
+import contrastData from '@williange/tokens/json/contrast.json';
 
 export const COLOR_GROUPS: { title: string; note: string; keys: string[] }[] = [
   { title: 'Fundo e texto', note: 'bg é a página, surface os cartões, surface-raised o que fica por cima.', keys: ['bg', 'surface', 'surface-raised', 'ink', 'ink-muted', 'line'] },

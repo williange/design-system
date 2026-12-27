@@ -1,5 +1,5 @@
 {
-  "name": "@wg/docs",
+  "name": "@williange/docs",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,7 +8,7 @@
     "preview": "node scripts/preview.mjs"
   },
   "dependencies": {
-    "@wg/tokens": "workspace:*",
+    "@williange/tokens": "workspace:*",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
