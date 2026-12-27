@@ -99,3 +99,19 @@ test('Tailwind v4: breakpoints 3xl/4xl, max-w-content e px-gutter', async () => 
   assert.match(out, /max-width: var\(--container-content\)/);
   assert.match(out, /padding-inline: var\(--ds-space-gutter\)/);
 });
+
+test('tela muito larga: degraus em 3xl e 4xl, sem salto na tipografia em 2560px', async () => {
+  const { largeScreen } = await import(path.join(pkg, 'dist/ts/index.js'));
+  assert.equal(largeScreen['3xl']['container-content'], 1440);
+  assert.equal(largeScreen['4xl']['size-touch'], 52);
+  const css = read('dist/css/pista.css');
+  const ultra = css.slice(css.lastIndexOf('@media (width >= 160rem)'));
+  const base = css.slice(css.indexOf(':root, [data-app="pista"] {'));
+  const val = (src, name) => src.match(new RegExp(`--ds-${name}: ([^;]+);`))[1];
+  const at = (v, vw) => { const m = v.match(/^clamp\(([\d.]+)rem, (-?[\d.]+)rem \+ (-?[\d.]+)vw, ([\d.]+)rem\)$/); const [lo, b, s, hi] = m.slice(1).map(Number); return Math.min(hi * 16, Math.max(lo * 16, b * 16 + (s * vw) / 100)); };
+  for (const role of ['title', 'body', 'meta']) {
+    const a = at(val(base, `type-${role}-size`), 2560), b = at(val(ultra, `type-${role}-size`), 2560);
+    assert.ok(Math.abs(a - b) < 0.6, `${role}: ${a} em 2560 antes e ${b} depois`);
+    assert.ok(at(val(ultra, `type-${role}-size`), 3840) > a, `${role} cresce até 3840`);
+  }
+});

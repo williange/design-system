@@ -94,6 +94,7 @@
   "--ds-container-prose": "68ch",
   "--ds-viewport-min": "320px",
   "--ds-viewport-max": "1920px",
+  "--ds-viewport-ultra": "3840px",
   "--ds-duration-fast": "120ms",
   "--ds-duration-base": "200ms",
   "--ds-duration-slow": "320ms",

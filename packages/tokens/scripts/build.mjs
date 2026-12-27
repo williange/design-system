@@ -42,6 +42,7 @@ async function resolve(theme, mode) {
     semantic: t.filePath.includes(`${path.sep}themes${path.sep}`),
     status: t.$extensions?.ds?.status ?? (t.original?.$extensions?.ds?.status) ?? 'final',
     fluid: t.$extensions?.ds?.fluid ?? t.original?.$extensions?.ds?.fluid ?? null,
+    steps: t.$extensions?.ds?.steps ?? t.original?.$extensions?.ds?.steps ?? null,
     ref: typeof t.original?.$value === 'string' && t.original.$value.startsWith('{') ? t.original.$value.slice(1, -1) : null,
   }));
 }
@@ -80,8 +81,37 @@ const header = `/* Gerado por @williange/tokens (scripts/build.mjs). Não edite:
 const any = data[cfg.themes[0]].light;
 const sharedDecls = decls(pick(any, SHARED_ROOTS));
 
+// ---- Telas muito largas (3xl = 1920, 4xl = 2560 até 3840): degraus ----
+const tokPx = (name) => parseFloat(any.find((t) => t.name === name).value);
+const BP = Object.fromEntries(any.filter((t) => t.path[0] === 'breakpoint').map((t) => [t.path[1], parseFloat(t.value)]));
+const ULTRA = tokPx('viewport-ultra');
+const STEP_ORDER = ['3xl', '4xl'];
+/** Valor em px de um token fluido numa largura de tela. */
+const pxAt = (t, vw) => {
+  const lo = parseFloat(t.value), hi = parseFloat(t.fluid.max), a = parseFloat(t.fluid.from ?? '320px'), b = parseFloat(t.fluid.to ?? '1920px');
+  return Math.min(Math.max(lo, hi), Math.max(Math.min(lo, hi), lo + ((hi - lo) * (vw - a)) / (b - a)));
+};
+/** Declarações de um degrau. Token fluido continua fluido (novo clamp a partir do degrau); fixo só troca o valor. */
+const stepDecl = (t, bp, value, indent) => {
+  const from = BP[bp];
+  const v = t.fluid ? fluidClamp(pxAt(t, from), parseFloat(value), from, ULTRA) : value;
+  return `${indent}--${P}-${t.name}: ${v};`;
+};
+const sharedSteps = STEP_ORDER.map((bp) => {
+  const ts = pick(any, SHARED_ROOTS).filter((t) => t.steps?.[bp]);
+  return ts.length ? `@media (width >= ${r4(BP[bp] / REM)}rem) {\n  :root {\n${ts.map((t) => stepDecl(t, bp, t.steps[bp], '    ')).join('\n')}\n  }\n}` : '';
+}).filter(Boolean).join('\n');
+/** 4xl em diante: a tipografia fluida ganha mais 15% até 3840px (continua de onde parou em 2560). */
+const TYPE_ULTRA = 1.15;
+const typeUltra = (tokens, sel) => {
+  const ts = tokens.filter((t) => t.path[0] === 'type' && t.fluid);
+  if (!ts.length) return '';
+  const lines = ts.map((t) => { const at = pxAt(t, BP['4xl']); return `    --${P}-${t.name}: ${fluidClamp(at, Math.round(at * TYPE_ULTRA), BP['4xl'], ULTRA)};`; });
+  return `@media (width >= ${r4(BP['4xl'] / REM)}rem) {\n  ${sel} {\n${lines.join('\n')}\n  }\n}`;
+};
+
 // ---- CSS por tema (um app importa só o seu) e all.css (docs, troca de tema) ----
-let all = `${header}:root {\n${sharedDecls}\n}\n`;
+let all = `${header}:root {\n${sharedDecls}\n}\n${sharedSteps}\n`;
 for (const theme of cfg.themes) {
   const L = pick(data[theme].light, SEMANTIC_ROOTS);
   const D = pick(data[theme].dark, SEMANTIC_ROOTS).filter((t) => t.path[0] === 'color');
@@ -90,8 +120,9 @@ for (const theme of cfg.themes) {
     `${rootSel} {\n  color-scheme: light;\n${decls(L)}\n}`,
     `@media (prefers-color-scheme: dark) {\n  ${rootSel.split(', ').map((s) => `${s}:not([data-theme="light"])`).join(', ')} {\n    color-scheme: dark;\n${decls(D, '    ')}\n  }\n}`,
     `${rootSel.split(', ').map((s) => `${s}[data-theme="dark"]`).join(', ')} {\n  color-scheme: dark;\n${decls(D)}\n}`,
-  ].join('\n');
-  out(`css/${theme}.css`, `${header}/* Tema ${theme}. Claro por padrão; escuro pelo sistema ou com data-theme="dark" no <html>. */\n:root {\n${sharedDecls}\n}\n${block(`:root, ${sel}`)}\n`);
+    typeUltra(L, rootSel),
+  ].filter(Boolean).join('\n');
+  out(`css/${theme}.css`, `${header}/* Tema ${theme}. Claro por padrão; escuro pelo sistema ou com data-theme="dark" no <html>. */\n:root {\n${sharedDecls}\n}\n${sharedSteps}\n${block(`:root, ${sel}`)}\n`);
   all += `${block(sel)}\n`;
 }
 out('css/all.css', all);
@@ -210,6 +241,8 @@ export const breakpoints = ${JSON.stringify(Object.fromEntries(bps.map((t) => [t
 export const containers = ${JSON.stringify(Object.fromEntries(containers.map((t) => [t.path[1], num(t.value)])))};
 /** Media queries prontas: matchMedia(media.md), useMediaQuery(media['below-sm']). Mesmas do css/media.css. */
 export const media = ${JSON.stringify(media)};
+/** Degraus de tela muito larga: a partir de 3xl (1920) e 4xl (2560) estes tokens ficam maiores. */
+export const largeScreen = ${JSON.stringify(Object.fromEntries(STEP_ORDER.map((bp) => [bp, Object.fromEntries(pick(any, SHARED_ROOTS).filter((t) => t.steps?.[bp]).map((t) => [t.name, num(t.steps[bp])]))])))};
 /** Valores fluidos: mínimo e máximo (px) e o clamp() usado no CSS. O número em \`themes\` é o mínimo (celular, React Native). */
 export const fluid = ${JSON.stringify(Object.fromEntries(any.filter((t) => t.fluid && t.path[0] === 'space').map((t) => [t.name, { min: parseFloat(t.value), max: parseFloat(t.fluid.max), css: cssValue(t) }])))};
 `;
@@ -228,6 +261,7 @@ export declare const breakpoints: Record<Breakpoint, number>;
 export declare const containers: { ${containers.map((t) => `${t.path[1]}: ${typeof num(t.value) === 'number' ? 'number' : 'string'}`).join('; ')} };
 export declare const media: Record<Breakpoint | \`below-\${Breakpoint}\` | 'touch' | 'mouse' | 'reduced-motion', string>;
 export declare const fluid: Record<string, { min: number; max: number; css: string }>;
+export declare const largeScreen: Record<'3xl' | '4xl', Record<string, number | string>>;
 `;
 // Forma (tipos) do tema: derivada do primeiro tema claro
 out('ts/index.d.ts', dts.replace(/__Shape__/g, '__S').replace('export declare const themes', `type __S = ${shape(themesObj[cfg.themes[0]].light)};\nexport declare const themes`).replace(/\{"(\w+)":/g, '{ $1:').replace(/,"(\w+)":/g, ', $1:').replace(/"(\w[\w-]*)":/g, '"$1":'));

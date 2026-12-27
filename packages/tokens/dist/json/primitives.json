@@ -177,6 +177,7 @@
   "container-prose": "68ch",
   "viewport-min": "320px",
   "viewport-max": "1920px",
+  "viewport-ultra": "3840px",
   "duration-fast": "120ms",
   "duration-base": "200ms",
   "duration-slow": "320ms",

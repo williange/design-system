@@ -130,7 +130,8 @@ export const themes = {
       },
       "viewport": {
         "min": 320,
-        "max": 1920
+        "max": 1920,
+        "ultra": 3840
       },
       "duration": {
         "fast": 120,
@@ -291,7 +292,8 @@ export const themes = {
       },
       "viewport": {
         "min": 320,
-        "max": 1920
+        "max": 1920,
+        "ultra": 3840
       },
       "duration": {
         "fast": 120,
@@ -454,7 +456,8 @@ export const themes = {
       },
       "viewport": {
         "min": 320,
-        "max": 1920
+        "max": 1920,
+        "ultra": 3840
       },
       "duration": {
         "fast": 120,
@@ -615,7 +618,8 @@ export const themes = {
       },
       "viewport": {
         "min": 320,
-        "max": 1920
+        "max": 1920,
+        "ultra": 3840
       },
       "duration": {
         "fast": 120,
@@ -778,7 +782,8 @@ export const themes = {
       },
       "viewport": {
         "min": 320,
-        "max": 1920
+        "max": 1920,
+        "ultra": 3840
       },
       "duration": {
         "fast": 120,
@@ -939,7 +944,8 @@ export const themes = {
       },
       "viewport": {
         "min": 320,
-        "max": 1920
+        "max": 1920,
+        "ultra": 3840
       },
       "duration": {
         "fast": 120,
@@ -1105,7 +1111,8 @@ export const vars = {
   },
   "viewport": {
     "min": "var(--ds-viewport-min)",
-    "max": "var(--ds-viewport-max)"
+    "max": "var(--ds-viewport-max)",
+    "ultra": "var(--ds-viewport-ultra)"
   },
   "duration": {
     "fast": "var(--ds-duration-fast)",
@@ -1131,5 +1138,7 @@ export const breakpoints = {"sm":640,"md":768,"lg":1024,"xl":1280,"2xl":1536,"3x
 export const containers = {"narrow":640,"content":1200,"wide":1600,"prose":"68ch"};
 /** Media queries prontas: matchMedia(media.md), useMediaQuery(media['below-sm']). Mesmas do css/media.css. */
 export const media = {"sm":"(min-width: 40rem)","below-sm":"(width < 40rem)","md":"(min-width: 48rem)","below-md":"(width < 48rem)","lg":"(min-width: 64rem)","below-lg":"(width < 64rem)","xl":"(min-width: 80rem)","below-xl":"(width < 80rem)","2xl":"(min-width: 96rem)","below-2xl":"(width < 96rem)","3xl":"(min-width: 120rem)","below-3xl":"(width < 120rem)","4xl":"(min-width: 160rem)","below-4xl":"(width < 160rem)","touch":"(pointer: coarse)","mouse":"(hover: hover) and (pointer: fine)","reduced-motion":"(prefers-reduced-motion: reduce)"};
+/** Degraus de tela muito larga: a partir de 3xl (1920) e 4xl (2560) estes tokens ficam maiores. */
+export const largeScreen = {"3xl":{"container-content":1440,"container-wide":1840},"4xl":{"space-gutter":96,"space-section":88,"size-touch":52,"size-touch-compact":44,"container-narrow":760,"container-content":1680,"container-wide":2240}};
 /** Valores fluidos: mínimo e máximo (px) e o clamp() usado no CSS. O número em `themes` é o mínimo (celular, React Native). */
 export const fluid = {"space-gutter":{"min":16,"max":64,"css":"clamp(1rem, 0.25rem + 3.75vw, 4rem)"},"space-section":{"min":24,"max":64,"css":"clamp(1.5rem, 1rem + 2.5vw, 4rem)"}};
