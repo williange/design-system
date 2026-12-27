@@ -13,10 +13,10 @@ describe('styles.css', () => {
     expect(literals).toEqual([]);
   });
 
-  it('toda var(--ds-*) usada existe nos três temas', () => {
+  it('toda var(--ds-*) usada existe em todos os temas', () => {
     const used = [...new Set([...css.matchAll(/var\(--ds-([a-z0-9-]+)\)/g)].map((m) => m[1]))];
     expect(used.length).toBeGreaterThan(40);
-    for (const theme of ['somar', 'pista', 'prateleira']) {
+    for (const theme of JSON.parse(fs.readFileSync(path.join(__dirname, '../../../ds.config.json'), 'utf8')).themes as string[]) {
       const t = fs.readFileSync(path.join(tokDir, `${theme}.css`), 'utf8');
       const missing = used.filter((u) => !t.includes(`--ds-${u}:`));
       expect(missing, `${theme} sem: ${missing.join(', ')}`).toEqual([]);

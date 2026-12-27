@@ -7,13 +7,15 @@ import { MESES, SIMULADOS } from './samples';
 const meta: Meta = { title: 'Componentes/Temas lado a lado' };
 export default meta;
 
-const LABEL: Record<ThemeName, string> = { somar: 'Somar', pista: 'Pista (ANAC)', prateleira: 'Prateleira (estoque)' };
+const LABEL: Record<ThemeName, string> = { somar: 'Somar', pista: 'Pista (ANAC)', prateleira: 'Prateleira (estoque)', casal: 'Casal (site do casal)', casa: 'Casa (homepage)' };
 
 function Amostra({ app }: { app: ThemeName }) {
   const stat = {
     somar: <StatCard variant="panel" label="Saldo de dezembro" value={formatBRL(3464.9)} delta={{ value: 0.18, label: 'vs. novembro' }} />,
     pista: <StatCard variant="panel" label="Último simulado" value="61 de 80" delta={{ value: 0.09, label: 'vs. anterior' }} />,
     prateleira: <StatCard variant="panel" label="Abaixo do mínimo" value="4 itens" delta={{ value: 0.33, upIs: 'bad', label: 'vs. semana passada' }} />,
+    casal: <StatCard variant="panel" label="Falta pro casamento" value="97 dias" />,
+    casa: <StatCard variant="panel" label="Luzes acesas" value="3 de 13" />,
   }[app];
   const chart = app === 'pista'
     ? <BarChart title="Acertos por matéria" x="mat" height={160} data={SIMULADOS} series={[{ key: 'acertos', label: 'Acertos' }]} />
@@ -34,9 +36,9 @@ function Amostra({ app }: { app: ThemeName }) {
   );
 }
 
-/** Os mesmos componentes nos três temas, claro e escuro. Só o atributo data-app/data-theme muda. */
+/** Os mesmos componentes em todos os temas, claro e escuro. Só o atributo data-app/data-theme muda. */
 export const Matriz: StoryObj = {
-  name: 'Três temas × claro/escuro',
+  name: 'Temas × claro/escuro',
   render: () => (
     <div style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))', margin: 'calc(-1 * var(--ds-canvas-pad, var(--ds-space-8)))' }}>
       {themeNames.flatMap((app) => (['light', 'dark'] as const).map((mode) => (

@@ -58,11 +58,13 @@ export interface AppHeaderProps extends Omit<HTMLAttributes<HTMLElement>, 'title
   actions?: ReactNode;
   /** Preso no topo ao rolar. */
   sticky?: boolean;
+  /** `overlay`: transparente por cima de uma abertura com foto (Hero), texto claro. Barra de navegação de site. */
+  variant?: 'solid' | 'overlay';
 }
 /** Cabeçalho do app: marca, navegação e ações. Em telas estreitas a navegação rola na horizontal. */
-export function AppHeader({ logo, nav, actions, sticky = true, className, ...p }: AppHeaderProps) {
+export function AppHeader({ logo, nav, actions, sticky = true, variant = 'solid', className, ...p }: AppHeaderProps) {
   return (
-    <header className={cn('ui-header', sticky && 'ui-header--sticky', className)} {...p}>
+    <header className={cn('ui-header', sticky && variant === 'solid' && 'ui-header--sticky', variant === 'overlay' && 'ui-header--overlay', className)} {...p}>
       <div className="ui-header__row">
         <div className="ui-header__logo">{logo}</div>
         {nav && <div className="ui-header__nav">{nav}</div>}

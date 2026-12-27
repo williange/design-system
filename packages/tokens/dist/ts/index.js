@@ -36,6 +36,7 @@ export const themes = {
           "3": "#1b84a8",
           "4": "#7b8594"
         },
+        "chart-ref": "#4d6669",
         "gradient": {
           "start": "#0f2a2e",
           "end": "#23454b"
@@ -46,7 +47,8 @@ export const themes = {
       "font": {
         "display": "Nunito",
         "body": "Nunito Sans",
-        "num": "Nunito Sans"
+        "num": "Nunito Sans",
+        "serif": "Fraunces"
       },
       "weight": {
         "display": 800,
@@ -61,6 +63,13 @@ export const themes = {
         "pill": 999
       },
       "type": {
+        "display": {
+          "size": 48,
+          "line": 52,
+          "weight": 800,
+          "family": "Nunito",
+          "stretch": "100%"
+        },
         "title": {
           "size": 28,
           "line": 34,
@@ -108,7 +117,9 @@ export const themes = {
         "16": 64
       },
       "size": {
-        "touch": 44
+        "touch": 44,
+        "track": 8,
+        "sidebar": 264
       },
       "duration": {
         "fast": 120,
@@ -138,7 +149,8 @@ export const themes = {
       "fontStack": {
         "display": "Nunito, system-ui, sans-serif",
         "body": "\"Nunito Sans\", system-ui, sans-serif",
-        "num": "\"Nunito Sans\", system-ui, sans-serif"
+        "num": "\"Nunito Sans\", system-ui, sans-serif",
+        "serif": "Fraunces, Georgia, \"Times New Roman\", serif"
       }
     },
     "dark": {
@@ -175,6 +187,7 @@ export const themes = {
           "3": "#5cc4e6",
           "4": "#8e98a8"
         },
+        "chart-ref": "#a6c2c0",
         "gradient": {
           "start": "#143036",
           "end": "#0d2226"
@@ -185,7 +198,8 @@ export const themes = {
       "font": {
         "display": "Nunito",
         "body": "Nunito Sans",
-        "num": "Nunito Sans"
+        "num": "Nunito Sans",
+        "serif": "Fraunces"
       },
       "weight": {
         "display": 800,
@@ -200,6 +214,13 @@ export const themes = {
         "pill": 999
       },
       "type": {
+        "display": {
+          "size": 48,
+          "line": 52,
+          "weight": 800,
+          "family": "Nunito",
+          "stretch": "100%"
+        },
         "title": {
           "size": 28,
           "line": 34,
@@ -247,7 +268,9 @@ export const themes = {
         "16": 64
       },
       "size": {
-        "touch": 44
+        "touch": 44,
+        "track": 8,
+        "sidebar": 264
       },
       "duration": {
         "fast": 120,
@@ -277,7 +300,8 @@ export const themes = {
       "fontStack": {
         "display": "Nunito, system-ui, sans-serif",
         "body": "\"Nunito Sans\", system-ui, sans-serif",
-        "num": "\"Nunito Sans\", system-ui, sans-serif"
+        "num": "\"Nunito Sans\", system-ui, sans-serif",
+        "serif": "Fraunces, Georgia, \"Times New Roman\", serif"
       }
     }
   },
@@ -316,6 +340,7 @@ export const themes = {
           "3": "#1b84a8",
           "4": "#7b8594"
         },
+        "chart-ref": "#555b66",
         "gradient": {
           "start": "#ffd21f",
           "end": "#ffb81c"
@@ -326,7 +351,8 @@ export const themes = {
       "font": {
         "display": "Archivo",
         "body": "Atkinson Hyperlegible",
-        "num": "Atkinson Hyperlegible"
+        "num": "Atkinson Hyperlegible",
+        "serif": "Fraunces"
       },
       "weight": {
         "display": 800,
@@ -341,6 +367,13 @@ export const themes = {
         "pill": 999
       },
       "type": {
+        "display": {
+          "size": 48,
+          "line": 52,
+          "weight": 800,
+          "family": "Archivo",
+          "stretch": "82%"
+        },
         "title": {
           "size": 32,
           "line": 34,
@@ -388,7 +421,9 @@ export const themes = {
         "16": 64
       },
       "size": {
-        "touch": 44
+        "touch": 44,
+        "track": 8,
+        "sidebar": 264
       },
       "duration": {
         "fast": 120,
@@ -418,7 +453,8 @@ export const themes = {
       "fontStack": {
         "display": "Archivo, system-ui, sans-serif",
         "body": "\"Atkinson Hyperlegible\", system-ui, sans-serif",
-        "num": "\"Atkinson Hyperlegible\", system-ui, sans-serif"
+        "num": "\"Atkinson Hyperlegible\", system-ui, sans-serif",
+        "serif": "Fraunces, Georgia, \"Times New Roman\", serif"
       }
     },
     "dark": {
@@ -455,6 +491,7 @@ export const themes = {
           "3": "#5cc4e6",
           "4": "#8e98a8"
         },
+        "chart-ref": "#a4aab4",
         "gradient": {
           "start": "#3a3218",
           "end": "#1a1d22"
@@ -465,7 +502,8 @@ export const themes = {
       "font": {
         "display": "Archivo",
         "body": "Atkinson Hyperlegible",
-        "num": "Atkinson Hyperlegible"
+        "num": "Atkinson Hyperlegible",
+        "serif": "Fraunces"
       },
       "weight": {
         "display": 800,
@@ -480,6 +518,13 @@ export const themes = {
         "pill": 999
       },
       "type": {
+        "display": {
+          "size": 48,
+          "line": 52,
+          "weight": 800,
+          "family": "Archivo",
+          "stretch": "82%"
+        },
         "title": {
           "size": 32,
           "line": 34,
@@ -527,7 +572,9 @@ export const themes = {
         "16": 64
       },
       "size": {
-        "touch": 44
+        "touch": 44,
+        "track": 8,
+        "sidebar": 264
       },
       "duration": {
         "fast": 120,
@@ -557,7 +604,8 @@ export const themes = {
       "fontStack": {
         "display": "Archivo, system-ui, sans-serif",
         "body": "\"Atkinson Hyperlegible\", system-ui, sans-serif",
-        "num": "\"Atkinson Hyperlegible\", system-ui, sans-serif"
+        "num": "\"Atkinson Hyperlegible\", system-ui, sans-serif",
+        "serif": "Fraunces, Georgia, \"Times New Roman\", serif"
       }
     }
   },
@@ -596,6 +644,7 @@ export const themes = {
           "3": "#1b84a8",
           "4": "#7b8594"
         },
+        "chart-ref": "#57605a",
         "gradient": {
           "start": "#1f4d3a",
           "end": "#2f6b52"
@@ -606,7 +655,8 @@ export const themes = {
       "font": {
         "display": "Bricolage Grotesque",
         "body": "Inter",
-        "num": "Inter"
+        "num": "Inter",
+        "serif": "Fraunces"
       },
       "weight": {
         "display": 700,
@@ -621,6 +671,13 @@ export const themes = {
         "pill": 999
       },
       "type": {
+        "display": {
+          "size": 48,
+          "line": 52,
+          "weight": 700,
+          "family": "Bricolage Grotesque",
+          "stretch": "100%"
+        },
         "title": {
           "size": 28,
           "line": 34,
@@ -668,7 +725,9 @@ export const themes = {
         "16": 64
       },
       "size": {
-        "touch": 44
+        "touch": 44,
+        "track": 8,
+        "sidebar": 264
       },
       "duration": {
         "fast": 120,
@@ -698,7 +757,8 @@ export const themes = {
       "fontStack": {
         "display": "\"Bricolage Grotesque\", system-ui, sans-serif",
         "body": "Inter, system-ui, sans-serif",
-        "num": "Inter, system-ui, sans-serif"
+        "num": "Inter, system-ui, sans-serif",
+        "serif": "Fraunces, Georgia, \"Times New Roman\", serif"
       }
     },
     "dark": {
@@ -735,6 +795,7 @@ export const themes = {
           "3": "#5cc4e6",
           "4": "#8e98a8"
         },
+        "chart-ref": "#a4b0a8",
         "gradient": {
           "start": "#1e2d26",
           "end": "#101613"
@@ -745,7 +806,8 @@ export const themes = {
       "font": {
         "display": "Bricolage Grotesque",
         "body": "Inter",
-        "num": "Inter"
+        "num": "Inter",
+        "serif": "Fraunces"
       },
       "weight": {
         "display": 700,
@@ -760,6 +822,13 @@ export const themes = {
         "pill": 999
       },
       "type": {
+        "display": {
+          "size": 48,
+          "line": 52,
+          "weight": 700,
+          "family": "Bricolage Grotesque",
+          "stretch": "100%"
+        },
         "title": {
           "size": 28,
           "line": 34,
@@ -807,7 +876,9 @@ export const themes = {
         "16": 64
       },
       "size": {
-        "touch": 44
+        "touch": 44,
+        "track": 8,
+        "sidebar": 264
       },
       "duration": {
         "fast": 120,
@@ -837,13 +908,622 @@ export const themes = {
       "fontStack": {
         "display": "\"Bricolage Grotesque\", system-ui, sans-serif",
         "body": "Inter, system-ui, sans-serif",
-        "num": "Inter, system-ui, sans-serif"
+        "num": "Inter, system-ui, sans-serif",
+        "serif": "Fraunces, Georgia, \"Times New Roman\", serif"
+      }
+    }
+  },
+  "casal": {
+    "light": {
+      "color": {
+        "bg": "#fffbf7",
+        "surface": "#f8f1ec",
+        "surface-raised": "#ffffff",
+        "ink": "#2a1e21",
+        "ink-muted": "#6b5a55",
+        "line": "#e3d5cb",
+        "primary": "#8c2f45",
+        "on-primary": "#ffffff",
+        "primary-text": "#8c2f45",
+        "accent": "#ecc98a",
+        "on-accent": "#2a1e21",
+        "highlight": "#f6e4e4",
+        "on-highlight": "#74243a",
+        "panel": "#3d1d26",
+        "on-panel": "#f8f1ec",
+        "success": "#1f7a4d",
+        "success-bg": "#e3f2ea",
+        "danger": "#a8323e",
+        "danger-bg": "#f9e3e5",
+        "on-danger": "#ffffff",
+        "warning": "#8a5a00",
+        "warning-bg": "#fbf0d9",
+        "info": "#2457c5",
+        "info-bg": "#e4ecfb",
+        "neutral": "#6b5a55",
+        "neutral-bg": "#efe5dd",
+        "chart": {
+          "1": "#2457c5",
+          "2": "#7347c9",
+          "3": "#1b84a8",
+          "4": "#7b8594"
+        },
+        "chart-ref": "#6b5a55",
+        "gradient": {
+          "start": "#8c2f45",
+          "end": "#74243a"
+        },
+        "on-gradient": "#ffffff",
+        "focus": "#8c2f45"
+      },
+      "font": {
+        "display": "Fraunces",
+        "body": "Nunito Sans",
+        "num": "Nunito Sans",
+        "serif": "Fraunces"
+      },
+      "weight": {
+        "display": 800,
+        "body": 400,
+        "strong": 700
+      },
+      "radius": {
+        "sm": 8,
+        "md": 12,
+        "lg": 18,
+        "xl": 28,
+        "pill": 999
+      },
+      "type": {
+        "display": {
+          "size": 48,
+          "line": 52,
+          "weight": 800,
+          "family": "Fraunces",
+          "stretch": "100%"
+        },
+        "title": {
+          "size": 28,
+          "line": 34,
+          "weight": 800,
+          "family": "Fraunces",
+          "stretch": "100%"
+        },
+        "section": {
+          "size": 18,
+          "line": 24,
+          "weight": 800,
+          "family": "Fraunces",
+          "stretch": "100%"
+        },
+        "body": {
+          "size": 16,
+          "line": 24,
+          "weight": 400,
+          "family": "Nunito Sans"
+        },
+        "meta": {
+          "size": 13,
+          "line": 18,
+          "weight": 400,
+          "family": "Nunito Sans"
+        },
+        "eyebrow": {
+          "size": 12,
+          "line": 16,
+          "weight": 700,
+          "family": "Nunito Sans"
+        }
+      },
+      "space": {
+        "0": 0,
+        "1": 4,
+        "2": 8,
+        "3": 12,
+        "4": 16,
+        "5": 20,
+        "6": 24,
+        "8": 32,
+        "10": 40,
+        "12": 48,
+        "16": 64
+      },
+      "size": {
+        "touch": 44,
+        "track": 8,
+        "sidebar": 264
+      },
+      "duration": {
+        "fast": 120,
+        "base": 200,
+        "slow": 320
+      },
+      "easing": {
+        "standard": [
+          0.2,
+          0,
+          0,
+          1
+        ],
+        "enter": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "exit": [
+          0.3,
+          0,
+          1,
+          1
+        ]
+      },
+      "fontStack": {
+        "display": "Fraunces, Georgia, \"Times New Roman\", serif",
+        "body": "\"Nunito Sans\", system-ui, sans-serif",
+        "num": "\"Nunito Sans\", system-ui, sans-serif",
+        "serif": "Fraunces, Georgia, \"Times New Roman\", serif"
+      }
+    },
+    "dark": {
+      "color": {
+        "bg": "#150f11",
+        "surface": "#21181b",
+        "surface-raised": "#2c2124",
+        "ink": "#f3e9e6",
+        "ink-muted": "#b8a6a2",
+        "line": "#43333a",
+        "primary": "#eb94a0",
+        "on-primary": "#241318",
+        "primary-text": "#f2a7b1",
+        "accent": "#ecc98a",
+        "on-accent": "#241318",
+        "highlight": "#3b2e18",
+        "on-highlight": "#ecc98a",
+        "panel": "#2c161d",
+        "on-panel": "#f3e9e6",
+        "success": "#6fd39b",
+        "success-bg": "#163a2c",
+        "danger": "#ff9aa5",
+        "danger-bg": "#3d1d22",
+        "on-danger": "#241318",
+        "warning": "#f2c46b",
+        "warning-bg": "#3a2e14",
+        "info": "#7aa2ff",
+        "info-bg": "#1a2a4d",
+        "neutral": "#b8a6a2",
+        "neutral-bg": "#2c2124",
+        "chart": {
+          "1": "#7aa2ff",
+          "2": "#b59cff",
+          "3": "#5cc4e6",
+          "4": "#8e98a8"
+        },
+        "chart-ref": "#b8a6a2",
+        "gradient": {
+          "start": "#3d1d26",
+          "end": "#2c161d"
+        },
+        "on-gradient": "#f3e9e6",
+        "focus": "#eb94a0"
+      },
+      "font": {
+        "display": "Fraunces",
+        "body": "Nunito Sans",
+        "num": "Nunito Sans",
+        "serif": "Fraunces"
+      },
+      "weight": {
+        "display": 800,
+        "body": 400,
+        "strong": 700
+      },
+      "radius": {
+        "sm": 8,
+        "md": 12,
+        "lg": 18,
+        "xl": 28,
+        "pill": 999
+      },
+      "type": {
+        "display": {
+          "size": 48,
+          "line": 52,
+          "weight": 800,
+          "family": "Fraunces",
+          "stretch": "100%"
+        },
+        "title": {
+          "size": 28,
+          "line": 34,
+          "weight": 800,
+          "family": "Fraunces",
+          "stretch": "100%"
+        },
+        "section": {
+          "size": 18,
+          "line": 24,
+          "weight": 800,
+          "family": "Fraunces",
+          "stretch": "100%"
+        },
+        "body": {
+          "size": 16,
+          "line": 24,
+          "weight": 400,
+          "family": "Nunito Sans"
+        },
+        "meta": {
+          "size": 13,
+          "line": 18,
+          "weight": 400,
+          "family": "Nunito Sans"
+        },
+        "eyebrow": {
+          "size": 12,
+          "line": 16,
+          "weight": 700,
+          "family": "Nunito Sans"
+        }
+      },
+      "space": {
+        "0": 0,
+        "1": 4,
+        "2": 8,
+        "3": 12,
+        "4": 16,
+        "5": 20,
+        "6": 24,
+        "8": 32,
+        "10": 40,
+        "12": 48,
+        "16": 64
+      },
+      "size": {
+        "touch": 44,
+        "track": 8,
+        "sidebar": 264
+      },
+      "duration": {
+        "fast": 120,
+        "base": 200,
+        "slow": 320
+      },
+      "easing": {
+        "standard": [
+          0.2,
+          0,
+          0,
+          1
+        ],
+        "enter": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "exit": [
+          0.3,
+          0,
+          1,
+          1
+        ]
+      },
+      "fontStack": {
+        "display": "Fraunces, Georgia, \"Times New Roman\", serif",
+        "body": "\"Nunito Sans\", system-ui, sans-serif",
+        "num": "\"Nunito Sans\", system-ui, sans-serif",
+        "serif": "Fraunces, Georgia, \"Times New Roman\", serif"
+      }
+    }
+  },
+  "casa": {
+    "light": {
+      "color": {
+        "bg": "#f3f6fa",
+        "surface": "#ffffff",
+        "surface-raised": "#ffffff",
+        "ink": "#141b27",
+        "ink-muted": "#526073",
+        "line": "#d3dbe6",
+        "primary": "#1f5fcf",
+        "on-primary": "#ffffff",
+        "primary-text": "#174aa3",
+        "accent": "#ffad33",
+        "on-accent": "#0c111a",
+        "highlight": "#e3edff",
+        "on-highlight": "#174aa3",
+        "panel": "#141b27",
+        "on-panel": "#e6ebf2",
+        "success": "#1f7a4d",
+        "success-bg": "#e3f2ea",
+        "danger": "#a8323e",
+        "danger-bg": "#f9e3e5",
+        "on-danger": "#ffffff",
+        "warning": "#8a5a00",
+        "warning-bg": "#fbf0d9",
+        "info": "#2457c5",
+        "info-bg": "#e4ecfb",
+        "neutral": "#526073",
+        "neutral-bg": "#e6ebf2",
+        "chart": {
+          "1": "#2457c5",
+          "2": "#7347c9",
+          "3": "#1b84a8",
+          "4": "#7b8594"
+        },
+        "chart-ref": "#526073",
+        "gradient": {
+          "start": "#1f5fcf",
+          "end": "#174aa3"
+        },
+        "on-gradient": "#ffffff",
+        "focus": "#1f5fcf"
+      },
+      "font": {
+        "display": "Space Grotesk",
+        "body": "Inter",
+        "num": "Inter",
+        "serif": "Fraunces"
+      },
+      "weight": {
+        "display": 800,
+        "body": 400,
+        "strong": 700
+      },
+      "radius": {
+        "sm": 6,
+        "md": 10,
+        "lg": 14,
+        "xl": 22,
+        "pill": 999
+      },
+      "type": {
+        "display": {
+          "size": 48,
+          "line": 52,
+          "weight": 800,
+          "family": "Space Grotesk",
+          "stretch": "100%"
+        },
+        "title": {
+          "size": 28,
+          "line": 34,
+          "weight": 800,
+          "family": "Space Grotesk",
+          "stretch": "100%"
+        },
+        "section": {
+          "size": 18,
+          "line": 24,
+          "weight": 800,
+          "family": "Space Grotesk",
+          "stretch": "100%"
+        },
+        "body": {
+          "size": 16,
+          "line": 24,
+          "weight": 400,
+          "family": "Inter"
+        },
+        "meta": {
+          "size": 13,
+          "line": 18,
+          "weight": 400,
+          "family": "Inter"
+        },
+        "eyebrow": {
+          "size": 12,
+          "line": 16,
+          "weight": 700,
+          "family": "Inter"
+        }
+      },
+      "space": {
+        "0": 0,
+        "1": 4,
+        "2": 8,
+        "3": 12,
+        "4": 16,
+        "5": 20,
+        "6": 24,
+        "8": 32,
+        "10": 40,
+        "12": 48,
+        "16": 64
+      },
+      "size": {
+        "touch": 44,
+        "track": 8,
+        "sidebar": 264
+      },
+      "duration": {
+        "fast": 120,
+        "base": 200,
+        "slow": 320
+      },
+      "easing": {
+        "standard": [
+          0.2,
+          0,
+          0,
+          1
+        ],
+        "enter": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "exit": [
+          0.3,
+          0,
+          1,
+          1
+        ]
+      },
+      "fontStack": {
+        "display": "\"Space Grotesk\", system-ui, sans-serif",
+        "body": "Inter, system-ui, sans-serif",
+        "num": "Inter, system-ui, sans-serif",
+        "serif": "Fraunces, Georgia, \"Times New Roman\", serif"
+      }
+    },
+    "dark": {
+      "color": {
+        "bg": "#0c111a",
+        "surface": "#141b27",
+        "surface-raised": "#182130",
+        "ink": "#e6ebf2",
+        "ink-muted": "#97a5b9",
+        "line": "#2b3747",
+        "primary": "#74acff",
+        "on-primary": "#0c111a",
+        "primary-text": "#86b8ff",
+        "accent": "#ffbf5e",
+        "on-accent": "#0c111a",
+        "highlight": "#13223d",
+        "on-highlight": "#86b8ff",
+        "panel": "#182130",
+        "on-panel": "#e6ebf2",
+        "success": "#6fd39b",
+        "success-bg": "#163a2c",
+        "danger": "#ff9aa5",
+        "danger-bg": "#3d1d22",
+        "on-danger": "#0c111a",
+        "warning": "#f2c46b",
+        "warning-bg": "#3a2e14",
+        "info": "#7aa2ff",
+        "info-bg": "#1a2a4d",
+        "neutral": "#97a5b9",
+        "neutral-bg": "#1f2937",
+        "chart": {
+          "1": "#7aa2ff",
+          "2": "#b59cff",
+          "3": "#5cc4e6",
+          "4": "#8e98a8"
+        },
+        "chart-ref": "#97a5b9",
+        "gradient": {
+          "start": "#13223d",
+          "end": "#182130"
+        },
+        "on-gradient": "#e6ebf2",
+        "focus": "#74acff"
+      },
+      "font": {
+        "display": "Space Grotesk",
+        "body": "Inter",
+        "num": "Inter",
+        "serif": "Fraunces"
+      },
+      "weight": {
+        "display": 800,
+        "body": 400,
+        "strong": 700
+      },
+      "radius": {
+        "sm": 6,
+        "md": 10,
+        "lg": 14,
+        "xl": 22,
+        "pill": 999
+      },
+      "type": {
+        "display": {
+          "size": 48,
+          "line": 52,
+          "weight": 800,
+          "family": "Space Grotesk",
+          "stretch": "100%"
+        },
+        "title": {
+          "size": 28,
+          "line": 34,
+          "weight": 800,
+          "family": "Space Grotesk",
+          "stretch": "100%"
+        },
+        "section": {
+          "size": 18,
+          "line": 24,
+          "weight": 800,
+          "family": "Space Grotesk",
+          "stretch": "100%"
+        },
+        "body": {
+          "size": 16,
+          "line": 24,
+          "weight": 400,
+          "family": "Inter"
+        },
+        "meta": {
+          "size": 13,
+          "line": 18,
+          "weight": 400,
+          "family": "Inter"
+        },
+        "eyebrow": {
+          "size": 12,
+          "line": 16,
+          "weight": 700,
+          "family": "Inter"
+        }
+      },
+      "space": {
+        "0": 0,
+        "1": 4,
+        "2": 8,
+        "3": 12,
+        "4": 16,
+        "5": 20,
+        "6": 24,
+        "8": 32,
+        "10": 40,
+        "12": 48,
+        "16": 64
+      },
+      "size": {
+        "touch": 44,
+        "track": 8,
+        "sidebar": 264
+      },
+      "duration": {
+        "fast": 120,
+        "base": 200,
+        "slow": 320
+      },
+      "easing": {
+        "standard": [
+          0.2,
+          0,
+          0,
+          1
+        ],
+        "enter": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "exit": [
+          0.3,
+          0,
+          1,
+          1
+        ]
+      },
+      "fontStack": {
+        "display": "\"Space Grotesk\", system-ui, sans-serif",
+        "body": "Inter, system-ui, sans-serif",
+        "num": "Inter, system-ui, sans-serif",
+        "serif": "Fraunces, Georgia, \"Times New Roman\", serif"
       }
     }
   }
 };
 /** Nomes dos temas disponíveis. */
-export const themeNames = ["somar","pista","prateleira"];
+export const themeNames = ["somar","pista","prateleira","casal","casa"];
 /** Referências às variáveis CSS (pra CSS-in-JS ou style={{}}), iguais em todos os temas. */
 export const vars = {
   "color": {
@@ -879,6 +1559,7 @@ export const vars = {
       "3": "var(--ds-color-chart-3)",
       "4": "var(--ds-color-chart-4)"
     },
+    "chart-ref": "var(--ds-color-chart-ref)",
     "gradient": {
       "start": "var(--ds-color-gradient-start)",
       "end": "var(--ds-color-gradient-end)"
@@ -889,7 +1570,8 @@ export const vars = {
   "font": {
     "display": "var(--ds-font-display)",
     "body": "var(--ds-font-body)",
-    "num": "var(--ds-font-num)"
+    "num": "var(--ds-font-num)",
+    "serif": "var(--ds-font-serif)"
   },
   "weight": {
     "display": "var(--ds-weight-display)",
@@ -904,6 +1586,13 @@ export const vars = {
     "pill": "var(--ds-radius-pill)"
   },
   "type": {
+    "display": {
+      "size": "var(--ds-type-display-size)",
+      "line": "var(--ds-type-display-line)",
+      "weight": "var(--ds-type-display-weight)",
+      "family": "var(--ds-type-display-family)",
+      "stretch": "var(--ds-type-display-stretch)"
+    },
     "title": {
       "size": "var(--ds-type-title-size)",
       "line": "var(--ds-type-title-line)",
@@ -951,7 +1640,9 @@ export const vars = {
     "16": "var(--ds-space-16)"
   },
   "size": {
-    "touch": "var(--ds-size-touch)"
+    "touch": "var(--ds-size-touch)",
+    "track": "var(--ds-size-track)",
+    "sidebar": "var(--ds-size-sidebar)"
   },
   "duration": {
     "fast": "var(--ds-duration-fast)",

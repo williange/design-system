@@ -143,6 +143,14 @@
         }
       }
     },
+    "chart-ref": {
+      "$value": "{color.prateleira.folha.600}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
     "gradient": {
       "start": {
         "$value": "{color.prateleira.garrafa.800}",

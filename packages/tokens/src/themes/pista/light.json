@@ -163,6 +163,14 @@
         }
       }
     },
+    "chart-ref": {
+      "$value": "{color.pista.grafite.500}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
     "gradient": {
       "start": {
         "$value": "{color.pista.amarelo.400}"

@@ -21,7 +21,7 @@ Tamanho (0.2): núcleo 73 KB (16,4 KB gzip), gráficos 8 KB (2,3 KB gzip) sem Re
 ```css
 /* app/globals.css (a primeira linha importa com Tailwind v4; sem Tailwind é inofensiva) */
 @layer theme, base, ds-ui, components, utilities;
-@import "@williange/tokens/css/somar.css";   /* ou pista.css / prateleira.css */
+@import "@williange/tokens/css/somar.css";   /* ou pista.css / prateleira.css / casal.css / casa.css */
 @import "@williange/ui/styles.css";
 ```
 
@@ -56,6 +56,6 @@ Todo `.js` sai com `"use client"` no topo, então funciona importado direto de u
 
 ## Testes
 
-`pnpm --filter @williange/ui test`: 80 testes (Vitest + Testing Library + axe): teclado (Select, Tabs, Switch, Esc no Dialog e foco de volta), ligações aria, regras de cor do StatCard e da tabela, tabela escondida dos gráficos, CSS sem cor fixa e com toda `var(--ds-*)` existente nos três temas.
-`pnpm --filter @williange/docs test`: cada história do Storybook nos 3 temas × claro/escuro com axe (228 casos).
+`pnpm --filter @williange/ui test`: 114 testes (Vitest + Testing Library + axe): teclado (Select, Tabs, Switch, Esc no Dialog e foco de volta), ligações aria, regras de cor do StatCard e da tabela, tabela escondida dos gráficos, CSS sem cor fixa e com toda `var(--ds-*)` existente em todos os temas.
+`pnpm --filter @williange/docs test`: cada história do Storybook em todos os temas × claro/escuro com axe.
 Contraste fica nos testes de `@williange/tokens` (jsdom não calcula cor).

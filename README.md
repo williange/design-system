@@ -17,6 +17,8 @@ Uma base de tokens com **um tema por app**, cada um em claro e escuro, e os comp
 | `somar` | Somar / FinanceHub | `somar/design-tokens/` do canal financehub | 29 de 64 (estados com fundo, painel, degradê, tipografia) |
 | `pista` | App ANAC | `app-anac/src/app/globals.css` | 25 de 64 (gráficos, fundos de estado, tipografia) |
 | `prateleira` | Estoque de casa | `estoque-casa/design-tokens/` | 13 de 64 (acento, painel, gráficos, degradê) |
+| `casal` | Site do casal | derivado na 0.3 (sem identidade escolhida) | todos (vinho, creme, dourado; Fraunces + Nunito Sans) |
+| `casa` | Homepage do servidor de casa | derivado na 0.3 (sem identidade escolhida) | todos (ardósia, azul, laranja; Space Grotesk + Inter) |
 
 Provisório = o app ainda não tinha esse papel e eu derivei o valor. Fica marcado em `$extensions.ds.status` e aparece com selo nos docs. Lista completa em `dist/json/meta.json`.
 
