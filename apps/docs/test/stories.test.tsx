@@ -8,12 +8,17 @@ import * as Base from '../src/Base.stories';
 import * as Estrutura from '../src/Estrutura.stories';
 import * as Padroes from '../src/Padroes.stories';
 import * as Temas from '../src/Temas.stories';
+import * as Formularios from '../src/Formularios.stories';
+import * as Retorno from '../src/Retorno.stories';
+import * as Navegacao from '../src/Navegacao.stories';
+import * as Dados from '../src/Dados.stories';
+import * as Marcas from '../src/Marcas.stories';
 
 afterEach(() => cleanup());
 class RO { observe() {} unobserve() {} disconnect() {} }
 (globalThis as any).ResizeObserver ??= RO;
 
-const MODS = { Base, Estrutura, Padroes, Temas } as Record<string, Record<string, any>>;
+const MODS = { Base, Formularios, Retorno, Estrutura, Navegacao, Padroes, Dados, Marcas, Temas } as Record<string, Record<string, any>>;
 const stories = Object.entries(MODS).flatMap(([g, m]) => Object.entries(m).filter(([k, v]) => k !== 'default' && typeof v?.render === 'function').map(([k, v]) => [`${g}/${v.name ?? k}`, v.render] as const));
 
 describe.each(themeNames.flatMap((app) => (['light', 'dark'] as const).map((mode) => [app, mode] as const)))('%s %s', (app, mode) => {

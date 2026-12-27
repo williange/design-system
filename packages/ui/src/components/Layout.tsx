@@ -100,17 +100,25 @@ export function Disclosure({ title, summary, variant = 'card', className, childr
 export const Accordion = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<typeof AC.Root>>(function Accordion({ className, ...p }, ref) {
   return <AC.Root ref={ref} className={cn('ui-accordion', className)} {...(p as any)} />;
 });
-export interface AccordionItemProps extends Omit<ComponentPropsWithoutRef<typeof AC.Item>, 'title'> { title: ReactNode; summary?: ReactNode }
+export interface AccordionItemProps extends Omit<ComponentPropsWithoutRef<typeof AC.Item>, 'title'> {
+  title: ReactNode;
+  summary?: ReactNode;
+  /** Nível do título (padrão 3). Use o que segue a hierarquia da página. */
+  level?: 2 | 3 | 4 | 5;
+}
 /** Item de Accordion: cabeçalho (h3 com botão) e conteúdo. */
-export function AccordionItem({ title, summary, className, children, ...p }: AccordionItemProps) {
+export function AccordionItem({ title, summary, level = 3, className, children, ...p }: AccordionItemProps) {
+  const H = `h${level}` as 'h3';
   return (
     <AC.Item className={cn('ui-accordion__item', className)} {...p}>
-      <AC.Header className="ui-accordion__header">
+      <AC.Header className="ui-accordion__header" asChild>
+        <H>
         <AC.Trigger className="ui-disclosure__trigger">
           <span className="ui-disclosure__title">{title}</span>
           {summary && <span className="ui-disclosure__summary">{summary}</span>}
           <ChevronDownIcon className="ui-disclosure__chev" aria-hidden="true" />
         </AC.Trigger>
+        </H>
       </AC.Header>
       <AC.Content className="ui-disclosure__content">{children}</AC.Content>
     </AC.Item>

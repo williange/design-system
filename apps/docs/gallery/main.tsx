@@ -13,10 +13,16 @@ import * as Estrutura from '../src/Estrutura.stories';
 import * as Padroes from '../src/Padroes.stories';
 import * as Temas from '../src/Temas.stories';
 import * as Fundamentos from '../src/Fundamentos.stories';
+import * as Formularios from '../src/Formularios.stories';
+import * as Retorno from '../src/Retorno.stories';
+import * as Navegacao from '../src/Navegacao.stories';
+import * as Dados from '../src/Dados.stories';
+import * as Marcas from '../src/Marcas.stories';
 
 type Mod = Record<string, any>;
 const GROUPS: { title: string; mod: Mod }[] = [
-  { title: 'Base', mod: Base }, { title: 'Estrutura', mod: Estrutura }, { title: 'Padrões dos apps', mod: Padroes },
+  { title: 'Base', mod: Base }, { title: 'Formulários', mod: Formularios }, { title: 'Retorno e estado', mod: Retorno }, { title: 'Estrutura', mod: Estrutura },
+  { title: 'Navegação', mod: Navegacao }, { title: 'Padrões dos apps', mod: Padroes }, { title: 'Dados, tempo e mídia', mod: Dados }, { title: 'Marca Pista', mod: Marcas },
   { title: 'Temas lado a lado', mod: Temas }, { title: 'Fundamentos (tokens)', mod: Fundamentos },
 ];
 const slug = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

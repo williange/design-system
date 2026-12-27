@@ -239,7 +239,7 @@ export function useCountdown(seconds: number, { autoStart = false, onEnd }: { au
     const id = setInterval(() => {
       const r = Math.max(0, r0 - Math.floor((Date.now() - t0) / 1000));
       setRemaining(r);
-      if (r === 0) { setRunning(false); endRef.current?.(); }
+      if (r === 0) { clearInterval(id); setRunning(false); endRef.current?.(); }
     }, 250);
     return () => clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
