@@ -121,34 +121,39 @@ export interface EditableTableProps<R extends { id: string }> {
   minRows?: number;
   /** Linha de total embaixo, por coluna. */
   footer?: Partial<Record<keyof R & string, ReactNode>>;
+  /** `auto` (padrão): tabela quando cabe, um cartão por linha (campo com rótulo em cima) quando a caixa tem menos de 640px.
+   *  `table`: sempre tabela, rola de lado. `stack`: sempre cartões. */
+  layout?: 'auto' | 'table' | 'stack';
   className?: string;
 }
 /** Tabela de campos editáveis com adicionar e remover linhas (ex.: rendimentos, dependentes, bens). Controlada. */
-export function EditableTable<R extends { id: string }>({ caption, columns, rows, onRowsChange, newRow, addLabel = 'Adicionar linha', minRows = 0, footer, className }: EditableTableProps<R>) {
+export function EditableTable<R extends { id: string }>({ caption, columns, rows, onRowsChange, newRow, addLabel = 'Adicionar linha', minRows = 0, footer, layout = 'auto', className }: EditableTableProps<R>) {
   const capText = typeof caption === 'string' ? caption : 'Tabela';
   const set = (i: number, key: keyof R, v: unknown) => onRowsChange(rows.map((r, j) => (j === i ? { ...r, [key]: v } : r)));
   const add = () => newRow && onRowsChange([...rows, newRow()]);
   const remove = (i: number) => onRowsChange(rows.filter((_, j) => j !== i));
+  // Papéis explícitos: a semântica de tabela continua quando o CSS empilha as células.
+  const rl = layout === 'table' ? {} : { table: { role: 'table' }, rg: { role: 'rowgroup' }, row: { role: 'row' }, ch: { role: 'columnheader' }, rh: { role: 'rowheader' }, cell: { role: 'cell' } } as const;
   return (
     <div className={cn('ui-etable', className)}>
       <div className="ui-table-wrap" tabIndex={0} role="region" aria-label={capText}>
-        <table className="ui-table ui-etable__table">
+        <table className={cn('ui-table', 'ui-etable__table', layout !== 'table' && `ui-etable--${layout}`)} {...rl.table}>
           <caption className="ui-table__caption">{caption}</caption>
-          <thead>
-            <tr>
-              {columns.map((c) => <th key={c.key} scope="col" style={{ width: c.width }} className={c.type === 'currency' || c.type === 'number' ? 'ui-num' : undefined}>{c.header}{c.required && <span className="ui-label__req" aria-hidden="true"> *</span>}</th>)}
-              <th scope="col" className="ui-etable__actions"><span className="ui-sr-only">Ações</span></th>
+          <thead {...rl.rg}>
+            <tr {...rl.row}>
+              {columns.map((c) => <th key={c.key} scope="col" {...rl.ch} style={{ width: c.width }} className={c.type === 'currency' || c.type === 'number' ? 'ui-num' : undefined}>{c.header}{c.required && <span className="ui-label__req" aria-hidden="true"> *</span>}</th>)}
+              <th scope="col" className="ui-etable__actions" {...rl.ch}><span className="ui-sr-only">Ações</span></th>
             </tr>
           </thead>
-          <tbody>
-            {rows.length === 0 && <tr><td colSpan={columns.length + 1} className="ui-etable__empty">Nenhuma linha ainda.</td></tr>}
+          <tbody {...rl.rg}>
+            {rows.length === 0 && <tr {...rl.row}><td colSpan={columns.length + 1} className="ui-etable__empty" {...rl.cell}>Nenhuma linha ainda.</td></tr>}
             {rows.map((r, i) => (
-              <tr key={r.id}>
+              <tr key={r.id} {...rl.row}>
                 {columns.map((c) => {
                   const name = `${c.header}, linha ${i + 1}`;
                   const v = r[c.key] as unknown;
                   return (
-                    <td key={c.key}>
+                    <td key={c.key} data-label={c.header} {...rl.cell}>
                       {c.type === 'currency' ? (
                         <CurrencyInput aria-label={name} value={(v as number | null) ?? null} onValueChange={(x) => set(i, c.key, x)} required={c.required} />
                       ) : c.type === 'select' ? (
@@ -162,15 +167,15 @@ export function EditableTable<R extends { id: string }>({ caption, columns, rows
                     </td>
                   );
                 })}
-                <td className="ui-etable__actions">
+                <td className="ui-etable__actions" {...rl.cell}>
                   <button type="button" className="ui-icon-btn" aria-label={`Remover linha ${i + 1}`} disabled={rows.length <= minRows} onClick={() => remove(i)}><TrashIcon /></button>
                 </td>
               </tr>
             ))}
           </tbody>
           {footer && (
-            <tfoot>
-              <tr>{columns.map((c, j) => (j === 0 && footer[c.key] == null ? <th key={c.key} scope="row">Total</th> : <td key={c.key} className={c.type === 'currency' || c.type === 'number' ? 'ui-num' : undefined}>{footer[c.key]}</td>))}<td /></tr>
+            <tfoot {...rl.rg}>
+              <tr {...rl.row}>{columns.map((c, j) => (j === 0 && footer[c.key] == null ? <th key={c.key} scope="row" {...rl.rh}>Total</th> : footer[c.key] == null ? <td key={c.key} {...rl.cell} /> : <td key={c.key} data-label={c.header} className={c.type === 'currency' || c.type === 'number' ? 'ui-num' : undefined} {...rl.cell}>{footer[c.key]}</td>))}<td {...rl.cell} /></tr>
             </tfoot>
           )}
         </table>

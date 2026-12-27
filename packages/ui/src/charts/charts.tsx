@@ -25,6 +25,8 @@ export interface CartesianChartProps extends CommonProps {
 }
 
 const AXIS = { stroke: 'var(--ds-color-line)', tick: { fill: 'var(--ds-color-ink-muted)', fontSize: 12 }, tickLine: false } as const;
+/** Eixo da categoria: pula rótulos que não cabem (celular) em vez de sobrepor. */
+const CAT_AXIS = { ...AXIS, interval: 'preserveStartEnd', minTickGap: 12 } as const;
 const GRID = { stroke: 'var(--ds-color-line)', strokeDasharray: '3 4', vertical: false } as const;
 const CURSOR = { fill: 'var(--ds-color-surface-raised)' };
 const compact = (format: (v: number) => string) => (v: number) => (Math.abs(v) >= 1000 ? new Intl.NumberFormat('pt-BR', { notation: 'compact', maximumFractionDigits: 1 }).format(v) : format(v));
@@ -57,7 +59,7 @@ export function BarChart({ title, description, data, x, series, height, format =
             </>
           ) : (
             <>
-              <XAxis dataKey={x} {...AXIS} />
+              <XAxis dataKey={x} {...CAT_AXIS} />
               <YAxis {...AXIS} axisLine={false} width={56} tickFormatter={compact(format)} />
             </>
           )}
@@ -83,7 +85,7 @@ export function LineChart({ title, description, data, x, series, height, format 
       <ResponsiveContainer width="100%" height="100%">
         <RLineChart data={data} margin={{ top: 8, right: 12, bottom: 0, left: 0 }}>
           <CartesianGrid {...GRID} />
-          <XAxis dataKey={x} {...AXIS} />
+          <XAxis dataKey={x} {...CAT_AXIS} />
           <YAxis {...AXIS} axisLine={false} width={56} tickFormatter={compact(format)} />
           <Tooltip cursor={{ stroke: 'var(--ds-color-line)' }} content={(p: any) => <ChartTooltip {...p} format={format} />} />
           {series.map((s, i) => (
@@ -103,7 +105,7 @@ export interface DonutChartProps extends CommonProps {
 }
 
 /** Rosca de partes de um total (ex.: gasto por categoria). Até 4 fatias; agrupe o resto em "Outros". */
-export function DonutChart({ title, description, data, height = 220, format = formatNumber, centerLabel, className }: DonutChartProps) {
+export function DonutChart({ title, description, data, height, format = formatNumber, centerLabel, className }: DonutChartProps) {
   const total = data.reduce((s, d) => s + d.value, 0) || 1;
   const legend = data.map((d, i) => ({ label: `${d.name} · ${formatPercent(d.value / total).replace('+', '')}`, color: seriesColor(i, d.color) }));
   return (

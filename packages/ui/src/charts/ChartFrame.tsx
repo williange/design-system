@@ -1,10 +1,10 @@
-import { useId, type ReactNode } from 'react';
+import { useId, type CSSProperties, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
 
 export interface ChartFrameProps {
   title: ReactNode;
   description?: ReactNode;
-  /** Altura do gráfico em px. */
+  /** Altura do gráfico em px. Sem ela, a altura acompanha a largura: 200px no celular, até 340px numa caixa larga. */
   height?: number;
   /** Tabela com os mesmos dados, só pra leitor de tela. */
   table: { columns: string[]; rows: (string | number)[][] };
@@ -14,7 +14,7 @@ export interface ChartFrameProps {
 }
 
 /** Moldura comum: título, legenda própria (marcador + texto) e tabela escondida com os dados. */
-export function ChartFrame({ title, description, height = 240, table, legend, className, children }: ChartFrameProps) {
+export function ChartFrame({ title, description, height, table, legend, className, children }: ChartFrameProps) {
   const id = useId();
   return (
     <figure className={cn('ui-chart', className)} aria-labelledby={`${id}-t`}>
@@ -29,7 +29,7 @@ export function ChartFrame({ title, description, height = 240, table, legend, cl
           ))}
         </ul>
       )}
-      <div className="ui-chart__plot" style={{ height }} aria-hidden="true">{children}</div>
+      <div className="ui-chart__plot" style={height ? ({ '--ui-chart-h': `${height}px` } as CSSProperties) : undefined} aria-hidden="true">{children}</div>
       <table className="ui-sr-only">
         <thead><tr>{table.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
         <tbody>{table.rows.map((r, i) => <tr key={i}>{r.map((v, j) => (j === 0 ? <th key={j} scope="row">{v}</th> : <td key={j}>{v}</td>))}</tr>)}</tbody>

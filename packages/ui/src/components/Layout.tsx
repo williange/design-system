@@ -58,11 +58,13 @@ export interface AppHeaderProps extends Omit<HTMLAttributes<HTMLElement>, 'title
   actions?: ReactNode;
   /** Preso no topo ao rolar. */
   sticky?: boolean;
+  /** Largura máxima do conteúdo, igual à do <Container> da página: `content` (padrão, 1200px), `wide` (1600px), `narrow` ou `full`. */
+  width?: 'narrow' | 'content' | 'wide' | 'full';
 }
 /** Cabeçalho do app: marca, navegação e ações. Em telas estreitas a navegação rola na horizontal. */
-export function AppHeader({ logo, nav, actions, sticky = true, className, ...p }: AppHeaderProps) {
+export function AppHeader({ logo, nav, actions, sticky = true, width, className, ...p }: AppHeaderProps) {
   return (
-    <header className={cn('ui-header', sticky && 'ui-header--sticky', className)} {...p}>
+    <header className={cn('ui-header', sticky && 'ui-header--sticky', className)} data-width={width} {...p}>
       <div className="ui-header__row">
         <div className="ui-header__logo">{logo}</div>
         {nav && <div className="ui-header__nav">{nav}</div>}
