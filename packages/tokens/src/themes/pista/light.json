@@ -171,6 +171,9 @@
         "$value": "{color.pista.amarelo.500}"
       }
     },
+    "on-gradient": {
+      "$value": "{color.pista.grafite.925}"
+    },
     "focus": {
       "$value": "{color.pista.grafite.925}"
     }

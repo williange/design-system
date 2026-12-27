@@ -35,6 +35,7 @@ module.exports = {
         "chart-4": "var(--ds-color-chart-4)",
         "gradient-start": "var(--ds-color-gradient-start)",
         "gradient-end": "var(--ds-color-gradient-end)",
+        "on-gradient": "var(--ds-color-on-gradient)",
         "focus": "var(--ds-color-focus)"
       },
       "fontFamily": {

@@ -3,7 +3,7 @@
 // 2. copia o CSS dos componentes pra dist/ (só usa var(--ds-*), vale pra qualquer tema).
 import fs from 'node:fs';
 import path from 'node:path';
-for (const f of fs.readdirSync('dist').filter((f) => f.endsWith('.js'))) {
+for (const f of fs.readdirSync('dist', { recursive: true }).map(String).filter((f) => f.endsWith('.js'))) {
   const p = path.join('dist', f);
   const s = fs.readFileSync(p, 'utf8');
   if (!s.startsWith('"use client"')) fs.writeFileSync(p, '"use client";\n' + s);

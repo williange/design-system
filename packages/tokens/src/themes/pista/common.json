@@ -73,6 +73,10 @@
       "family": {
         "$type": "fontFamily",
         "$value": "{font.display}"
+      },
+      "stretch": {
+        "$type": "other",
+        "$value": "82%"
       }
     },
     "section": {
@@ -101,6 +105,10 @@
       "family": {
         "$type": "fontFamily",
         "$value": "{font.display}"
+      },
+      "stretch": {
+        "$type": "other",
+        "$value": "82%"
       }
     },
     "body": {

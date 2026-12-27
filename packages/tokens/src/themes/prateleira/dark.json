@@ -161,6 +161,14 @@
         }
       }
     },
+    "on-gradient": {
+      "$value": "{color.prateleira.folha.75}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
     "focus": {
       "$value": "{color.prateleira.garrafa.300}"
     }

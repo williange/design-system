@@ -45,6 +45,7 @@
   --color-chart-4: var(--ds-color-chart-4);
   --color-gradient-start: var(--ds-color-gradient-start);
   --color-gradient-end: var(--ds-color-gradient-end);
+  --color-on-gradient: var(--ds-color-on-gradient);
   --color-focus: var(--ds-color-focus);
   --font-display: var(--ds-font-display);
   --font-sans: var(--ds-font-body);

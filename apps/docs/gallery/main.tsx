@@ -13,10 +13,16 @@ import * as Estrutura from '../src/Estrutura.stories';
 import * as Padroes from '../src/Padroes.stories';
 import * as Temas from '../src/Temas.stories';
 import * as Fundamentos from '../src/Fundamentos.stories';
+import * as Formularios from '../src/Formularios.stories';
+import * as Retorno from '../src/Retorno.stories';
+import * as Navegacao from '../src/Navegacao.stories';
+import * as Dados from '../src/Dados.stories';
+import * as Marcas from '../src/Marcas.stories';
 
 type Mod = Record<string, any>;
 const GROUPS: { title: string; mod: Mod }[] = [
-  { title: 'Base', mod: Base }, { title: 'Estrutura', mod: Estrutura }, { title: 'Padrões dos apps', mod: Padroes },
+  { title: 'Base', mod: Base }, { title: 'Formulários', mod: Formularios }, { title: 'Retorno e estado', mod: Retorno }, { title: 'Estrutura', mod: Estrutura },
+  { title: 'Navegação', mod: Navegacao }, { title: 'Padrões dos apps', mod: Padroes }, { title: 'Dados, tempo e mídia', mod: Dados }, { title: 'Marca Pista', mod: Marcas },
   { title: 'Temas lado a lado', mod: Temas }, { title: 'Fundamentos (tokens)', mod: Fundamentos },
 ];
 const slug = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -63,7 +69,7 @@ function App() {
             <h1>Componentes dos apps, um tema por app</h1>
             <p>Os mesmos componentes React (Radix) no Somar, no Pista e no Prateleira. Nenhuma cor fixa: tudo lê os tokens <code>--ds-color-*</code>. Troque o app e o modo no topo. Valores de exemplo.</p>
             <ul className="g-figs">
-              <li><b>15</b><span>componentes</span></li><li><b>3 × 2</b><span>temas × modos</span></li><li><b>30</b><span>testes, com axe</span></li><li><b>0</b><span>cores fixas no CSS</span></li>
+              <li><b>51</b><span>componentes</span></li><li><b>3 × 2</b><span>temas × modos</span></li><li><b>308</b><span>testes, com axe</span></li><li><b>0</b><span>cores fixas no CSS</span></li>
             </ul>
           </section>
           {STORIES.map((s) => {
@@ -79,7 +85,7 @@ function App() {
             );
           })}
         </main>
-        <footer className="g-foot">Gerado das histórias do Storybook de @williange/ui 0.1.0. Prévia privada; nada publicado em registro de pacotes.</footer>
+        <footer className="g-foot">Gerado das histórias do Storybook de @williange/ui 0.2. Prévia privada.</footer>
       </ToastProvider>
     </TooltipProvider>
   );

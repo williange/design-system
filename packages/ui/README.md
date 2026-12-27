@@ -1,20 +1,26 @@
 # `@williange/ui`
 
-Componentes React em cima dos primitivos Radix, estilizados **só** pelos tokens semânticos de `@williange/tokens`. Nenhuma cor fixa: o CSS usa 63 variáveis `--ds-*` diferentes e um teste trava qualquer hex, `rgb()` ou nome de cor.
+Componentes React em cima dos primitivos Radix, estilizados **só** pelos tokens semânticos de `@williange/tokens`. Nenhuma cor fixa: o CSS usa 71 variáveis `--ds-*` diferentes e um teste trava qualquer hex, `rgb()` ou nome de cor.
 
 | Grupo | Componentes |
 |---|---|
-| Base | `Button` (primary, secondary, ghost, danger; sm/md/lg; `loading`, `asChild`), `Field` (rótulo + dica + erro), `Input` (prefixo/sufixo), `Select`, `Checkbox` (com indeterminado), `Switch`, `Badge` (neutral, success, warning, danger, info, brand) |
-| Estrutura | `Card` (surface, raised, panel), `Dialog` (folha de baixo no celular), `Tabs` (line, pill), `ToastProvider` + `useToast`, `Tooltip` |
-| Padrões | `StatCard` (card de número com variação), `TransactionTable` (tabela de lançamentos), `EmptyState` |
-| Gráficos (`@williange/ui/charts`) | `BarChart`, `LineChart`, `DonutChart` (Recharts, opcional) |
+| Base | `Button` (primary, secondary, ghost, danger, inverse, inverse-outline; sm/md/lg; `loading`, `asChild`), `Field` (rótulo + dica + erro), `Input` (prefixo/sufixo), `Select`, `Checkbox` (com indeterminado), `Switch`, `Badge` (neutral, success, warning, danger, info, brand) |
+| Formulários | `CurrencyInput` (reais → centavos, aceita 1.234,56), `Textarea` (contador, cresce), `CheckboxGroup` e `RadioGroup` (list ou card com certa/errada), `ToggleGroup` (segmented ou chips, único ou múltiplo, opção "Todas"), `FilterChips`, `Slider`, `FileInput` (arrastar, limite de tamanho) |
+| Retorno e estado | `Alert` (inline, banner, fixo), `ProgressBar` (brand, goal, budget com "passou X%", linha de corte), `StatusList` + `StatusItem` (Em dia, Atenção, Falta), `KeyValueList`, `Amount` (+/− com cor), `Skeleton`, `Avatar`, `AvatarGroup` |
+| Estrutura | `Card` (surface, raised, panel), `Dialog` (folha de baixo no celular), `Tabs` (line, pill), `ToastProvider` + `useToast`, `Tooltip`, `Disclosure`, `Accordion` + `AccordionItem` |
+| Navegação | `AppHeader`, `NavBar` (tabs, pills, bottom; `linkAs` pro Link do Next.js; `aria-current`), `Steps`, `NumberGrid` (mapa de questões), `ColorModeToggle` + `useColorMode` + `colorModeScript` |
+| Padrões | `StatCard`, `TransactionTable` (telas largas), `TransactionList` + `TransactionListItem` (celular, abre e fecha), `EmptyState`, `TicketCard` (degradê com canhoto), `EditableTable` (linhas de campos, adicionar e remover), `ShareBar` (partes de um total), `BarList` (barras horizontais com linha de corte), `Countdown` + `useCountdown`, `SpeechPlayer` (voz do navegador), `SourceList`, `CodeBlock` |
+| Gráficos (`@williange/ui/charts`) | `BarChart` (agora com `orientation="horizontal"` e `reference`), `LineChart`, `DonutChart` (Recharts, opcional) |
+| Marca Pista (`@williange/ui/brands/pista`) | `PistaLogo`, `PistaMark`, `pistaIcons` (13 pictogramas: home, exam, routes, english, plan, timer, source, plane, book, chart, speaker, settings, ticket) |
+| Utilidades | `formatBRL`, `formatSignedBRL`, `formatNumber`, `formatPercent`, `formatDay`, `parseBRL`, `formatCentsInput`, `formatClock`, `daysUntil`, `cn`, `icons` |
 
-Tamanho: núcleo 23 KB (5,4 KB gzip), gráficos 7,4 KB (2,1 KB gzip) sem Recharts, CSS 26 KB (4,8 KB gzip).
+Tamanho (0.2): núcleo 73 KB (16,4 KB gzip), gráficos 8 KB (2,3 KB gzip) sem Recharts, marca Pista 5 KB (1,4 KB gzip), CSS 63 KB (9,6 KB gzip).
 
 ## Usar num app (Next.js)
 
 ```css
-/* app/globals.css */
+/* app/globals.css (a primeira linha importa com Tailwind v4; sem Tailwind é inofensiva) */
+@layer theme, base, ds-ui, components, utilities;
 @import "@williange/tokens/css/somar.css";   /* ou pista.css / prateleira.css */
 @import "@williange/ui/styles.css";
 ```
@@ -45,9 +51,11 @@ Todo `.js` sai com `"use client"` no topo, então funciona importado direto de u
 - **Estado nunca é só cor**: `Badge` traz ícone por tom; `StatCard` tem seta + palavra escondida ("subiu", "caiu"); `TransactionTable` sempre mostra `+` ou `−`.
 - **Acessibilidade**: `Field` liga `aria-describedby`/`aria-invalid`; gráficos são `<figure>` com título e uma tabela escondida com os mesmos dados; alvos de toque de 44 px; foco visível com `--ds-color-focus`; animações desligam com `prefers-reduced-motion`.
 - **Sobrescrever**: tudo fica em `@layer ds-ui`, então qualquer CSS do app ganha sem `!important`. Classes com prefixo `ui-`.
+- **Tailwind v4**: o reset (`@layer base`) apagava fundo e espaçamento de botões e campos quando o `ds-ui` era declarado antes dele. A ordem `theme, base, ds-ui, components, utilities` resolve: o reset fica embaixo e os utilitários (`className="mt-4"`) ainda ganham dos componentes.
+- **Fundo com degradê**: `Card variant="panel"`, `StatCard variant="panel"` e `TicketCard` usam `--ds-color-on-gradient` (no Pista claro o degradê é amarelo e o texto é grafite). Botões em cima deles: `variant="inverse"` (cheio) e `"inverse-outline"` (contorno). Num painel liso escuro, marque o contêiner com `data-surface="panel"`.
 
 ## Testes
 
-`pnpm --filter @williange/ui test`: 30 testes (Vitest + Testing Library + axe): teclado (Select, Tabs, Switch, Esc no Dialog e foco de volta), ligações aria, regras de cor do StatCard e da tabela, tabela escondida dos gráficos, CSS sem cor fixa e com toda `var(--ds-*)` existente nos três temas.
-`pnpm --filter @williange/docs test`: cada história do Storybook nos 3 temas × claro/escuro com axe (78 casos).
+`pnpm --filter @williange/ui test`: 80 testes (Vitest + Testing Library + axe): teclado (Select, Tabs, Switch, Esc no Dialog e foco de volta), ligações aria, regras de cor do StatCard e da tabela, tabela escondida dos gráficos, CSS sem cor fixa e com toda `var(--ds-*)` existente nos três temas.
+`pnpm --filter @williange/docs test`: cada história do Storybook nos 3 temas × claro/escuro com axe (228 casos).
 Contraste fica nos testes de `@williange/tokens` (jsdom não calcula cor).

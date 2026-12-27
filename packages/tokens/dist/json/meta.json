@@ -20,6 +20,7 @@
           "color-neutral-bg",
           "color-gradient-start",
           "color-gradient-end",
+          "color-on-gradient",
           "color-focus",
           "radius-xl",
           "type-title-size",
@@ -51,6 +52,7 @@
           "color-neutral-bg",
           "color-gradient-start",
           "color-gradient-end",
+          "color-on-gradient",
           "color-focus"
         ]
       },
@@ -88,6 +90,7 @@
           "color-chart-4": "color.cinza.500",
           "color-gradient-start": "color.somar.petroleo.900",
           "color-gradient-end": "color.somar.petroleo.700",
+          "color-on-gradient": "color.somar.petroleo.100",
           "color-focus": "color.azul.600",
           "font-display": "fontFamily.nunito",
           "font-body": "fontFamily.nunitoSans",
@@ -104,10 +107,12 @@
           "type-title-line": "lineHeight.34",
           "type-title-weight": "fontWeight.extrabold",
           "type-title-family": "font.display",
+          "type-title-stretch": null,
           "type-section-size": "fontSize.18",
           "type-section-line": "lineHeight.24",
           "type-section-weight": "fontWeight.extrabold",
           "type-section-family": "font.display",
+          "type-section-stretch": null,
           "type-body-size": "fontSize.16",
           "type-body-line": "lineHeight.24",
           "type-body-weight": "fontWeight.regular",
@@ -154,6 +159,7 @@
           "color-chart-4": "color.cinza.400",
           "color-gradient-start": "color.somar.petroleo.800",
           "color-gradient-end": "color.somar.petroleo.950",
+          "color-on-gradient": "color.somar.petroleo.100",
           "color-focus": "color.azul.300"
         }
       }
@@ -237,6 +243,7 @@
           "color-chart-4": "color.cinza.500",
           "color-gradient-start": "color.pista.amarelo.400",
           "color-gradient-end": "color.pista.amarelo.500",
+          "color-on-gradient": "color.pista.grafite.925",
           "color-focus": "color.pista.grafite.925",
           "font-display": "fontFamily.archivo",
           "font-body": "fontFamily.atkinson",
@@ -253,10 +260,12 @@
           "type-title-line": "lineHeight.34",
           "type-title-weight": "fontWeight.extrabold",
           "type-title-family": "font.display",
+          "type-title-stretch": null,
           "type-section-size": "fontSize.20",
           "type-section-line": "lineHeight.22",
           "type-section-weight": "fontWeight.extrabold",
           "type-section-family": "font.display",
+          "type-section-stretch": null,
           "type-body-size": "fontSize.16",
           "type-body-line": "lineHeight.24",
           "type-body-weight": "fontWeight.regular",
@@ -303,6 +312,7 @@
           "color-chart-4": "color.cinza.400",
           "color-gradient-start": "color.pista.amarelo.900",
           "color-gradient-end": "color.pista.grafite.850",
+          "color-on-gradient": "color.pista.grafite.100",
           "color-focus": "color.pista.amarelo.350"
         }
       }
@@ -322,6 +332,7 @@
           "color-chart-4",
           "color-gradient-start",
           "color-gradient-end",
+          "color-on-gradient",
           "radius-xl"
         ],
         "dark": [
@@ -336,7 +347,8 @@
           "color-chart-3",
           "color-chart-4",
           "color-gradient-start",
-          "color-gradient-end"
+          "color-gradient-end",
+          "color-on-gradient"
         ]
       },
       "refs": {
@@ -373,6 +385,7 @@
           "color-chart-4": "color.cinza.500",
           "color-gradient-start": "color.prateleira.garrafa.800",
           "color-gradient-end": "color.prateleira.garrafa.600",
+          "color-on-gradient": "color.white",
           "color-focus": "color.prateleira.garrafa.800",
           "font-display": "fontFamily.bricolage",
           "font-body": "fontFamily.inter",
@@ -389,10 +402,12 @@
           "type-title-line": "lineHeight.34",
           "type-title-weight": "fontWeight.bold",
           "type-title-family": "font.display",
+          "type-title-stretch": null,
           "type-section-size": "fontSize.17",
           "type-section-line": "lineHeight.22",
           "type-section-weight": "fontWeight.bold",
           "type-section-family": "font.display",
+          "type-section-stretch": null,
           "type-body-size": "fontSize.15",
           "type-body-line": "lineHeight.20",
           "type-body-weight": "fontWeight.regular",
@@ -439,6 +454,7 @@
           "color-chart-4": "color.cinza.400",
           "color-gradient-start": "color.prateleira.garrafa.900",
           "color-gradient-end": "color.prateleira.folha.950",
+          "color-on-gradient": "color.prateleira.folha.75",
           "color-focus": "color.prateleira.garrafa.300"
         }
       }

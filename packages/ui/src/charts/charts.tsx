@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import {
-  Bar, BarChart as RBarChart, CartesianGrid, Cell, Line, LineChart as RLineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
+  Bar, BarChart as RBarChart, CartesianGrid, Cell, Line, LineChart as RLineChart, Pie, PieChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts';
 import { formatNumber, formatPercent } from '../lib/format';
 import { ChartFrame } from './ChartFrame';
@@ -33,20 +33,42 @@ const tableOf = (data: Row[], x: string, series: Series[], format: (v: number) =
   rows: data.map((d) => [String(d[x]), ...series.map((s) => format(Number(d[s.key])))]),
 });
 
+export interface BarChartProps extends CartesianChartProps {
+  stacked?: boolean;
+  /** `vertical` (colunas, padrão) ou `horizontal` (barras deitadas; bom pra rótulos longos). */
+  orientation?: 'vertical' | 'horizontal';
+  /** Linha de referência no eixo dos valores (ex.: nota de corte, orçamento). */
+  reference?: { value: number; label: string };
+}
+
 /** Barras por categoria/período. Ex.: entrada × saída por mês com color 'success' e 'danger'. */
-export function BarChart({ title, description, data, x, series, height, format = formatNumber, className, stacked }: CartesianChartProps & { stacked?: boolean }) {
+export function BarChart({ title, description, data, x, series, height, format = formatNumber, className, stacked, orientation = 'vertical', reference }: BarChartProps) {
+  const horiz = orientation === 'horizontal';
   const legend = series.map((s, i) => ({ label: s.label, color: seriesColor(i, s.color) }));
   return (
-    <ChartFrame title={title} description={description} height={height} legend={legend} table={tableOf(data, x, series, format)} className={className}>
+    <ChartFrame title={title} description={description ?? (reference ? `Linha: ${reference.label}` : undefined)} height={height} legend={legend} table={tableOf(data, x, series, format)} className={className}>
       <ResponsiveContainer width="100%" height="100%">
-        <RBarChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }} barGap={4}>
-          <CartesianGrid {...GRID} />
-          <XAxis dataKey={x} {...AXIS} />
-          <YAxis {...AXIS} axisLine={false} width={56} tickFormatter={compact(format)} />
+        <RBarChart data={data} layout={horiz ? 'vertical' : 'horizontal'} margin={{ top: 8, right: horiz ? 24 : 8, bottom: 0, left: 0 }} barGap={4}>
+          <CartesianGrid {...GRID} vertical={horiz} horizontal={!horiz} />
+          {horiz ? (
+            <>
+              <XAxis type="number" {...AXIS} tickFormatter={compact(format)} />
+              <YAxis type="category" dataKey={x} {...AXIS} axisLine={false} width={96} />
+            </>
+          ) : (
+            <>
+              <XAxis dataKey={x} {...AXIS} />
+              <YAxis {...AXIS} axisLine={false} width={56} tickFormatter={compact(format)} />
+            </>
+          )}
           <Tooltip cursor={CURSOR} content={(p: any) => <ChartTooltip {...p} format={format} />} />
           {series.map((s, i) => (
-            <Bar key={s.key} dataKey={s.key} name={s.label} fill={seriesColor(i, s.color)} radius={stacked ? 0 : [4, 4, 0, 0]} stackId={stacked ? 'a' : undefined} maxBarSize={40} isAnimationActive={false} />
+            <Bar key={s.key} dataKey={s.key} name={s.label} fill={seriesColor(i, s.color)} radius={stacked ? 0 : horiz ? [0, 4, 4, 0] : [4, 4, 0, 0]} stackId={stacked ? 'a' : undefined} maxBarSize={40} isAnimationActive={false} />
           ))}
+          {reference && (
+            <ReferenceLine {...(horiz ? { x: reference.value } : { y: reference.value })} stroke="var(--ds-color-ink)" strokeWidth={2} strokeDasharray="6 4"
+              label={{ value: reference.label, position: horiz ? 'top' : 'insideTopRight', fill: 'var(--ds-color-ink)', fontSize: 12 }} ifOverflow="extendDomain" />
+          )}
         </RBarChart>
       </ResponsiveContainer>
     </ChartFrame>

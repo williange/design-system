@@ -71,6 +71,20 @@
       "pass": true
     },
     {
+      "fg": "on-gradient",
+      "bg": "gradient-start",
+      "min": 4.5,
+      "ratio": 13.76,
+      "pass": true
+    },
+    {
+      "fg": "on-gradient",
+      "bg": "gradient-end",
+      "min": 4.5,
+      "ratio": 9.45,
+      "pass": true
+    },
+    {
       "fg": "on-danger",
       "bg": "danger",
       "min": 4.5,
@@ -231,6 +245,20 @@
       "bg": "panel",
       "min": 4.5,
       "ratio": 16.27,
+      "pass": true
+    },
+    {
+      "fg": "on-gradient",
+      "bg": "gradient-start",
+      "min": 4.5,
+      "ratio": 12.71,
+      "pass": true
+    },
+    {
+      "fg": "on-gradient",
+      "bg": "gradient-end",
+      "min": 4.5,
+      "ratio": 15.02,
       "pass": true
     },
     {
@@ -397,6 +425,20 @@
       "pass": true
     },
     {
+      "fg": "on-gradient",
+      "bg": "gradient-start",
+      "min": 4.5,
+      "ratio": 12.73,
+      "pass": true
+    },
+    {
+      "fg": "on-gradient",
+      "bg": "gradient-end",
+      "min": 4.5,
+      "ratio": 10.65,
+      "pass": true
+    },
+    {
       "fg": "on-danger",
       "bg": "danger",
       "min": 4.5,
@@ -557,6 +599,20 @@
       "bg": "panel",
       "min": 4.5,
       "ratio": 14.17,
+      "pass": true
+    },
+    {
+      "fg": "on-gradient",
+      "bg": "gradient-start",
+      "min": 4.5,
+      "ratio": 10.16,
+      "pass": true
+    },
+    {
+      "fg": "on-gradient",
+      "bg": "gradient-end",
+      "min": 4.5,
+      "ratio": 13.49,
       "pass": true
     },
     {
@@ -723,6 +779,20 @@
       "pass": true
     },
     {
+      "fg": "on-gradient",
+      "bg": "gradient-start",
+      "min": 4.5,
+      "ratio": 9.63,
+      "pass": true
+    },
+    {
+      "fg": "on-gradient",
+      "bg": "gradient-end",
+      "min": 4.5,
+      "ratio": 6.28,
+      "pass": true
+    },
+    {
       "fg": "on-danger",
       "bg": "danger",
       "min": 4.5,
@@ -883,6 +953,20 @@
       "bg": "panel",
       "min": 4.5,
       "ratio": 16.71,
+      "pass": true
+    },
+    {
+      "fg": "on-gradient",
+      "bg": "gradient-start",
+      "min": 4.5,
+      "ratio": 12.54,
+      "pass": true
+    },
+    {
+      "fg": "on-gradient",
+      "bg": "gradient-end",
+      "min": 4.5,
+      "ratio": 15.96,
       "pass": true
     },
     {

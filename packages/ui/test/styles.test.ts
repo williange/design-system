@@ -24,6 +24,7 @@ describe('styles.css', () => {
   });
 
   it('fica numa @layer pra o app sobrescrever sem !important', () => {
-    expect(css.trim().startsWith('@layer ds-ui')).toBe(true);
+    expect(css.trim().startsWith('@layer theme, base, ds-ui, components, utilities;')).toBe(true);
+    expect(css).toMatch(/@layer ds-ui \{/);
   });
 });

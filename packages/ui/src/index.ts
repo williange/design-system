@@ -18,7 +18,24 @@ export { Tooltip, TooltipProvider, type TooltipProps } from './components/Toolti
 export { StatCard, type StatCardProps, type StatDelta } from './components/StatCard';
 export { TransactionTable, type TransactionTableProps, type Transaction } from './components/TransactionTable';
 export { EmptyState, type EmptyStateProps } from './components/EmptyState';
+// Formulários
+export { Textarea, CurrencyInput, CheckboxGroup, RadioGroup, ToggleGroup, FilterChips, Slider, FileInput,
+  type TextareaProps, type CurrencyInputProps, type CheckboxGroupProps, type ChoiceOption, type RadioGroupProps, type RadioOption,
+  type ToggleGroupProps, type ToggleOption, type SliderProps, type FileInputProps } from './components/Forms';
+// Retorno e estado
+export { Alert, ProgressBar, StatusList, StatusItem, KeyValueList, Amount, Skeleton, Avatar, AvatarGroup,
+  type AlertProps, type AlertTone, type ProgressBarProps, type ProgressTone, type ItemStatus, type StatusItemProps, type KeyValueItem, type KeyValueListProps,
+  type AmountProps, type SkeletonProps, type AvatarProps, type AvatarGroupProps } from './components/Feedback';
+// Navegação e estrutura
+export { AppHeader, NavBar, Disclosure, Accordion, AccordionItem, TransactionList, TransactionListItem, CodeBlock, Steps, NumberGrid, SourceList,
+  type AppHeaderProps, type NavBarProps, type NavItem, type DisclosureProps, type AccordionItemProps, type TransactionListItemProps, type CodeBlockProps,
+  type StepsProps, type StepItem, type NumberGridProps, type GridItemStatus, type SourceListProps, type SourceItem } from './components/Layout';
+// Dados, tempo e mídia
+export { ShareBar, BarList, EditableTable, TicketCard, Countdown, useCountdown, formatClock, daysUntil, SpeechPlayer, ColorModeToggle, useColorMode, colorModeScript,
+  type ShareBarProps, type ShareItem, type BarListProps, type BarListItem, type EditableTableProps, type EditableColumn, type TicketCardProps,
+  type CountdownProps, type UseCountdown, type SpeechPlayerProps, type ColorMode, type ColorModeToggleProps } from './components/Data';
 // Utilidades
+export { parseBRL, formatCentsInput } from './lib/money';
 export { cn } from './lib/cn';
 export { formatBRL, formatSignedBRL, formatNumber, formatPercent, formatDay } from './lib/format';
 export * as icons from './lib/icons';

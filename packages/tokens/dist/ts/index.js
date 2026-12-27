@@ -40,6 +40,7 @@ export const themes = {
           "start": "#0f2a2e",
           "end": "#23454b"
         },
+        "on-gradient": "#eef6f5",
         "focus": "#2457c5"
       },
       "font": {
@@ -64,13 +65,15 @@ export const themes = {
           "size": 28,
           "line": 34,
           "weight": 800,
-          "family": "Nunito"
+          "family": "Nunito",
+          "stretch": "100%"
         },
         "section": {
           "size": 18,
           "line": 24,
           "weight": 800,
-          "family": "Nunito"
+          "family": "Nunito",
+          "stretch": "100%"
         },
         "body": {
           "size": 16,
@@ -176,6 +179,7 @@ export const themes = {
           "start": "#143036",
           "end": "#0d2226"
         },
+        "on-gradient": "#eef6f5",
         "focus": "#7aa2ff"
       },
       "font": {
@@ -200,13 +204,15 @@ export const themes = {
           "size": 28,
           "line": 34,
           "weight": 800,
-          "family": "Nunito"
+          "family": "Nunito",
+          "stretch": "100%"
         },
         "section": {
           "size": 18,
           "line": 24,
           "weight": 800,
-          "family": "Nunito"
+          "family": "Nunito",
+          "stretch": "100%"
         },
         "body": {
           "size": 16,
@@ -314,6 +320,7 @@ export const themes = {
           "start": "#ffd21f",
           "end": "#ffb81c"
         },
+        "on-gradient": "#121417",
         "focus": "#121417"
       },
       "font": {
@@ -338,13 +345,15 @@ export const themes = {
           "size": 32,
           "line": 34,
           "weight": 800,
-          "family": "Archivo"
+          "family": "Archivo",
+          "stretch": "82%"
         },
         "section": {
           "size": 20,
           "line": 22,
           "weight": 800,
-          "family": "Archivo"
+          "family": "Archivo",
+          "stretch": "82%"
         },
         "body": {
           "size": 16,
@@ -450,6 +459,7 @@ export const themes = {
           "start": "#3a3218",
           "end": "#1a1d22"
         },
+        "on-gradient": "#e6e6e0",
         "focus": "#d9b95e"
       },
       "font": {
@@ -474,13 +484,15 @@ export const themes = {
           "size": 32,
           "line": 34,
           "weight": 800,
-          "family": "Archivo"
+          "family": "Archivo",
+          "stretch": "82%"
         },
         "section": {
           "size": 20,
           "line": 22,
           "weight": 800,
-          "family": "Archivo"
+          "family": "Archivo",
+          "stretch": "82%"
         },
         "body": {
           "size": 16,
@@ -588,6 +600,7 @@ export const themes = {
           "start": "#1f4d3a",
           "end": "#2f6b52"
         },
+        "on-gradient": "#ffffff",
         "focus": "#1f4d3a"
       },
       "font": {
@@ -612,13 +625,15 @@ export const themes = {
           "size": 28,
           "line": 34,
           "weight": 700,
-          "family": "Bricolage Grotesque"
+          "family": "Bricolage Grotesque",
+          "stretch": "100%"
         },
         "section": {
           "size": 17,
           "line": 22,
           "weight": 700,
-          "family": "Bricolage Grotesque"
+          "family": "Bricolage Grotesque",
+          "stretch": "100%"
         },
         "body": {
           "size": 15,
@@ -724,6 +739,7 @@ export const themes = {
           "start": "#1e2d26",
           "end": "#101613"
         },
+        "on-gradient": "#eaf1ec",
         "focus": "#8fcbae"
       },
       "font": {
@@ -748,13 +764,15 @@ export const themes = {
           "size": 28,
           "line": 34,
           "weight": 700,
-          "family": "Bricolage Grotesque"
+          "family": "Bricolage Grotesque",
+          "stretch": "100%"
         },
         "section": {
           "size": 17,
           "line": 22,
           "weight": 700,
-          "family": "Bricolage Grotesque"
+          "family": "Bricolage Grotesque",
+          "stretch": "100%"
         },
         "body": {
           "size": 15,
@@ -865,6 +883,7 @@ export const vars = {
       "start": "var(--ds-color-gradient-start)",
       "end": "var(--ds-color-gradient-end)"
     },
+    "on-gradient": "var(--ds-color-on-gradient)",
     "focus": "var(--ds-color-focus)"
   },
   "font": {
@@ -889,13 +908,15 @@ export const vars = {
       "size": "var(--ds-type-title-size)",
       "line": "var(--ds-type-title-line)",
       "weight": "var(--ds-type-title-weight)",
-      "family": "var(--ds-type-title-family)"
+      "family": "var(--ds-type-title-family)",
+      "stretch": "var(--ds-type-title-stretch)"
     },
     "section": {
       "size": "var(--ds-type-section-size)",
       "line": "var(--ds-type-section-line)",
       "weight": "var(--ds-type-section-weight)",
-      "family": "var(--ds-type-section-family)"
+      "family": "var(--ds-type-section-family)",
+      "stretch": "var(--ds-type-section-stretch)"
     },
     "body": {
       "size": "var(--ds-type-body-size)",

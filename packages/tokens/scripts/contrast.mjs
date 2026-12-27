@@ -8,7 +8,7 @@ export const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => 
 export const PAIRS = [
   ['ink', 'bg', 4.5], ['ink', 'surface', 4.5], ['ink-muted', 'bg', 4.5], ['ink-muted', 'surface', 4.5],
   ['primary-text', 'bg', 4.5], ['primary-text', 'surface', 4.5], ['on-primary', 'primary', 4.5],
-  ['on-accent', 'accent', 4.5], ['on-highlight', 'highlight', 4.5], ['on-panel', 'panel', 4.5], ['on-danger', 'danger', 4.5],
+  ['on-accent', 'accent', 4.5], ['on-highlight', 'highlight', 4.5], ['on-panel', 'panel', 4.5], ['on-gradient', 'gradient-start', 4.5], ['on-gradient', 'gradient-end', 4.5], ['on-danger', 'danger', 4.5],
   ['success', 'surface', 4.5], ['danger', 'surface', 4.5],
   ['success', 'success-bg', 4.5], ['danger', 'danger-bg', 4.5], ['warning', 'warning-bg', 4.5], ['info', 'info-bg', 4.5], ['neutral', 'neutral-bg', 4.5],
   ['chart-1', 'surface', 3], ['chart-2', 'surface', 3], ['chart-3', 'surface', 3], ['chart-4', 'surface', 3], ['focus', 'bg', 3],

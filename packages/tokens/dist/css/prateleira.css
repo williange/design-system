@@ -54,6 +54,7 @@
   --ds-color-chart-4: #7b8594;
   --ds-color-gradient-start: #1f4d3a;
   --ds-color-gradient-end: #2f6b52;
+  --ds-color-on-gradient: #ffffff;
   --ds-color-focus: #1f4d3a;
   --ds-font-display: "Bricolage Grotesque", system-ui, sans-serif;
   --ds-font-body: Inter, system-ui, sans-serif;
@@ -70,10 +71,12 @@
   --ds-type-title-line: 34px;
   --ds-type-title-weight: 700;
   --ds-type-title-family: "Bricolage Grotesque", system-ui, sans-serif;
+  --ds-type-title-stretch: 100%;
   --ds-type-section-size: 17px;
   --ds-type-section-line: 22px;
   --ds-type-section-weight: 700;
   --ds-type-section-family: "Bricolage Grotesque", system-ui, sans-serif;
+  --ds-type-section-stretch: 100%;
   --ds-type-body-size: 15px;
   --ds-type-body-line: 20px;
   --ds-type-body-weight: 400;
@@ -122,6 +125,7 @@
     --ds-color-chart-4: #8e98a8;
     --ds-color-gradient-start: #1e2d26;
     --ds-color-gradient-end: #101613;
+    --ds-color-on-gradient: #eaf1ec;
     --ds-color-focus: #8fcbae;
   }
 }
@@ -159,5 +163,6 @@
   --ds-color-chart-4: #8e98a8;
   --ds-color-gradient-start: #1e2d26;
   --ds-color-gradient-end: #101613;
+  --ds-color-on-gradient: #eaf1ec;
   --ds-color-focus: #8fcbae;
 }

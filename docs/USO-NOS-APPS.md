@@ -30,6 +30,10 @@ pnpm add recharts            # só se usar @williange/ui/charts
 
 ```css
 /* app/globals.css */
+/* 1ª linha, antes de qualquer @import: ordem das camadas. Sem ela, no Tailwind v4 o reset (base)
+   ganha dos componentes e apaga fundo e espaçamento de botões e campos. */
+@layer theme, base, ds-ui, components, utilities;
+
 @import "@williange/tokens/css/somar.css";      /* somar | pista | prateleira */
 @import "@williange/ui/styles.css";
 
@@ -37,6 +41,8 @@ pnpm add recharts            # só se usar @williange/ui/charts
 @import "tailwindcss";
 @import "@williange/tokens/tailwind/theme.css";
 ```
+
+A partir da 0.2 o `styles.css` já traz essa linha, mas ela só vale se for a primeira declaração de camadas da página. Com o Next.js juntando CSS, não dá pra garantir, então mantenha no topo do `globals.css`.
 
 Tailwind v3: `presets: [require('@williange/tokens/tailwind/preset')]` no `tailwind.config.js`.
 
@@ -59,6 +65,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 Os componentes já saem com `"use client"`, então dá pra importar de Server Components.
 
+Tema auto/claro/escuro com escolha da pessoa: ponha `<script dangerouslySetInnerHTML={{ __html: colorModeScript() }} />` no `<head>` (evita piscar) e `<ColorModeToggle />` onde quiser a troca. Fontes: o Pista usa Archivo com largura variável (`wdth` 75..100); carregue a faixa de largura, porque os títulos usam `font-stretch: var(--ds-type-title-stretch)` (82% no Pista, 100% nos outros).
+
 ## 3. Usar
 
 ```tsx
@@ -67,6 +75,28 @@ import { BarChart } from '@williange/ui/charts';
 ```
 
 Catálogo completo: `packages/ui/README.md` e o Storybook (`pnpm storybook` neste repo).
+
+```tsx
+import { AppHeader, NavBar, ProgressBar, CurrencyInput, EditableTable, Alert } from '@williange/ui';
+import { PistaLogo, pistaIcons } from '@williange/ui/brands/pista'; // só o app da ANAC
+import Link from 'next/link';
+
+<AppHeader logo={<Link href="/"><PistaLogo /></Link>}
+  nav={<NavBar linkAs={Link} current={pathname} items={[{ href: '/', label: 'Início', icon: <pistaIcons.home /> }]} />} />
+<ProgressBar label="Mercado" tone="budget" value={gasto} max={limite} valueText={`${formatBRL(gasto)} de ${formatBRL(limite)}`} />
+<CurrencyInput value={centavos} onValueChange={setCentavos} />   {/* aceita 1.234,56 e devolve centavos */}
+```
+
+## 3b. Trocar componentes locais (0.2)
+
+| Era local no app | Agora no `@williange/ui` |
+|---|---|
+| Somar `ds-pending.tsx`: Amount, ProgressBar, ShareBar, AvatarGroup, Skeleton, AppHeader/NavBar, TransactionListItem, Disclosure, FileInput | `Amount`, `ProgressBar tone="budget"/"goal"`, `ShareBar`, `AvatarGroup`, `Skeleton`, `AppHeader` + `NavBar`, `TransactionList` + `TransactionListItem`, `Disclosure`, `FileInput` |
+| ANAC: cartão de embarque, cronômetro, alternativas, mapa de questões, slider, gráfico com corte, filtros "Todas", etapas, troca de tema, cabeçalho, ícones, logo, frase com voz, fontes | `TicketCard`, `useCountdown` + `Countdown` + `daysUntil`, `RadioGroup variant="card"` (com `status`), `NumberGrid`, `Slider`, `BarList target` ou `BarChart reference`, `ToggleGroup`/`FilterChips allOption="Todas"`, `Steps`, `ColorModeToggle`, `AppHeader` + `NavBar`, `@williange/ui/brands/pista`, `SpeechPlayer`, `SourceList` |
+| ANAC: painel com texto ilegível no claro, botão no painel escuro, título condensado | já corrigidos: `Card variant="panel"` usa `on-gradient`; `Button variant="inverse"`/`"inverse-outline"`; `--ds-type-title-stretch` |
+| IRPF: tabela editável, campo em reais, textarea, checkboxes com título, filtros, navegação, seção que abre e fecha, código com copiar, barras horizontais, barra de progresso, checklist, rótulo e valor, aviso | `EditableTable`, `CurrencyInput` (+ `parseBRL`), `Textarea`, `CheckboxGroup`, `FilterChips`, `NavBar`, `Disclosure`/`Accordion`, `CodeBlock`, `BarList` ou `BarChart orientation="horizontal"`, `ProgressBar`, `StatusList` + `StatusItem`, `KeyValueList`, `Alert` |
+
+Dinheiro em formulário: guarde centavos (inteiro). `CurrencyInput`, `EditableTable` (coluna `currency`) e `Amount cents` falam centavos; `formatBRL` e `StatCard` recebem reais.
 
 React Native: só os tokens (`import { getTheme } from '@williange/tokens'`). Os componentes são só pra web.
 
