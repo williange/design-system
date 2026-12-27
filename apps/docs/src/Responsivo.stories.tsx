@@ -73,7 +73,7 @@ export const TabelaEmCartoes: StoryObj = {
   render: () => <Cartoes />,
 };
 function Cartoes() {
-    const [rows, setRows] = useState([{ id: 'a', nome: 'Leo', parentesco: 'filho', valor: 0 }, { id: 'b', nome: 'Djessi', parentesco: 'conjuge', valor: 128000 }]);
+    const [rows, setRows] = useState([{ id: 'a', nome: 'Bia', parentesco: 'filho', valor: 0 }, { id: 'b', nome: 'Ana', parentesco: 'conjuge', valor: 128000 }]);
     return (
       <Grid min="18rem" maxColumns={2} gap={6}>
         <Card flush>
