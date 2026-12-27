@@ -1,0 +1,27 @@
+{
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "Larguras de tela onde o layout muda. Iguais aos padrões do Tailwind (sm a 2xl) mais 3xl e 4xl pra telas grandes. Media query não lê variável CSS: use os valores do TS, o preset do Tailwind ou css/media.css (@custom-media).",
+    "sm": { "$value": "640px", "$description": "Celular deitado, tablet pequeno. Abaixo disso: celular." },
+    "md": { "$value": "768px", "$description": "Tablet em pé." },
+    "lg": { "$value": "1024px", "$description": "Tablet deitado, notebook pequeno." },
+    "xl": { "$value": "1280px", "$description": "Notebook, desktop." },
+    "2xl": { "$value": "1536px", "$description": "Desktop grande." },
+    "3xl": { "$value": "1920px", "$description": "Full HD." },
+    "4xl": { "$value": "2560px", "$description": "QHD, 4K com escala, ultra wide." }
+  },
+  "container": {
+    "$type": "dimension",
+    "$description": "Largura máxima do conteúdo. Numa tela de 4K o conteúdo para nessa largura e fica centralizado.",
+    "narrow": { "$value": "640px", "$description": "Formulário, leitura, login." },
+    "content": { "$value": "1200px", "$description": "Padrão das telas dos apps." },
+    "wide": { "$value": "1600px", "$description": "Painéis com muitos cards e tabelas largas." },
+    "prose": { "$value": "68ch", "$description": "Linha de texto confortável (60 a 75 caracteres)." }
+  },
+  "viewport": {
+    "$type": "dimension",
+    "$description": "Faixa em que os valores fluidos (clamp) crescem. Abaixo do mínimo ficam no menor valor; acima do máximo, no maior.",
+    "min": { "$value": "320px", "$description": "Celular pequeno (iPhone SE de 1ª geração, Galaxy compactos)." },
+    "max": { "$value": "1920px" }
+  }
+}

@@ -87,17 +87,32 @@ module.exports = {
           }
         ]
       },
-      "spacing": {},
+      "spacing": {
+        "gutter": "var(--ds-space-gutter)",
+        "section": "var(--ds-space-section)"
+      },
       "transitionTimingFunction": {
         "standard": "var(--ds-easing-standard)",
         "enter": "var(--ds-easing-enter)",
         "exit": "var(--ds-easing-exit)"
       },
       "minHeight": {
-        "touch": "var(--ds-size-touch)"
+        "touch": "var(--ds-size-touch)",
+        "touch-compact": "var(--ds-size-touch-compact)"
       },
       "minWidth": {
-        "touch": "var(--ds-size-touch)"
+        "touch": "var(--ds-size-touch)",
+        "touch-compact": "var(--ds-size-touch-compact)"
+      },
+      "screens": {
+        "3xl": "1920px",
+        "4xl": "2560px"
+      },
+      "maxWidth": {
+        "narrow": "var(--ds-container-narrow)",
+        "content": "var(--ds-container-content)",
+        "wide": "var(--ds-container-wide)",
+        "prose": "var(--ds-container-prose)"
       }
     }
   }

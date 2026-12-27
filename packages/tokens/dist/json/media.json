@@ -1,0 +1,19 @@
+{
+  "sm": "(min-width: 40rem)",
+  "below-sm": "(width < 40rem)",
+  "md": "(min-width: 48rem)",
+  "below-md": "(width < 48rem)",
+  "lg": "(min-width: 64rem)",
+  "below-lg": "(width < 64rem)",
+  "xl": "(min-width: 80rem)",
+  "below-xl": "(width < 80rem)",
+  "2xl": "(min-width: 96rem)",
+  "below-2xl": "(width < 96rem)",
+  "3xl": "(min-width: 120rem)",
+  "below-3xl": "(width < 120rem)",
+  "4xl": "(min-width: 160rem)",
+  "below-4xl": "(width < 160rem)",
+  "touch": "(pointer: coarse)",
+  "mouse": "(hover: hover) and (pointer: fine)",
+  "reduced-motion": "(prefers-reduced-motion: reduce)"
+}

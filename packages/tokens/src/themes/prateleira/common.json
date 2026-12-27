@@ -50,7 +50,16 @@
     "title": {
       "size": {
         "$type": "dimension",
-        "$value": "{fontSize.28}"
+        "$value": "{fontSize.28}",
+        "$extensions": {
+          "ds": {
+            "fluid": {
+              "max": "35px",
+              "from": "375px",
+              "to": "1440px"
+            }
+          }
+        }
       },
       "line": {
         "$type": "dimension",
@@ -72,7 +81,16 @@
     "section": {
       "size": {
         "$type": "dimension",
-        "$value": "{fontSize.17}"
+        "$value": "{fontSize.17}",
+        "$extensions": {
+          "ds": {
+            "fluid": {
+              "max": "20px",
+              "from": "375px",
+              "to": "1440px"
+            }
+          }
+        }
       },
       "line": {
         "$type": "dimension",
@@ -94,7 +112,16 @@
     "body": {
       "size": {
         "$type": "dimension",
-        "$value": "{fontSize.15}"
+        "$value": "{fontSize.15}",
+        "$extensions": {
+          "ds": {
+            "fluid": {
+              "max": "17px",
+              "from": "1440px",
+              "to": "2560px"
+            }
+          }
+        }
       },
       "line": {
         "$type": "dimension",
@@ -112,7 +139,16 @@
     "meta": {
       "size": {
         "$type": "dimension",
-        "$value": "{fontSize.12}"
+        "$value": "{fontSize.12}",
+        "$extensions": {
+          "ds": {
+            "fluid": {
+              "max": "13px",
+              "from": "1440px",
+              "to": "2560px"
+            }
+          }
+        }
       },
       "line": {
         "$type": "dimension",
@@ -130,7 +166,16 @@
     "eyebrow": {
       "size": {
         "$type": "dimension",
-        "$value": "{fontSize.11}"
+        "$value": "{fontSize.11}",
+        "$extensions": {
+          "ds": {
+            "fluid": {
+              "max": "12px",
+              "from": "1440px",
+              "to": "2560px"
+            }
+          }
+        }
       },
       "line": {
         "$type": "dimension",

@@ -33,13 +33,43 @@
     "16": {
       "$value": "64px"
     },
-    "$type": "dimension"
+    "$type": "dimension",
+    "gutter": {
+      "$value": "16px",
+      "$description": "Margem lateral da página. Cresce de 16px (celular) a 64px (desktop largo).",
+      "$extensions": {
+        "ds": {
+          "fluid": {
+            "max": "64px",
+            "from": "320px",
+            "to": "1600px"
+          }
+        }
+      }
+    },
+    "section": {
+      "$value": "24px",
+      "$description": "Espaço entre blocos grandes da página. Cresce de 24px a 64px.",
+      "$extensions": {
+        "ds": {
+          "fluid": {
+            "max": "64px",
+            "from": "320px",
+            "to": "1920px"
+          }
+        }
+      }
+    }
   },
   "size": {
     "$type": "dimension",
     "touch": {
       "$value": "44px",
       "$description": "Alvo de toque mínimo (WCAG 2.5.8 / Apple HIG)"
+    },
+    "touch-compact": {
+      "$value": "36px",
+      "$description": "Altura de controle compacto (botão sm). Só com mouse: em tela de toque os componentes sobem pra size.touch."
     }
   },
   "fontSize": {

@@ -1,0 +1,20 @@
+/* Gerado por @williange/tokens (scripts/build.mjs). Não edite: mude src/ e rode pnpm build. */
+/* Precisa de PostCSS (postcss-custom-media / preset-env) ou Lightning CSS com customMedia. Sem isso, copie as queries.
+   Ex.: @import "@williange/tokens/css/media.css";  @media (--ds-md) { ... } */
+@custom-media --ds-sm (min-width: 40rem);
+@custom-media --ds-below-sm (width < 40rem);
+@custom-media --ds-md (min-width: 48rem);
+@custom-media --ds-below-md (width < 48rem);
+@custom-media --ds-lg (min-width: 64rem);
+@custom-media --ds-below-lg (width < 64rem);
+@custom-media --ds-xl (min-width: 80rem);
+@custom-media --ds-below-xl (width < 80rem);
+@custom-media --ds-2xl (min-width: 96rem);
+@custom-media --ds-below-2xl (width < 96rem);
+@custom-media --ds-3xl (min-width: 120rem);
+@custom-media --ds-below-3xl (width < 120rem);
+@custom-media --ds-4xl (min-width: 160rem);
+@custom-media --ds-below-4xl (width < 160rem);
+@custom-media --ds-touch (pointer: coarse);
+@custom-media --ds-mouse (hover: hover) and (pointer: fine);
+@custom-media --ds-reduced-motion (prefers-reduced-motion: reduce);

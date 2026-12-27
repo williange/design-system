@@ -105,10 +105,32 @@ export const themes = {
         "8": 32,
         "10": 40,
         "12": 48,
-        "16": 64
+        "16": 64,
+        "gutter": 16,
+        "section": 24
       },
       "size": {
-        "touch": 44
+        "touch": 44,
+        "touch-compact": 36
+      },
+      "breakpoint": {
+        "sm": 640,
+        "md": 768,
+        "lg": 1024,
+        "xl": 1280,
+        "2xl": 1536,
+        "3xl": 1920,
+        "4xl": 2560
+      },
+      "container": {
+        "narrow": 640,
+        "content": 1200,
+        "wide": 1600,
+        "prose": "68ch"
+      },
+      "viewport": {
+        "min": 320,
+        "max": 1920
       },
       "duration": {
         "fast": 120,
@@ -244,10 +266,32 @@ export const themes = {
         "8": 32,
         "10": 40,
         "12": 48,
-        "16": 64
+        "16": 64,
+        "gutter": 16,
+        "section": 24
       },
       "size": {
-        "touch": 44
+        "touch": 44,
+        "touch-compact": 36
+      },
+      "breakpoint": {
+        "sm": 640,
+        "md": 768,
+        "lg": 1024,
+        "xl": 1280,
+        "2xl": 1536,
+        "3xl": 1920,
+        "4xl": 2560
+      },
+      "container": {
+        "narrow": 640,
+        "content": 1200,
+        "wide": 1600,
+        "prose": "68ch"
+      },
+      "viewport": {
+        "min": 320,
+        "max": 1920
       },
       "duration": {
         "fast": 120,
@@ -385,10 +429,32 @@ export const themes = {
         "8": 32,
         "10": 40,
         "12": 48,
-        "16": 64
+        "16": 64,
+        "gutter": 16,
+        "section": 24
       },
       "size": {
-        "touch": 44
+        "touch": 44,
+        "touch-compact": 36
+      },
+      "breakpoint": {
+        "sm": 640,
+        "md": 768,
+        "lg": 1024,
+        "xl": 1280,
+        "2xl": 1536,
+        "3xl": 1920,
+        "4xl": 2560
+      },
+      "container": {
+        "narrow": 640,
+        "content": 1200,
+        "wide": 1600,
+        "prose": "68ch"
+      },
+      "viewport": {
+        "min": 320,
+        "max": 1920
       },
       "duration": {
         "fast": 120,
@@ -524,10 +590,32 @@ export const themes = {
         "8": 32,
         "10": 40,
         "12": 48,
-        "16": 64
+        "16": 64,
+        "gutter": 16,
+        "section": 24
       },
       "size": {
-        "touch": 44
+        "touch": 44,
+        "touch-compact": 36
+      },
+      "breakpoint": {
+        "sm": 640,
+        "md": 768,
+        "lg": 1024,
+        "xl": 1280,
+        "2xl": 1536,
+        "3xl": 1920,
+        "4xl": 2560
+      },
+      "container": {
+        "narrow": 640,
+        "content": 1200,
+        "wide": 1600,
+        "prose": "68ch"
+      },
+      "viewport": {
+        "min": 320,
+        "max": 1920
       },
       "duration": {
         "fast": 120,
@@ -665,10 +753,32 @@ export const themes = {
         "8": 32,
         "10": 40,
         "12": 48,
-        "16": 64
+        "16": 64,
+        "gutter": 16,
+        "section": 24
       },
       "size": {
-        "touch": 44
+        "touch": 44,
+        "touch-compact": 36
+      },
+      "breakpoint": {
+        "sm": 640,
+        "md": 768,
+        "lg": 1024,
+        "xl": 1280,
+        "2xl": 1536,
+        "3xl": 1920,
+        "4xl": 2560
+      },
+      "container": {
+        "narrow": 640,
+        "content": 1200,
+        "wide": 1600,
+        "prose": "68ch"
+      },
+      "viewport": {
+        "min": 320,
+        "max": 1920
       },
       "duration": {
         "fast": 120,
@@ -804,10 +914,32 @@ export const themes = {
         "8": 32,
         "10": 40,
         "12": 48,
-        "16": 64
+        "16": 64,
+        "gutter": 16,
+        "section": 24
       },
       "size": {
-        "touch": 44
+        "touch": 44,
+        "touch-compact": 36
+      },
+      "breakpoint": {
+        "sm": 640,
+        "md": 768,
+        "lg": 1024,
+        "xl": 1280,
+        "2xl": 1536,
+        "3xl": 1920,
+        "4xl": 2560
+      },
+      "container": {
+        "narrow": 640,
+        "content": 1200,
+        "wide": 1600,
+        "prose": "68ch"
+      },
+      "viewport": {
+        "min": 320,
+        "max": 1920
       },
       "duration": {
         "fast": 120,
@@ -948,10 +1080,32 @@ export const vars = {
     "8": "var(--ds-space-8)",
     "10": "var(--ds-space-10)",
     "12": "var(--ds-space-12)",
-    "16": "var(--ds-space-16)"
+    "16": "var(--ds-space-16)",
+    "gutter": "var(--ds-space-gutter)",
+    "section": "var(--ds-space-section)"
   },
   "size": {
-    "touch": "var(--ds-size-touch)"
+    "touch": "var(--ds-size-touch)",
+    "touch-compact": "var(--ds-size-touch-compact)"
+  },
+  "breakpoint": {
+    "sm": "var(--ds-breakpoint-sm)",
+    "md": "var(--ds-breakpoint-md)",
+    "lg": "var(--ds-breakpoint-lg)",
+    "xl": "var(--ds-breakpoint-xl)",
+    "2xl": "var(--ds-breakpoint-2xl)",
+    "3xl": "var(--ds-breakpoint-3xl)",
+    "4xl": "var(--ds-breakpoint-4xl)"
+  },
+  "container": {
+    "narrow": "var(--ds-container-narrow)",
+    "content": "var(--ds-container-content)",
+    "wide": "var(--ds-container-wide)",
+    "prose": "var(--ds-container-prose)"
+  },
+  "viewport": {
+    "min": "var(--ds-viewport-min)",
+    "max": "var(--ds-viewport-max)"
   },
   "duration": {
     "fast": "var(--ds-duration-fast)",
@@ -970,3 +1124,12 @@ export function getTheme(name, mode = 'light') {
   if (!t) throw new Error('Tema desconhecido: ' + name + '. Use: ' + themeNames.join(', '));
   return t[mode];
 }
+
+/** Breakpoints em px (iguais em todos os temas). Pra matchMedia use `media`. */
+export const breakpoints = {"sm":640,"md":768,"lg":1024,"xl":1280,"2xl":1536,"3xl":1920,"4xl":2560};
+/** Larguras máximas de conteúdo (px, menos prose que é em ch). */
+export const containers = {"narrow":640,"content":1200,"wide":1600,"prose":"68ch"};
+/** Media queries prontas: matchMedia(media.md), useMediaQuery(media['below-sm']). Mesmas do css/media.css. */
+export const media = {"sm":"(min-width: 40rem)","below-sm":"(width < 40rem)","md":"(min-width: 48rem)","below-md":"(width < 48rem)","lg":"(min-width: 64rem)","below-lg":"(width < 64rem)","xl":"(min-width: 80rem)","below-xl":"(width < 80rem)","2xl":"(min-width: 96rem)","below-2xl":"(width < 96rem)","3xl":"(min-width: 120rem)","below-3xl":"(width < 120rem)","4xl":"(min-width: 160rem)","below-4xl":"(width < 160rem)","touch":"(pointer: coarse)","mouse":"(hover: hover) and (pointer: fine)","reduced-motion":"(prefers-reduced-motion: reduce)"};
+/** Valores fluidos: mínimo e máximo (px) e o clamp() usado no CSS. O número em `themes` é o mínimo (celular, React Native). */
+export const fluid = {"space-gutter":{"min":16,"max":64,"css":"clamp(1rem, 0.25rem + 3.75vw, 4rem)"},"space-section":{"min":24,"max":64,"css":"clamp(1.5rem, 1rem + 2.5vw, 4rem)"}};

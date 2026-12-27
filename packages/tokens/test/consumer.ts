@@ -9,3 +9,12 @@ const n: readonly ThemeName[] = themeNames;
 // @ts-expect-error tema que não existe
 getTheme('outro');
 export { bg, pad, r, v, n };
+import { breakpoints, containers, media, fluid, type Breakpoint } from '../dist/ts/index.js';
+const bp: number = breakpoints['3xl'];
+const k: Breakpoint = 'md';
+const cw: number = containers.content;
+const q: string = media['below-sm'];
+const g: number = fluid['space-gutter'].max;
+const gv: string = vars.space.gutter;
+const bv: string = vars.breakpoint['2xl'];
+export { bp, k, cw, q, g, gv, bv };

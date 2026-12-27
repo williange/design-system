@@ -53,7 +53,12 @@
         "$value": "{fontSize.32}",
         "$extensions": {
           "ds": {
-            "status": "provisorio"
+            "status": "provisorio",
+            "fluid": {
+              "max": "40px",
+              "from": "375px",
+              "to": "1440px"
+            }
           }
         }
       },
@@ -85,7 +90,12 @@
         "$value": "{fontSize.20}",
         "$extensions": {
           "ds": {
-            "status": "provisorio"
+            "status": "provisorio",
+            "fluid": {
+              "max": "23px",
+              "from": "375px",
+              "to": "1440px"
+            }
           }
         }
       },
@@ -117,7 +127,12 @@
         "$value": "{fontSize.16}",
         "$extensions": {
           "ds": {
-            "status": "provisorio"
+            "status": "provisorio",
+            "fluid": {
+              "max": "18px",
+              "from": "1440px",
+              "to": "2560px"
+            }
           }
         }
       },
@@ -145,7 +160,12 @@
         "$value": "{fontSize.13}",
         "$extensions": {
           "ds": {
-            "status": "provisorio"
+            "status": "provisorio",
+            "fluid": {
+              "max": "14px",
+              "from": "1440px",
+              "to": "2560px"
+            }
           }
         }
       },
@@ -173,7 +193,12 @@
         "$value": "{fontSize.12}",
         "$extensions": {
           "ds": {
-            "status": "provisorio"
+            "status": "provisorio",
+            "fluid": {
+              "max": "13px",
+              "from": "1440px",
+              "to": "2560px"
+            }
           }
         }
       },

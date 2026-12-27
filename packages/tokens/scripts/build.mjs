@@ -17,7 +17,17 @@ fs.rmSync(dist, { recursive: true, force: true });
 const out = (rel, text) => { const f = path.join(dist, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); };
 
 const SEMANTIC_ROOTS = ['color', 'font', 'weight', 'radius', 'type'];
-const SHARED_ROOTS = ['space', 'size', 'duration', 'easing'];
+const SHARED_ROOTS = ['space', 'size', 'duration', 'easing', 'breakpoint', 'container', 'viewport'];
+const REM = 16;
+const r4 = (n) => String(Math.round(n * 10000) / 10000);
+/** clamp() que cresce em linha reta de `from` a `to` (largura da tela). Limites em rem pra respeitar o zoom do usuário. */
+function fluidClamp(minPx, maxPx, fromPx, toPx) {
+  if (minPx === maxPx) return `${r4(minPx / REM)}rem`;
+  const slope = (maxPx - minPx) / (toPx - fromPx);
+  const intercept = minPx - slope * fromPx;
+  const lo = Math.min(minPx, maxPx), hi = Math.max(minPx, maxPx);
+  return `clamp(${r4(lo / REM)}rem, ${r4(intercept / REM)}rem + ${r4(slope * 100)}vw, ${r4(hi / REM)}rem)`;
+}
 
 /** Resolve um tema+modo e devolve os tokens já resolvidos (valor cru, sem transform de CSS). */
 async function resolve(theme, mode) {
@@ -31,11 +41,25 @@ async function resolve(theme, mode) {
     path: t.path, name: t.path.join('-'), type: t.$type, value: t.$value,
     semantic: t.filePath.includes(`${path.sep}themes${path.sep}`),
     status: t.$extensions?.ds?.status ?? (t.original?.$extensions?.ds?.status) ?? 'final',
+    fluid: t.$extensions?.ds?.fluid ?? t.original?.$extensions?.ds?.fluid ?? null,
     ref: typeof t.original?.$value === 'string' && t.original.$value.startsWith('{') ? t.original.$value.slice(1, -1) : null,
   }));
 }
 
+/** Linha da tipografia acompanha o tamanho fluido na mesma proporção. Valor final da linha em px inteiros. */
+function linkFluidLines(tokens) {
+  for (const t of tokens) {
+    if (!(t.path[0] === 'type' && t.path[2] === 'size' && t.fluid)) continue;
+    const line = tokens.find((x) => x.path[0] === 'type' && x.path[1] === t.path[1] && x.path[2] === 'line');
+    if (!line || line.fluid) continue;
+    const size = parseFloat(t.value), lh = parseFloat(line.value), max = parseFloat(t.fluid.max);
+    line.fluid = { ...t.fluid, max: `${Math.round((max * lh) / size)}px`, derived: true };
+  }
+  return tokens;
+}
+
 const cssValue = (t) => {
+  if (t.fluid) return fluidClamp(parseFloat(t.value), parseFloat(t.fluid.max), parseFloat(t.fluid.from ?? '320px'), parseFloat(t.fluid.to ?? '1920px'));
   if (t.type === 'fontFamily') return (Array.isArray(t.value) ? t.value : [t.value]).map((f) => (/\s/.test(f) && !f.startsWith('ui-') ? `"${f}"` : f)).join(', ');
   if (t.type === 'cubicBezier') return `cubic-bezier(${t.value.join(', ')})`;
   return String(t.value);
@@ -48,7 +72,7 @@ function setDeep(obj, p, v) { let n = obj; p.slice(0, -1).forEach((k) => (n = n[
 const data = {}; // data[theme][mode] = tokens
 for (const theme of cfg.themes) {
   data[theme] = {};
-  for (const mode of cfg.modes) data[theme][mode] = await resolve(theme, mode);
+  for (const mode of cfg.modes) data[theme][mode] = linkFluidLines(await resolve(theme, mode));
 }
 
 const pick = (tokens, roots) => tokens.filter((t) => roots.includes(t.path[0]) && (roots === SHARED_ROOTS || t.semantic));
@@ -90,8 +114,17 @@ for (const t of sem) {
   if (root === 'radius') tw.push(`  --radius-${key}: ${v};`);
   if (root === 'type' && rest[1] === 'size') tw.push(`  --text-${rest[0]}: ${v};\n  --text-${rest[0]}--line-height: var(--${P}-type-${rest[0]}-line);\n  --text-${rest[0]}--font-weight: var(--${P}-type-${rest[0]}-weight);`);
 }
-for (const t of pick(any, SHARED_ROOTS)) if (t.path[0] === 'easing') tw.push(`  --ease-${t.path[1]}: var(--${P}-${t.name});`);
-out('tailwind/theme.css', `${header}/* Tailwind v4. Em globals.css:\n   @import "tailwindcss";\n   @import "@williange/tokens/css/<tema>.css";\n   @import "@williange/tokens/tailwind/theme.css";\n   Uso: bg-bg text-ink bg-primary text-on-primary text-success fill-chart-1 font-display rounded-md text-title */\n\n@custom-variant dark {\n  &:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }\n  @media (prefers-color-scheme: dark) {\n    &:where(:root:not([data-theme="light"]) *) { @slot; }\n  }\n}\n\n@theme inline {\n${tw.join('\n')}\n}\n`);
+for (const t of pick(any, SHARED_ROOTS)) {
+  if (t.path[0] === 'easing') tw.push(`  --ease-${t.path[1]}: var(--${P}-${t.name});`);
+  if (t.path[0] === 'space' && t.fluid) tw.push(`  --spacing-${t.path[1]}: var(--${P}-${t.name});`);
+}
+// Breakpoints e larguras: valores fixos (media query e @container não leem var()). Em rem, como o Tailwind.
+const shared = pick(any, SHARED_ROOTS);
+const remOf = (v) => (String(v).endsWith('px') ? `${r4(parseFloat(v) / REM)}rem` : String(v));
+const bps = shared.filter((t) => t.path[0] === 'breakpoint');
+const containers = shared.filter((t) => t.path[0] === 'container');
+const twStatic = [...bps.map((t) => `  --breakpoint-${t.path[1]}: ${remOf(t.value)};`), ...containers.map((t) => `  --container-${t.path[1]}: ${remOf(t.value)};`)];
+out('tailwind/theme.css', `${header}/* Tailwind v4. Em globals.css:\n   @import "tailwindcss";\n   @import "@williange/tokens/css/<tema>.css";\n   @import "@williange/tokens/tailwind/theme.css";\n   Uso: bg-bg text-ink bg-primary text-on-primary text-success fill-chart-1 font-display rounded-md text-title\n   Layout: sm: a 4xl: (3xl = 1920, 4xl = 2560), max-w-content mx-auto px-gutter, py-section, @container + @sm:\n   Os breakpoints sm a 2xl são os mesmos do Tailwind; só 3xl e 4xl são novos. */\n\n@theme {\n${twStatic.join('\n')}\n}\n\n@custom-variant dark {\n  &:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }\n  @media (prefers-color-scheme: dark) {\n    &:where(:root:not([data-theme="light"]) *) { @slot; }\n  }\n}\n\n@theme inline {\n${tw.join('\n')}\n}\n`);
 
 const preset = { theme: { extend: { colors: {}, fontFamily: {}, borderRadius: {}, fontSize: {}, spacing: {}, transitionTimingFunction: {}, minHeight: {}, minWidth: {} } } };
 const ex = preset.theme.extend;
@@ -105,6 +138,9 @@ for (const t of sem) {
 for (const t of pick(any, SHARED_ROOTS)) {
   if (t.path[0] === 'easing') ex.transitionTimingFunction[t.path[1]] = `var(--${P}-${t.name})`;
   if (t.path[0] === 'size') { ex.minHeight[t.path[1]] = `var(--${P}-${t.name})`; ex.minWidth[t.path[1]] = `var(--${P}-${t.name})`; }
+  if (t.path[0] === 'space' && t.fluid) ex.spacing[t.path[1]] = `var(--${P}-${t.name})`;
+  if (t.path[0] === 'breakpoint' && !['sm', 'md', 'lg', 'xl', '2xl'].includes(t.path[1])) (ex.screens ??= {})[t.path[1]] = t.value;
+  if (t.path[0] === 'container') (ex.maxWidth ??= {})[t.path[1]] = `var(--${P}-${t.name})`;
 }
 out('tailwind/preset.cjs', `/* Gerado. Tailwind v3: presets: [require('@williange/tokens/tailwind/preset')] + importar css/<tema>.css. */\nmodule.exports = ${JSON.stringify(preset, null, 2)};\n`);
 
@@ -155,18 +191,45 @@ export function getTheme(name, mode = 'light') {
   return t[mode];
 }
 `;
-out('ts/index.js', js);
+// ---- @custom-media (PostCSS / Lightning CSS): @media (--ds-md) { ... } ----
+const media = {};
+for (const t of bps) {
+  const rem = remOf(t.value);
+  media[t.path[1]] = `(min-width: ${rem})`;
+  media[`below-${t.path[1]}`] = `(width < ${rem})`;
+}
+media.touch = '(pointer: coarse)';
+media.mouse = '(hover: hover) and (pointer: fine)';
+media['reduced-motion'] = '(prefers-reduced-motion: reduce)';
+out('css/media.css', `${header}/* Precisa de PostCSS (postcss-custom-media / preset-env) ou Lightning CSS com customMedia. Sem isso, copie as queries.\n   Ex.: @import "@williange/tokens/css/media.css";  @media (--${P}-md) { ... } */\n${Object.entries(media).map(([k, q]) => `@custom-media --${P}-${k} ${q};`).join('\n')}\n`);
+out('json/media.json', JSON.stringify(media, null, 2) + '\n');
+const layoutJs = `
+/** Breakpoints em px (iguais em todos os temas). Pra matchMedia use \`media\`. */
+export const breakpoints = ${JSON.stringify(Object.fromEntries(bps.map((t) => [t.path[1], parseFloat(t.value)])))};
+/** Larguras máximas de conteúdo (px, menos prose que é em ch). */
+export const containers = ${JSON.stringify(Object.fromEntries(containers.map((t) => [t.path[1], num(t.value)])))};
+/** Media queries prontas: matchMedia(media.md), useMediaQuery(media['below-sm']). Mesmas do css/media.css. */
+export const media = ${JSON.stringify(media)};
+/** Valores fluidos: mínimo e máximo (px) e o clamp() usado no CSS. O número em \`themes\` é o mínimo (celular, React Native). */
+export const fluid = ${JSON.stringify(Object.fromEntries(any.filter((t) => t.fluid && t.path[0] === 'space').map((t) => [t.name, { min: parseFloat(t.value), max: parseFloat(t.fluid.max), css: cssValue(t) }])))};
+`;
+out('ts/index.js', js + layoutJs);
+const shape = (o) => (Array.isArray(o) ? 'readonly number[]' : typeof o === 'object' ? `{ ${Object.entries(o).map(([k, v]) => `${/^[a-z_$][\w$]*$/i.test(k) ? k : JSON.stringify(k)}: ${shape(v)}`).join('; ')} }` : typeof o);
 const dts = `// Gerado. Não edite.
 export type ThemeName = ${cfg.themes.map((t) => `'${t}'`).join(' | ')};
 export type Mode = ${cfg.modes.map((m) => `'${m}'`).join(' | ')};
 export type Theme = typeof themes['${cfg.themes[0]}']['light'];
 export declare const themes: ${JSON.stringify(themesObj[cfg.themes[0]] && Object.fromEntries(cfg.themes.map((t) => [t, { light: '__T__', dark: '__T__' }]))).replace(/"__T__"/g, '__Shape__')};
 export declare const themeNames: readonly ThemeName[];
-export declare const vars: ${JSON.stringify(varsObj).replace(/"var\([^"]+\)"/g, 'string')};
+export declare const vars: ${shape(varsObj)};
 export declare function getTheme(name: ThemeName, mode?: Mode): Theme;
+export type Breakpoint = ${bps.map((t) => `'${t.path[1]}'`).join(' | ')};
+export declare const breakpoints: Record<Breakpoint, number>;
+export declare const containers: { ${containers.map((t) => `${t.path[1]}: ${typeof num(t.value) === 'number' ? 'number' : 'string'}`).join('; ')} };
+export declare const media: Record<Breakpoint | \`below-\${Breakpoint}\` | 'touch' | 'mouse' | 'reduced-motion', string>;
+export declare const fluid: Record<string, { min: number; max: number; css: string }>;
 `;
 // Forma (tipos) do tema: derivada do primeiro tema claro
-const shape = (o) => (Array.isArray(o) ? 'readonly number[]' : typeof o === 'object' ? `{ ${Object.entries(o).map(([k, v]) => `${/^[a-z_$][\w$]*$/i.test(k) ? k : JSON.stringify(k)}: ${shape(v)}`).join('; ')} }` : typeof o);
 out('ts/index.d.ts', dts.replace(/__Shape__/g, '__S').replace('export declare const themes', `type __S = ${shape(themesObj[cfg.themes[0]].light)};\nexport declare const themes`).replace(/\{"(\w+)":/g, '{ $1:').replace(/,"(\w+)":/g, ', $1:').replace(/"(\w[\w-]*)":/g, '"$1":'));
 
 // ---- relatório no terminal ----
