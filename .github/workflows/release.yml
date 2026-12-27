@@ -24,12 +24,13 @@ jobs:
           scope: '@williange'
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
-      - uses: changesets/action@v1
+      - uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
-          publish: pnpm release
-          version: pnpm changeset version
-          title: 'chore: versão dos pacotes'
-          commit: 'chore: versão dos pacotes'
+          publish-script: pnpm release
+          version-script: pnpm changeset version
+          pr-title: 'chore: versão dos pacotes'
+          pr-draft: create
+          commit-message: 'chore: versão dos pacotes'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

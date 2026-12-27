@@ -1,6 +1,6 @@
 {
   "name": "@williange/ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Componentes React (Radix) estilizados só pelos tokens semânticos de @williange/tokens. Um tema por app, claro e escuro.",
   "type": "module",
   "sideEffects": [
