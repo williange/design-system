@@ -1,10 +1,11 @@
 # Design system dos apps (`@williange`)
 
-Uma base de tokens com **um tema por app**, cada um em claro e escuro. Componentes (Radix) vêm na próxima etapa.
+Uma base de tokens com **um tema por app**, cada um em claro e escuro, e os componentes React (Radix) em cima dela.
 
 | Pacote | O que é |
 |---|---|
 | `packages/tokens` → `@williange/tokens` | Fonte DTCG em `src/`, build com Style Dictionary 5. Gera CSS vars, tema Tailwind v4, preset Tailwind v3, objeto TS (web e React Native), JSON |
+| `packages/ui` → `@williange/ui` | Componentes React (Radix) estilizados só pelos tokens. Ver `packages/ui/README.md` |
 | `apps/docs` → `@williange/docs` | Storybook 11 com troca de app e modo + prévia estática de um arquivo (`preview/index.html`) |
 
 ## Temas
