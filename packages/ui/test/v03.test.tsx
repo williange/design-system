@@ -101,6 +101,7 @@ describe('Gauge', () => {
   it('valor fora da faixa não quebra o arco', () => {
     const { container } = render(<Gauge label="Disco" value={130} max={100} />);
     expect(container.querySelector('.ui-gauge__value')).toBeInTheDocument();
+    expect(screen.getByRole('meter', { name: 'Disco' })).toHaveAttribute('aria-valuenow', '100');
   });
 });
 
@@ -174,6 +175,8 @@ describe('AppTile e WeatherIcon', () => {
     expect(weatherFromHA('partlycloudy')).toBe('partly-cloudy');
     expect(weatherFromHA('pouring')).toBe('heavy-rain');
     expect(weatherFromHA('inventado')).toBe('cloudy');
+    expect(weatherFromHA('constructor')).toBe('cloudy');
+    expect(weatherFromHA('__proto__')).toBe('cloudy');
   });
   it('ícone tem nome em português ou some se houver texto ao lado', async () => {
     render(<div><WeatherIcon kind="rain" /><span><WeatherIcon kind="clear" title="" /> Céu limpo</span></div>);

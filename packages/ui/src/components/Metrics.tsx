@@ -44,7 +44,7 @@ export function Gauge({ value, min = 0, max = 100, label, format = formatNumber,
   const tt = target ? (clamp(target.value, min, max) - min) / (max - min || 1) : null;
   return (
     <div className={cn('ui-gauge', `ui-gauge--${tone}`, className)} style={{ width: size }} {...p}>
-      <div role="meter" aria-valuemin={min} aria-valuemax={max} aria-valuenow={value} aria-valuetext={`${format(value)}${band?.label ? `, ${band.label}` : ''}`} aria-labelledby={`${id}-l`}>
+      <div role="meter" aria-valuemin={min} aria-valuemax={max} aria-valuenow={clamp(value, min, max)} aria-valuetext={`${format(value)}${band?.label ? `, ${band.label}` : ''}`} aria-labelledby={`${id}-l`}>
         <svg viewBox={`0 0 ${W} 112`} width="100%" aria-hidden="true">
           <path d={arc(cx, cy, r, 0, 1)} className="ui-gauge__track" />
           {t > 0 && <path d={arc(cx, cy, r, 0, Math.max(t, 0.005))} className="ui-gauge__value" />}
