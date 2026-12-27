@@ -27,3 +27,5 @@ export const MoonIcon = (p: P) => <svg {...base} {...p}><path d="M13 9.5A5.5 5.5
 export const MonitorIcon = (p: P) => <svg {...base} {...p}><rect x="2" y="3" width="12" height="8" rx="1" /><path d="M6 14h4M8 11v3" /></svg>;
 export const FlagIcon = (p: P) => <svg {...base} {...p}><path d="M4 14V2.5M4 3h7.5l-1.5 2.5L11.5 8H4" /></svg>;
 export const LinkIcon = (p: P) => <svg {...base} {...p}><path d="M7 9a2.5 2.5 0 0 0 3.5 0l2-2A2.5 2.5 0 0 0 9 3.5l-.5.5M9 7a2.5 2.5 0 0 0-3.5 0l-2 2A2.5 2.5 0 0 0 7 12.5l.5-.5" /></svg>;
+export const MenuIcon = (p: P) => <svg {...base} width={20} height={20} {...p}><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" /></svg>;
+export const ChevronLeftIcon = (p: P) => <svg {...base} {...p}><path d="M10 4L6 8l4 4" /></svg>;

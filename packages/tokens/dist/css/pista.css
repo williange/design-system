@@ -13,6 +13,8 @@
   --ds-space-12: 48px;
   --ds-space-16: 64px;
   --ds-size-touch: 44px;
+  --ds-size-track: 8px;
+  --ds-size-sidebar: 264px;
   --ds-duration-fast: 120ms;
   --ds-duration-base: 200ms;
   --ds-duration-slow: 320ms;
@@ -52,6 +54,7 @@
   --ds-color-chart-2: #7347c9;
   --ds-color-chart-3: #1b84a8;
   --ds-color-chart-4: #7b8594;
+  --ds-color-chart-ref: #555b66;
   --ds-color-gradient-start: #ffd21f;
   --ds-color-gradient-end: #ffb81c;
   --ds-color-on-gradient: #121417;
@@ -59,6 +62,7 @@
   --ds-font-display: Archivo, system-ui, sans-serif;
   --ds-font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
   --ds-font-num: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --ds-font-serif: Fraunces, Georgia, "Times New Roman", serif;
   --ds-weight-display: 800;
   --ds-weight-body: 400;
   --ds-weight-strong: 700;
@@ -67,6 +71,11 @@
   --ds-radius-lg: 8px;
   --ds-radius-xl: 12px;
   --ds-radius-pill: 999px;
+  --ds-type-display-size: 48px;
+  --ds-type-display-line: 52px;
+  --ds-type-display-weight: 800;
+  --ds-type-display-family: Archivo, system-ui, sans-serif;
+  --ds-type-display-stretch: 82%;
   --ds-type-title-size: 32px;
   --ds-type-title-line: 34px;
   --ds-type-title-weight: 800;
@@ -123,6 +132,7 @@
     --ds-color-chart-2: #b59cff;
     --ds-color-chart-3: #5cc4e6;
     --ds-color-chart-4: #8e98a8;
+    --ds-color-chart-ref: #a4aab4;
     --ds-color-gradient-start: #3a3218;
     --ds-color-gradient-end: #1a1d22;
     --ds-color-on-gradient: #e6e6e0;
@@ -161,6 +171,7 @@
   --ds-color-chart-2: #b59cff;
   --ds-color-chart-3: #5cc4e6;
   --ds-color-chart-4: #8e98a8;
+  --ds-color-chart-ref: #a4aab4;
   --ds-color-gradient-start: #3a3218;
   --ds-color-gradient-end: #1a1d22;
   --ds-color-on-gradient: #e6e6e0;

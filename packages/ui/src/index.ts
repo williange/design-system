@@ -34,6 +34,13 @@ export { AppHeader, NavBar, Disclosure, Accordion, AccordionItem, TransactionLis
 export { ShareBar, BarList, EditableTable, TicketCard, Countdown, useCountdown, formatClock, daysUntil, SpeechPlayer, ColorModeToggle, useColorMode, colorModeScript,
   type ShareBarProps, type ShareItem, type BarListProps, type BarListItem, type EditableTableProps, type EditableColumn, type TicketCardProps,
   type CountdownProps, type UseCountdown, type SpeechPlayerProps, type ColorMode, type ColorModeToggleProps } from './components/Data';
+// 0.3: layout de site/painel, dados e fotos
+export { Sidebar, MobileNav, AppShell, Hero, BottomTabs,
+  type BottomTabsProps, type BottomTab, type SidebarProps, type SidebarSection, type MobileNavProps, type AppShellProps, type HeroProps } from './components/Shell';
+export { Gauge, ResponsiveTable, type GaugeProps, type GaugeBand, type GaugeTone, type ResponsiveTableProps, type RTColumn } from './components/Metrics';
+export { Timeline, PhotoGrid, MasonryGallery, AppTile, WeatherIcon, weatherFromWmo, weatherFromHA, WEATHER_LABEL,
+  type TimelineProps, type TimelineItem, type Photo, type PhotoGridProps, type MasonryGalleryProps, type AppTileProps, type AppStatus,
+  type WeatherIconProps, type WeatherKind } from './components/Media';
 // Utilidades
 export { parseBRL, formatCentsInput } from './lib/money';
 export { cn } from './lib/cn';
