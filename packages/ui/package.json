@@ -18,6 +18,10 @@
       "types": "./dist/charts.d.ts",
       "default": "./dist/charts.js"
     },
+    "./brands/pista": {
+      "types": "./dist/brands/pista.d.ts",
+      "default": "./dist/brands/pista.js"
+    },
     "./styles.css": "./dist/styles.css"
   },
   "scripts": {
