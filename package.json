@@ -10,7 +10,8 @@
     "build-storybook": "turbo run build-storybook",
     "rename-scope": "node scripts/rename-scope.mjs",
     "changeset": "changeset",
-    "gallery": "pnpm --filter @williange/docs gallery"
+    "gallery": "pnpm --filter @williange/docs gallery",
+    "release": "pnpm build && changeset publish"
   },
   "devDependencies": {
     "@changesets/cli": "^2.29.0",
