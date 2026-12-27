@@ -33,7 +33,7 @@ export const Pagina: StoryObj = {
         <Section spacing="tight">
           <Grid min="22rem" maxColumns={2} gap={6}>
             <Card flush>
-              <CardHeader><CardTitle>Lançamentos</CardTitle></CardHeader>
+              <CardHeader><CardTitle as="h2">Lançamentos</CardTitle></CardHeader>
               <TransactionTable rows={TX} caption="Lançamentos de dezembro" hideCaption showTotal onRowClick={() => {}} />
             </Card>
             <Card><BarChart title="Entrou e saiu" x="mes" data={MESES} series={[{ key: 'entrada', label: 'Entrou', color: 'success' }, { key: 'saida', label: 'Saiu', color: 'danger' }]} format={formatBRL} /></Card>
@@ -44,31 +44,35 @@ export const Pagina: StoryObj = {
   ),
 };
 
+const id = (f: string) => f.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const FICHAS = ['Identificação', 'Dependentes', 'Alimentandos', 'Rendimentos tributáveis', 'Rendimentos isentos', 'Exclusivos na fonte', 'Pagamentos efetuados', 'Doações', 'Bens e direitos', 'Dívidas', 'Resumo'];
 /** Muitas abas no celular: a lista rola de lado, a borda desbota do lado que tem mais, e a aba atual é rolada pra ficar à vista (aqui começa em "Bens e direitos"). */
 export const AbasQueRolam: StoryObj = {
   name: 'Abas que rolam de lado',
-  render: () => {
-    const [v, setV] = useState('Bens e direitos');
+  render: () => <Abas />,
+};
+function Abas() {
+    const [v, setV] = useState('bens-e-direitos');
     return (
       <div style={{ display: 'grid', gap: 16 }}>
         <Tabs value={v} onValueChange={setV}>
-          <TabsList aria-label="Fichas da declaração">{FICHAS.map((f) => <TabsTrigger key={f} value={f}>{f}</TabsTrigger>)}</TabsList>
-          {FICHAS.map((f) => <TabsContent key={f} value={f}>Ficha {f}.</TabsContent>)}
+          <TabsList aria-label="Fichas da declaração">{FICHAS.map((f) => <TabsTrigger key={f} value={id(f)}>{f}</TabsTrigger>)}</TabsList>
+          {FICHAS.map((f) => <TabsContent key={f} value={id(f)}>Ficha {f}.</TabsContent>)}
         </Tabs>
-        <Tabs defaultValue="Doações">
-          <TabsList variant="pill" aria-label="Fichas (pílula)">{FICHAS.slice(0, 8).map((f) => <TabsTrigger key={f} value={f}>{f}</TabsTrigger>)}</TabsList>
-          {FICHAS.slice(0, 8).map((f) => <TabsContent key={f} value={f}>Ficha {f}.</TabsContent>)}
+        <Tabs defaultValue="doacoes">
+          <TabsList variant="pill" aria-label="Fichas (pílula)">{FICHAS.slice(0, 8).map((f) => <TabsTrigger key={f} value={id(f)}>{f}</TabsTrigger>)}</TabsList>
+          {FICHAS.slice(0, 8).map((f) => <TabsContent key={f} value={id(f)}>Ficha {f}.</TabsContent>)}
         </Tabs>
       </div>
     );
-  },
-};
+}
 
 /** layout="auto": tabela quando a caixa tem 640px ou mais, cartões abaixo disso (vale pela largura da caixa, não da tela). */
 export const TabelaEmCartoes: StoryObj = {
   name: 'Tabela que vira cartões',
-  render: () => {
+  render: () => <Cartoes />,
+};
+function Cartoes() {
     const [rows, setRows] = useState([{ id: 'a', nome: 'Leo', parentesco: 'filho', valor: 0 }, { id: 'b', nome: 'Djessi', parentesco: 'conjuge', valor: 128000 }]);
     return (
       <Grid min="18rem" maxColumns={2} gap={6}>
@@ -82,8 +86,7 @@ export const TabelaEmCartoes: StoryObj = {
         </Card>
       </Grid>
     );
-  },
-};
+}
 
 /** Larguras e breakpoints dos tokens. Media query não lê var(): use `breakpoints`/`media` do pacote de tokens, o Tailwind ou css/media.css. */
 export const Larguras: StoryObj = {

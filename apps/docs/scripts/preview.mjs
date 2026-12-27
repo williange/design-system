@@ -9,12 +9,12 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const req = createRequire(import.meta.url);
 const tokDist = path.dirname(path.dirname(req.resolve('@williange/tokens')));
 const read = (p) => fs.readFileSync(path.join(tokDist, p), 'utf8');
-const { themes, themeNames } = await import(path.join(tokDist, 'ts/index.js'));
+const { themes, themeNames, breakpoints, containers, fluid, zoom, largeScreen } = await import(path.join(tokDist, 'ts/index.js'));
 const meta = JSON.parse(read('json/meta.json'));
 const contrast = JSON.parse(read('json/contrast.json'));
 const css = read('css/all.css');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const data = JSON.stringify({ themes, themeNames, meta, contrast }).replace(/</g, '\\u003c');
+const data = JSON.stringify({ themes, themeNames, meta, contrast, breakpoints, containers, fluid, zoom, largeScreen }).replace(/</g, '\\u003c');
 const LABEL = { somar: 'Somar', pista: 'Pista (ANAC)', prateleira: 'Prateleira (estoque)' };
 
 const html = `<!DOCTYPE html>
@@ -30,18 +30,19 @@ const html = `<!DOCTYPE html>
 ${css}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
-body{margin:0;overflow-x:clip}
+body{margin:0}
 #app{min-height:100vh;background:var(--ds-color-bg);color:var(--ds-color-ink);font-family:var(--ds-font-body);font-size:16px;line-height:1.55;transition:background var(--ds-duration-base) var(--ds-easing-standard)}
 header{position:sticky;top:0;z-index:5;background:var(--ds-color-panel);color:var(--ds-color-on-panel)}
-.bar{max-width:1240px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.wrap{box-sizing:border-box;max-width:calc(var(--ds-container-content) + 2 * var(--ds-space-gutter));margin:0 auto;padding-inline:var(--ds-space-gutter)}
+.bar{padding-block:10px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .brand{font-family:var(--ds-font-display);font-weight:var(--ds-weight-display);font-size:18px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{min-height:44px;padding:0 14px;border-radius:var(--ds-radius-pill);border:1.5px solid color-mix(in srgb,var(--ds-color-on-panel) 35%,transparent);background:transparent;color:var(--ds-color-on-panel);font:inherit;font-weight:600;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ds-color-primary);color:var(--ds-color-on-primary);border-color:var(--ds-color-primary)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--ds-color-focus);outline-offset:2px}
-main{max-width:1240px;margin:0 auto;padding:0 20px 64px}
+main{padding-bottom:64px}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;padding:40px 0 24px}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(width < 48rem){.hero{grid-template-columns:minmax(0,1fr)}}
 h1{font-family:var(--ds-font-display);font-weight:var(--ds-weight-display);font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 12px}
 h2{font-family:var(--ds-font-display);font-weight:var(--ds-weight-display);font-size:var(--ds-type-section-size);line-height:var(--ds-type-section-line);margin:48px 0 8px}
 .lead{font-size:17px;max-width:62ch;color:var(--ds-color-ink-muted);margin:0}
@@ -73,23 +74,26 @@ table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--ds-color-line)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .typ{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--ds-color-line)}
-@media(max-width:560px){.typ{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(width < 40rem){.typ{grid-template-columns:minmax(0,1fr);gap:4px}}
+.bp{display:grid;gap:6px}.bp div{display:grid;grid-template-columns:4.5rem 5.5rem minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--ds-color-line);font-size:14px}
+.bp div[data-on]{background:var(--ds-color-highlight);color:var(--ds-color-on-highlight);border-radius:6px;padding-inline:8px}
+.now{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:999px;background:var(--ds-color-surface-raised);font-weight:700;font-variant-numeric:tabular-nums}
 .sp{display:flex;align-items:center;gap:12px;font-size:13px}.sp i{height:14px;border-radius:3px;background:var(--ds-color-chart-1)}
 .rads{display:flex;flex-wrap:wrap;gap:16px}.rads div div{width:96px;height:68px;background:var(--ds-color-highlight);border:1.5px solid var(--ds-color-line)}
 pre{overflow-x:auto;background:var(--ds-color-surface);border:1px solid var(--ds-color-line);border-radius:var(--ds-radius-md);padding:14px;margin:8px 0 0}
-.cp{float:right;min-height:36px}
-footer{max-width:1240px;margin:0 auto;padding:24px 20px 40px;font-size:13px;color:var(--ds-color-ink-muted)}
+.cp{float:right;min-height:44px}
+footer{padding-block:24px 40px;font-size:13px;color:var(--ds-color-ink-muted)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app" data-app="somar" data-theme="light">
-<header><div class="bar">
+<header><div class="bar wrap">
   <div class="brand">Design system · tokens</div>
   <div class="seg" id="apps" role="group" aria-label="App">${themeNames.map((t) => `<button data-app="${t}" aria-pressed="false">${esc(LABEL[t] ?? t)}</button>`).join('')}</div>
   <div class="seg" id="modes" role="group" aria-label="Modo"><button data-mode="light" aria-pressed="false">Claro</button><button data-mode="dark" aria-pressed="false">Escuro</button></div>
 </div></header>
-<main>
+<main class="wrap">
   <section class="hero">
     <div>
       <h1>Uma base, um tema por app</h1>
@@ -106,11 +110,13 @@ footer{max-width:1240px;margin:0 auto;padding:24px 20px 40px;font-size:13px;colo
       <div class="muted">Valores de exemplo.</div>
     </div>
   </section>
-  <nav class="toc"><a href="#cores">Cores</a><a href="#contraste">Contraste</a><a href="#tipografia">Tipografia</a><a href="#espaco">Espaço e raio</a><a href="#uso">Como usar</a></nav>
+  <nav class="toc"><a href="#cores">Cores</a><a href="#contraste">Contraste</a><a href="#tipografia">Tipografia</a><a href="#espaco">Espaço e raio</a><a href="#layout">Telas</a><a href="#uso">Como usar</a></nav>
   <section id="cores"><h2>Cores semânticas</h2><p class="muted">Selo amarelo = valor que eu derivei porque o app ainda não tinha. O resto veio dos tokens escolhidos em cada canal.</p><div id="colors"></div></section>
   <section id="contraste"><h2>Contraste</h2><p class="muted">WCAG 2.x. Texto: mínimo 4,5:1. Gráfico e anel de foco: 3:1. O build calcula e um teste trava se algum par cair.</p><div class="scroll"><table><thead><tr><th>Texto</th><th>Fundo</th><th>Amostra</th><th class="n">Razão</th><th class="n">Mín.</th></tr></thead><tbody id="ctr"></tbody></table></div></section>
   <section id="tipografia"><h2>Tipografia</h2><p class="muted" id="fonts"></p><div id="type"></div></section>
   <section id="espaco"><h2>Espaço e raio</h2><p class="muted">Espaço (base 4 px), movimento e alvo de toque (44 px) são iguais nos três. O raio muda por tema.</p><div id="space" style="display:grid;gap:6px"></div><h2 style="font-size:16px">Raio</h2><div class="rads" id="rad"></div></section>
+  <section id="layout"><h2>Telas, de 320px a 4K</h2><p class="muted">Breakpoints iguais ao Tailwind de sm a 2xl, mais 3xl, 4xl e 5xl pra tela grande. Em 2560 e 3840 (sem escala do sistema) a página inteira cresce por zoom, em vez de virar uma coluna estreita. A linha marcada é a desta tela.</p><div class="bp" id="bps"></div><p class="now" id="now"></p>
+    <h2 style="font-size:16px">Largura do conteúdo</h2><div class="bp" id="cont"></div></section>
   <section id="uso"><h2>Como usar num app</h2>
     <p class="muted">Next.js + Tailwind v4, em <code>app/globals.css</code>:</p>
     <pre><button class="btn sec cp" data-copy="c1">Copiar</button><code id="c1">@import "tailwindcss";
@@ -124,7 +130,7 @@ const t = getTheme('pista', 'dark');
 // t.color.primary === '${esc(themes.pista.dark.color.primary)}', t.space[4] === 16, t.radius.md === 6</code></pre>
   </section>
 </main>
-<footer>Gerado de @williange/tokens 0.1.0 (escopo provisório). Prévia privada; nada publicado em registro de pacotes.</footer>
+<footer class="wrap">Gerado de @williange/tokens 0.3 (responsivo de 320px a 4K). Prévia privada.</footer>
 </div>
 <script>
 {
@@ -159,11 +165,24 @@ function render() {
   }).join('') + '</div>').join('');
   $('ctr').innerHTML = rows.map((r) => '<tr><td><code>' + esc(r.fg) + '</code></td><td><code>' + esc(r.bg) + '</code></td><td><span style="background:var(--ds-color-' + esc(r.bg) + ');color:var(--ds-color-' + esc(r.fg) + ');padding:2px 10px;border-radius:6px;font-weight:700">Aa 123</span></td><td class="n">' + r.ratio.toFixed(2).replace('.', ',') + (r.pass ? '' : ' ✕') + '</td><td class="n">' + String(r.min).replace('.', ',') + '</td></tr>').join('');
   $('fonts').textContent = 'Título em ' + t.font.display + ', texto em ' + t.font.body + ', números em ' + t.font.num + ' com algarismos tabulares.';
-  $('type').innerHTML = Object.entries(t.type).map(([role, v]) => '<div class="typ"><div class="muted"><strong>' + esc(role) + '</strong><br>' + v.size + '/' + v.line + ' px · ' + v.weight + (isProv('type-' + role + '-size') ? '<span class="tag">provisório</span>' : '') + '</div><div style="font-family:var(--ds-type-' + role + '-family);font-size:var(--ds-type-' + role + '-size);line-height:var(--ds-type-' + role + '-line);font-weight:var(--ds-type-' + role + '-weight)' + (role === 'eyebrow' ? ';text-transform:uppercase;letter-spacing:.06em' : '') + '">' + (role === 'eyebrow' ? 'Próxima etapa' : 'Saldo do mês: R$ 3.284,90') + '</div></div>').join('');
-  $('space').innerHTML = Object.entries(t.space).map(([k, v]) => '<div class="sp"><code style="width:110px">--ds-space-' + esc(k) + '</code><span style="width:44px;text-align:right">' + v + ' px</span><i style="width:' + v + 'px"></i></div>').join('');
+  $('type').innerHTML = Object.entries(t.type).map(([role, v]) => '<div class="typ"><div class="muted"><strong>' + esc(role) + '</strong><br>a partir de ' + v.size + '/' + v.line + ' px · ' + v.weight + (isProv('type-' + role + '-size') ? '<span class="tag">provisório</span>' : '') + '</div><div><div style="font-family:var(--ds-type-' + role + '-family);font-size:var(--ds-type-' + role + '-size);line-height:var(--ds-type-' + role + '-line);font-weight:var(--ds-type-' + role + '-weight)' + (role === 'eyebrow' ? ';text-transform:uppercase;letter-spacing:.06em' : '') + '">' + (role === 'eyebrow' ? 'Próxima etapa' : 'Saldo do mês: R$ 3.284,90') + '</div><span class="muted" data-role></span></div></div>').join('');
+  $('space').innerHTML = Object.entries(t.space).map(([k, v]) => { const f = D.fluid['space-' + k]; return '<div class="sp"><code style="width:130px">--ds-space-' + esc(k) + '</code><span style="width:84px;text-align:right">' + (f ? f.min + '→' + f.max + ' px' : v + ' px') + '</span><i style="width:var(--ds-space-' + esc(k) + ')"></i></div>'; }).join('');
+  sizes();
   $('rad').innerHTML = Object.entries(t.radius).map(([k, v]) => '<div><div style="border-radius:var(--ds-radius-' + esc(k) + ')"></div><div class="muted">' + esc(k) + ' · ' + (v >= 999 ? 'pílula' : v + ' px') + (isProv('radius-' + k) ? '<span class="tag">provisório</span>' : '') + '</div></div>').join('');
   try { localStorage.setItem('ds-preview', JSON.stringify(state)); } catch (e) {}
 }
+const WHAT = { base: 'Celular: uma coluna, tabela em cartões', sm: 'Celular deitado: 2 colunas onde cabe', md: 'Tablet: navegação na mesma linha', lg: 'Notebook pequeno', xl: 'Notebook e desktop', '2xl': 'Desktop grande', '3xl': 'Full HD: conteúdo de 1200 → 1440 px', '4xl': '2K: zoom 1,5x na página', '5xl': '4K: zoom 2x na página' };
+function sizes() {
+  const w = window.innerWidth;
+  const keys = ['base', ...Object.keys(D.breakpoints)];
+  const cur = keys.filter((k) => k === 'base' || w >= D.breakpoints[k]).pop();
+  $('bps').innerHTML = keys.map((k) => '<div' + (k === cur ? ' data-on' : '') + '><code>' + esc(k) + '</code><span>' + (k === 'base' ? '0' : D.breakpoints[k]) + ' px +</span><span>' + esc(WHAT[k]) + '</span></div>').join('');
+  const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+  $('now').textContent = 'Esta tela: ' + w + ' px' + (z > 1 ? ' · zoom ' + String(z).replace('.', ',') + 'x' : '') + ' · texto ' + parseFloat(getComputedStyle(document.body).fontSize) + ' px';
+  $('cont').innerHTML = Object.entries(D.containers).map(([k, v]) => '<div><code>' + esc(k) + '</code><span>' + (typeof v === 'number' ? v + ' px' : esc(v)) + '</span><span>' + (k === 'content' ? 'Padrão das telas (1440 px a partir de 1920)' : k === 'wide' ? 'Painéis (1840 px a partir de 1920)' : k === 'narrow' ? 'Formulário e leitura' : 'Texto corrido') + '</span></div>').join('');
+  document.querySelectorAll('[data-role]').forEach((el) => { el.textContent = Math.round(parseFloat(getComputedStyle(el.previousElementSibling).fontSize) * 10) / 10 + ' px nesta tela'; });
+}
+addEventListener('resize', sizes);
 $('apps').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { state.app = b.dataset.app; render(); } });
 $('modes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { state.mode = b.dataset.mode; render(); } });
 document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {

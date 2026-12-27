@@ -117,6 +117,22 @@ test.describe('layout', () => {
     }
   });
 
+  test('prévia dos tokens: não rola de lado e mostra a linha do breakpoint atual, em todas as larguras', async ({ browser }) => {
+    for (const w of [...WIDTHS, 2560]) {
+      const touch = w < 1024;
+      const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, hasTouch: touch, isMobile: touch && w < 768 });
+      const page = await ctx.newPage();
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      await page.goto('/tokens/', { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('#bps div');
+      expect.soft(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${w}px sem rolar de lado`).toBe(true);
+      expect.soft(await page.locator('#bps [data-on]').count(), `${w}px`).toBe(1);
+      expect.soft(errors, `${w}px sem erro de JS`).toEqual([]);
+      await ctx.close();
+    }
+  });
+
   test('data-zoom="off" no <html> desliga o zoom', async ({ browser }) => {
     const { ctx, page } = await open(browser, 3840, 'bare=1&app=somar&mode=light');
     await page.evaluate(() => document.documentElement.setAttribute('data-zoom', 'off'));

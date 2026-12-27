@@ -30,6 +30,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm --filter @williange/docs gallery
+      - run: pnpm --filter @williange/docs preview
       - run: pnpm --filter @williange/docs exec playwright install --with-deps chromium
       - run: pnpm --filter @williange/docs e2e
       - name: Screenshots (por largura e tema)
