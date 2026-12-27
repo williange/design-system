@@ -100,6 +100,27 @@ Dinheiro em formulário: guarde centavos (inteiro). `CurrencyInput`, `EditableTa
 
 React Native: só os tokens (`import { getTheme } from '@williange/tokens'`). Os componentes são só pra web.
 
+## 3c. Responsivo, de 320px a 4K (0.3)
+
+| Largura | Breakpoint | O que muda sozinho |
+|---|---|---|
+| < 640 | (base) | Uma coluna; tabela vira cartões; diálogo vira folha de baixo; toast no topo |
+| 640 | `sm` | Grades em 2 colunas onde cabe |
+| 768 | `md` | Navegação do AppHeader volta pra mesma linha |
+| 1024 | `lg` | (sem toque) controles compactos de 36px |
+| 1280 / 1536 | `xl` / `2xl` | Títulos já no máximo (cresceram ~25% desde 375) |
+| 1920 | `3xl` | Conteúdo de 1200 → 1440px; corpo do texto +1px |
+| 2560 | `4xl` | Página inteira com zoom 1,5x (fica como numa tela de 1707px) |
+| 3840 | `5xl` | Zoom 2x (fica como um Full HD, só que nítido) |
+
+- Media query não lê `var()`. Use `@media (width >= 48rem)`, o Tailwind (`md:`, `3xl:`, `max-w-content`, `px-gutter`, `py-section`), `@custom-media` de `@williange/tokens/css/media.css` ou, em JS, `media`/`breakpoints` do pacote de tokens e `useMediaQuery`/`useBreakpoint` do UI.
+- Estrutura da tela: `<AppHeader>` + `<Container as="main">` (`width`: `content` padrão, `narrow`, `wide`, `prose`, `full`) + `<PageHeader>` + `<Grid min="14rem" maxColumns={4}>`. Não ponha `max-width` na mão.
+- Zoom em 2K/4K: é a regra única pra tela muito larga (substitui a escala local do IRPF em 2300/3200 e o zoom local dos sites). Só entra quando a tela não tem escala do sistema (com Windows 150% ou Retina a largura em CSS já é menor). Desliga com `<html data-zoom="off">`. Com zoom, não use `100vw` em largura (o zoom multiplica): use `100%`.
+- Tabelas: `TransactionTable`/`EditableTable` com `layout="auto"` (padrão) viram cartões quando a própria caixa tem menos de 640px, mesmo num desktop. `layout="table"` deixa sempre tabela (rola de lado).
+- Abas, NavBar e botões colados que não cabem rolam de lado com a borda desbotada, e o item atual fica sempre à vista. Nada a fazer no app.
+- Toque: em tela de toque os controles compactos sobem pra 44px; campo de texto nunca fica abaixo de 16px (o iPhone dá zoom no foco se for menor).
+- Teste: `pnpm --filter @williange/docs e2e` roda a prévia num Chromium em 320, 375, 768, 1280, 1920, 2560 e 3840 px.
+
 ## 4. Regras pro app (copie pro CLAUDE.md do app)
 
 ```md
@@ -112,6 +133,7 @@ Este app usa o design system `williange/design-system` (pacotes `@williange/toke
 - Nenhuma cor, raio, espaço ou fonte fixa no app: só tokens (`var(--ds-*)` ou as classes Tailwind do `theme.css`).
 - Estado nunca só por cor: ícone ou palavra junto (`Badge`, sinal +/− nos valores).
 - Gráficos: séries em `chart-1..4`; `success`/`danger` só pra entrada, saída e estouro.
+- Responsivo: página com `Container` + `Grid` + `PageHeader`; breakpoints só os dos tokens (sm 640 … 5xl 3840); sem escala ou zoom próprio pra tela grande (o design system já dá zoom 1,5x em 2560 e 2x em 3840); nada de `100vw` em largura.
 - Guia de instalação e uso: `docs/USO-NOS-APPS.md` no repo do design system.
 ```
 
