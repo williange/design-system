@@ -190,3 +190,21 @@ export const Casa: StoryObj = {
     </div>
   ),
 };
+
+/** Rótulos reais podem ser longos; todos os controles precisam continuar legíveis num painel estreito. */
+export const RotulosLongos: StoryObj = {
+  name: 'Rótulos longos em painel estreito',
+  render: () => (
+    <div style={{ display: 'grid', gap: 16, maxWidth: 280 }}>
+      <Select aria-label="Categoria detalhada" defaultValue="compras" options={[
+        { value: 'compras', label: 'Compras recorrentes e despesas administrativas do mês' },
+        { value: 'servicos', label: 'Serviços e manutenção em todos os cômodos da casa' },
+      ]} />
+      <ResponsiveTable caption="Detalhes da conta" rows={[{ conta: 'Manutenção preventiva do servidor', valor: 'R$ 123.456,78', descricao: 'Serviço de manutenção corretiva e atualização' }]} rowKey={(r) => r.conta} columns={[
+        { key: 'conta', header: 'Conta', primary: true }, { key: 'valor', header: 'Valor total acumulado', align: 'end', numeric: true }, { key: 'descricao', header: 'Descrição detalhada' },
+      ]} />
+      <AppTile name="Monitoramento de dispositivos da casa" description="Estado atualizado em tempo real" status="degraded" href="#monitoramento" icon={IC.gear} />
+      <AppTile name="Servidor local sem ícone" description="Relatório das últimas verificações" status="online" href="#servidor" />
+    </div>
+  ),
+};
