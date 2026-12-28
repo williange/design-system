@@ -58,6 +58,7 @@ Escuro: segue o sistema; `data-theme="dark"` ou `"light"` no `<html>` força. Va
 |---|---|
 | `pnpm build` | Gera `packages/tokens/dist` |
 | `pnpm test` | Chaves iguais em todos os temas, contraste WCAG, tipos TS, Tailwind v4 compila, preset v3 |
+| `pnpm --filter @williange/docs test:browser` | QA Chromium da galeria em 5 temas × 2 modos × 5 larguras (rode `pnpm build && pnpm gallery` e `pnpm --filter @williange/docs exec playwright install chromium` antes) |
 | `pnpm storybook` | Storybook em :6006 |
 | `pnpm --filter @williange/docs preview` | Gera a prévia estática |
 | `pnpm rename-scope @novo` | Troca o escopo em todo o repo |

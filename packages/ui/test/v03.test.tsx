@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -113,7 +113,7 @@ describe('ResponsiveTable', () => {
       columns={[{ key: 'nome', header: 'Conta', primary: true }, { key: 'valor', header: 'Valor', align: 'end', numeric: true, render: (r) => `R$ ${r.valor}` }, { key: 'id', header: 'Id', hideOnList: true }]} />);
     const t = screen.getByRole('table', { name: 'Contas de dezembro' });
     expect(within(t).getByRole('rowheader', { name: 'Luz' })).toBeInTheDocument();
-    const cell = within(t).getByText('R$ 120');
+    const cell = within(t).getByRole('cell', { name: 'R$ 120' });
     expect(cell).toHaveAttribute('data-label', 'Valor');
     expect(cell).toHaveAttribute('data-numeric');
     await expectNoA11yViolations();
@@ -151,6 +151,17 @@ describe('Fotos', () => {
     await userEvent.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).toBeNull();
   });
+  it.each([PhotoGrid, MasonryGallery])('devolve o foco ao botão original após trocar de foto e fechar', async (Gallery) => {
+    render(<Gallery photos={photos} />);
+    const opener = screen.getByRole('button', { name: 'Ampliar: Serra gaúcha' });
+    expect(opener).toHaveAttribute('aria-haspopup', 'dialog');
+    opener.focus();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.keyboard('{ArrowRight}');
+    expect(screen.getByRole('dialog', { name: /Foto 3 de 3/ })).toBeInTheDocument();
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(opener).toHaveFocus());
+  });
   it('MasonryGallery sem lightbox mostra só as imagens', async () => {
     render(<MasonryGallery photos={photos} lightbox={false} columnWidth={200} />);
     expect(screen.queryByRole('button')).toBeNull();
@@ -167,6 +178,7 @@ describe('AppTile e WeatherIcon', () => {
     expect(a).toHaveTextContent('No ar');
     expect(a).toHaveTextContent('abre em nova aba');
     expect(screen.getByText('Fora do ar')).toBeInTheDocument();
+    expect(screen.getByText('Fora do ar').closest('.ui-apptile')).not.toHaveClass('ui-apptile--icon');
     await expectNoA11yViolations();
   });
   it.each([[0, true, 'clear'], [0, false, 'clear-night'], [2, true, 'partly-cloudy'], [3, true, 'cloudy'], [45, true, 'fog'], [53, true, 'drizzle'], [61, true, 'rain'], [65, true, 'heavy-rain'], [81, true, 'rain'], [73, true, 'snow'], [95, true, 'storm']] as const)(

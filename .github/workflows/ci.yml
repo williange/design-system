@@ -16,6 +16,17 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm test
+      - run: pnpm gallery
+      - run: pnpm --filter @williange/docs exec playwright install --with-deps chromium
+      - run: pnpm --filter @williange/docs test:browser
+        env:
+          DS_BROWSER_SCREENSHOTS: browser-screenshots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gallery-browser-screenshots
+          path: apps/docs/browser-screenshots
+          if-no-files-found: ignore
 
   # Navegador de verdade: 320, 375, 768, 1280, 1920 e 3840 px (e 2560 no teste de zoom), 3 temas × claro/escuro.
   responsive:

@@ -1,5 +1,11 @@
 # @williange/ui
 
+## 0.3.1
+
+### Patch Changes
+
+- Corrige rótulos longos nos Selects, tabelas responsivas e cartões AppTile, incluindo o estado quando não há ícone. Limita o popover do Select à área visível e mantém os ícones legíveis. Preserva o foco de teclado após fechar o lightbox de fotos e dentro de listas horizontais de navegação.
+
 ## 0.3.0
 
 ### Minor Changes

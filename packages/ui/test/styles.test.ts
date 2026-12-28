@@ -8,6 +8,12 @@ const css = fs.readFileSync(path.join(__dirname, '../src/styles.css'), 'utf8').r
 const tokDir = path.dirname(req.resolve('@williange/tokens/css/all.css'));
 
 describe('styles.css', () => {
+  it('toda chave aberta é fechada (CSS válido)', () => {
+    let d = 0;
+    for (const ch of css) { if (ch === '{') d++; else if (ch === '}') { d--; expect(d).toBeGreaterThanOrEqual(0); } }
+    expect(d).toBe(0);
+  });
+
   it('não tem nenhuma cor fixa (hex, rgb, hsl, oklch ou nome de cor)', () => {
     const literals = css.match(/#[0-9a-f]{3,8}\b|\b(rgba?|hsla?|oklch|oklab|lab|lch)\(|(?<![-\w])(white|black|red|green|blue|gray|grey)(?![-\w])/gi) ?? [];
     expect(literals).toEqual([]);
