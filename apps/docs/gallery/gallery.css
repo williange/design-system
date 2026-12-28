@@ -1,5 +1,5 @@
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:120px}
+html{scroll-padding-top:calc(var(--g-bar-height,120px) + 12px)}
 body{margin:0;background:var(--ds-color-bg);color:var(--ds-color-ink);font-family:var(--ds-font-body);font-size:16px;line-height:1.55;overflow-x:clip}
 .scroll{overflow-x:auto}
 code{font-family:ui-monospace,Menlo,monospace;font-size:13px;overflow-wrap:anywhere}
@@ -11,6 +11,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:13px;overflow-wrap:anywh
 .g-seg button:focus-visible,.g-nav a:focus-visible{outline:3px solid var(--ds-color-focus);outline-offset:2px}
 .g-nav{display:flex;gap:20px;padding:0 20px;border-bottom:1px solid var(--ds-color-line);background:var(--ds-color-surface)}
 .g-nav a{flex:none;min-height:44px;display:inline-flex;align-items:center;color:var(--ds-color-primary-text);font-weight:700;text-decoration:none}
+.g-nav a:focus-visible{outline-offset:-3px}
 .g-main{max-width:1240px;margin:0 auto;padding:0 20px 48px}
 .g-intro{padding:36px 0 8px}
 .g-intro h1{font-family:var(--ds-font-display);font-weight:var(--ds-weight-display);font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 12px}

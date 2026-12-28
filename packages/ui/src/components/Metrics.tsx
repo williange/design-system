@@ -108,7 +108,7 @@ export function ResponsiveTable<R>({ columns, rows, rowKey, caption, captionHidd
                 return c.primary ? (
                   <th key={c.key} scope="row" className="ui-rtable__primary" data-align={c.align}>{content}</th>
                 ) : (
-                  <td key={c.key} data-label={hdr} data-align={c.align} data-numeric={c.numeric || undefined} data-hide-list={c.hideOnList || undefined}>{content}</td>
+                  <td key={c.key} data-label={hdr} data-align={c.align} data-numeric={c.numeric || undefined} data-hide-list={c.hideOnList || undefined}><div className="ui-rtable__value">{content}</div></td>
                 );
               })}
             </tr>

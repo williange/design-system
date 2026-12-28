@@ -6,7 +6,7 @@ import '../src/docs.css';
 import './gallery.css';
 import { themeNames, type ThemeName } from '@williange/tokens';
 import { ToastProvider, TooltipProvider } from '@williange/ui';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import * as Base from '../src/Base.stories';
 import * as Estrutura from '../src/Estrutura.stories';
@@ -43,6 +43,16 @@ function Story({ render, app, mode }: { render: any; app: string; mode: string }
 
 function App() {
   const [st, setSt] = useState<St>(load);
+  const barRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const bar = barRef.current;
+    if (!bar) return;
+    const update = () => document.documentElement.style.setProperty('--g-bar-height', `${bar.getBoundingClientRect().height}px`);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(bar);
+    return () => { observer.disconnect(); document.documentElement.style.removeProperty('--g-bar-height'); };
+  }, []);
   useEffect(() => {
     document.documentElement.dataset.app = st.app;
     document.documentElement.dataset.theme = st.mode;
@@ -57,7 +67,7 @@ function App() {
   return (
     <TooltipProvider>
       <ToastProvider>
-        <header className="g-bar">
+        <header className="g-bar" ref={barRef}>
           <strong className="g-brand">@williange/ui</strong>
           {seg(themeNames.map((t) => [t, LABEL[t]]), st.app, (v) => setSt((s) => ({ ...s, app: v as ThemeName })), 'App')}
           {seg([['light', 'Claro'], ['dark', 'Escuro']], st.mode, (v) => setSt((s) => ({ ...s, mode: v as 'light' | 'dark' })), 'Modo')}
@@ -68,9 +78,9 @@ function App() {
         <main className="g-main">
           <section className="g-intro">
             <h1>Componentes dos apps, um tema por app</h1>
-            <p>Os mesmos componentes React (Radix) no Somar, no Pista e no Prateleira. Nenhuma cor fixa: tudo lê os tokens <code>--ds-color-*</code>. Troque o app e o modo no topo. Valores de exemplo.</p>
+            <p>Os mesmos componentes React (Radix) nos cinco temas. Nenhuma cor fixa: tudo lê os tokens <code>--ds-color-*</code>. Troque o app e o modo no topo. Valores de exemplo.</p>
             <ul className="g-figs">
-              <li><b>51</b><span>componentes</span></li><li><b>3 × 2</b><span>temas × modos</span></li><li><b>308</b><span>testes, com axe</span></li><li><b>0</b><span>cores fixas no CSS</span></li>
+              <li><b>{STORIES.length}</b><span>exemplos</span></li><li><b>{themeNames.length} × 2</b><span>temas × modos</span></li><li><b>0</b><span>cores fixas no CSS</span></li>
             </ul>
           </section>
           {STORIES.map((s) => {
@@ -86,7 +96,7 @@ function App() {
             );
           })}
         </main>
-        <footer className="g-foot">Gerado das histórias do Storybook de @williange/ui 0.2. Prévia privada.</footer>
+        <footer className="g-foot">Gerado das histórias do Storybook de @williange/ui. Prévia privada.</footer>
       </ToastProvider>
     </TooltipProvider>
   );

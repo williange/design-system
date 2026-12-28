@@ -1,5 +1,5 @@
 import * as D from '@radix-ui/react-dialog';
-import { useState, type ElementType, type HTMLAttributes, type ReactNode, type SVGProps } from 'react';
+import { useRef, useState, type ElementType, type HTMLAttributes, type ReactNode, type RefObject, type SVGProps } from 'react';
 import { cn } from '../lib/cn';
 import { ChevronLeftIcon, ChevronRightIcon, XIcon } from '../lib/icons';
 
@@ -56,9 +56,9 @@ export interface Photo {
   height?: number;
 }
 
-interface LightboxProps { photos: Photo[]; index: number | null; onIndexChange: (i: number | null) => void }
+interface LightboxProps { photos: Photo[]; index: number | null; onIndexChange: (i: number | null) => void; triggerRef: RefObject<HTMLButtonElement | null> }
 /** Foto ampliada com anterior/próxima (setas do teclado também) e legenda. */
-function Lightbox({ photos, index, onIndexChange }: LightboxProps) {
+function Lightbox({ photos, index, onIndexChange, triggerRef }: LightboxProps) {
   const ph = index == null ? null : photos[index];
   const go = (d: number) => index != null && onIndexChange((index + d + photos.length) % photos.length);
   return (
@@ -66,6 +66,7 @@ function Lightbox({ photos, index, onIndexChange }: LightboxProps) {
       <D.Portal>
         <D.Overlay className="ui-lightbox__overlay" />
         <D.Content className="ui-lightbox" aria-describedby={undefined}
+          onCloseAutoFocus={(e) => { if (triggerRef.current?.isConnected) { e.preventDefault(); triggerRef.current.focus(); } }}
           onKeyDown={(e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); }}>
           {ph && (
             <>
@@ -101,16 +102,17 @@ export interface PhotoGridProps extends HTMLAttributes<HTMLUListElement> {
 /** Grade de fotos com recorte igual. Cada foto é um botão que abre o lightbox. */
 export function PhotoGrid({ photos, minWidth = 160, ratio = '1 / 1', lightbox = true, className, style, ...p }: PhotoGridProps) {
   const [open, setOpen] = useState<number | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
   return (
     <>
       <ul className={cn('ui-photogrid', className)} style={{ ['--ui-photo-min' as string]: `${minWidth}px`, ['--ui-photo-ratio' as string]: ratio, ...style }} {...p}>
         {photos.map((ph, i) => (
           <li key={i}>
-            <PhotoButton photo={ph} interactive={lightbox} onOpen={() => setOpen(i)} />
+            <PhotoButton photo={ph} interactive={lightbox} onOpen={(trigger) => { triggerRef.current = trigger; setOpen(i); }} />
           </li>
         ))}
       </ul>
-      {lightbox && <Lightbox photos={photos} index={open} onIndexChange={setOpen} />}
+      {lightbox && <Lightbox photos={photos} index={open} onIndexChange={setOpen} triggerRef={triggerRef} />}
     </>
   );
 }
@@ -124,19 +126,20 @@ export interface MasonryGalleryProps extends HTMLAttributes<HTMLUListElement> {
 /** Galeria em colunas (alturas livres, estilo mural). Ordem de leitura segue a lista. */
 export function MasonryGallery({ photos, columnWidth = 240, lightbox = true, className, style, ...p }: MasonryGalleryProps) {
   const [open, setOpen] = useState<number | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
   return (
     <>
       <ul className={cn('ui-masonry', className)} style={{ columnWidth, ...style }} {...p}>
         {photos.map((ph, i) => (
-          <li key={i}><PhotoButton photo={ph} interactive={lightbox} onOpen={() => setOpen(i)} free /></li>
+          <li key={i}><PhotoButton photo={ph} interactive={lightbox} onOpen={(trigger) => { triggerRef.current = trigger; setOpen(i); }} free /></li>
         ))}
       </ul>
-      {lightbox && <Lightbox photos={photos} index={open} onIndexChange={setOpen} />}
+      {lightbox && <Lightbox photos={photos} index={open} onIndexChange={setOpen} triggerRef={triggerRef} />}
     </>
   );
 }
 
-function PhotoButton({ photo, interactive, onOpen, free }: { photo: Photo; interactive: boolean; onOpen: () => void; free?: boolean }) {
+function PhotoButton({ photo, interactive, onOpen, free }: { photo: Photo; interactive: boolean; onOpen: (trigger: HTMLButtonElement) => void; free?: boolean }) {
   const img = <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" />;
   const body = (
     <figure className={cn('ui-photo', free && 'ui-photo--free')}>
@@ -145,7 +148,7 @@ function PhotoButton({ photo, interactive, onOpen, free }: { photo: Photo; inter
     </figure>
   );
   if (!interactive) return body;
-  return <button type="button" className="ui-photo__btn" onClick={onOpen} aria-label={`Ampliar: ${photo.alt}`}>{body}</button>;
+  return <button type="button" className="ui-photo__btn" onClick={(e) => onOpen(e.currentTarget)} aria-haspopup="dialog" aria-label={`Ampliar: ${photo.alt}`}>{body}</button>;
 }
 
 /* ---------------------------------------------------------------- AppTile */
@@ -171,7 +174,7 @@ export function AppTile({ name, icon, description, href, linkAs, status, statusL
   const L: ElementType = linkAs ?? (href ? 'a' : 'div');
   const ext = external && href ? { target: '_blank', rel: 'noreferrer noopener' } : {};
   return (
-    <L href={href} className={cn('ui-apptile', href && 'ui-apptile--link', className)} {...ext} {...p}>
+    <L href={href} className={cn('ui-apptile', icon && 'ui-apptile--icon', href && 'ui-apptile--link', className)} {...ext} {...p}>
       {icon && <span className="ui-apptile__icon" aria-hidden="true">{icon}</span>}
       <span className="ui-apptile__text">
         <span className="ui-apptile__name">{name}{external && href && <span className="ui-sr-only"> (abre em nova aba)</span>}</span>
