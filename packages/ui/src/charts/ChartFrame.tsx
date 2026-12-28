@@ -8,7 +8,7 @@ export interface ChartFrameProps {
   height?: number;
   /** Tabela com os mesmos dados, só pra leitor de tela. */
   table: { columns: string[]; rows: (string | number)[][] };
-  legend?: { label: ReactNode; color: string }[];
+  legend?: { label: ReactNode; color: string; dashed?: boolean }[];
   className?: string;
   children: ReactNode;
 }
@@ -25,15 +25,18 @@ export function ChartFrame({ title, description, height, table, legend, classNam
       {legend && legend.length > 1 && (
         <ul className="ui-chart__legend" aria-hidden="true">
           {legend.map((l, i) => (
-            <li key={i}><span className="ui-chart__swatch" style={{ background: l.color }} />{l.label}</li>
+            <li key={i}><span className={cn('ui-chart__swatch', l.dashed && 'ui-chart__swatch--dashed')} style={{ background: l.dashed ? undefined : l.color, color: l.color }} />{l.label}</li>
           ))}
         </ul>
       )}
       <div className="ui-chart__plot" style={height ? ({ '--ui-chart-h': `${height}px` } as CSSProperties) : undefined} aria-hidden="true">{children}</div>
-      <table className="ui-sr-only">
+      {/* A tabela fica dentro de um bloco escondido: tabela com position:absolute direto ainda estica a página em alguns navegadores. */}
+      <div className="ui-sr-only ui-chart__data">
+      <table>
         <thead><tr>{table.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
         <tbody>{table.rows.map((r, i) => <tr key={i}>{r.map((v, j) => (j === 0 ? <th key={j} scope="row">{v}</th> : <td key={j}>{v}</td>))}</tr>)}</tbody>
       </table>
+      </div>
     </figure>
   );
 }

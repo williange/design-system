@@ -169,6 +169,13 @@
       "pass": true
     },
     {
+      "fg": "chart-ref",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 6.14,
+      "pass": true
+    },
+    {
       "fg": "focus",
       "bg": "bg",
       "min": 3,
@@ -343,6 +350,13 @@
       "bg": "surface",
       "min": 3,
       "ratio": 4.79,
+      "pass": true
+    },
+    {
+      "fg": "chart-ref",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 7.37,
       "pass": true
     },
     {
@@ -523,6 +537,13 @@
       "pass": true
     },
     {
+      "fg": "chart-ref",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 6.2,
+      "pass": true
+    },
+    {
       "fg": "focus",
       "bg": "bg",
       "min": 3,
@@ -697,6 +718,13 @@
       "bg": "surface",
       "min": 3,
       "ratio": 5.8,
+      "pass": true
+    },
+    {
+      "fg": "chart-ref",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 7.23,
       "pass": true
     },
     {
@@ -877,6 +905,13 @@
       "pass": true
     },
     {
+      "fg": "chart-ref",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 6.51,
+      "pass": true
+    },
+    {
       "fg": "focus",
       "bg": "bg",
       "min": 3,
@@ -1054,10 +1089,753 @@
       "pass": true
     },
     {
+      "fg": "chart-ref",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 7.41,
+      "pass": true
+    },
+    {
       "fg": "focus",
       "bg": "bg",
       "min": 3,
       "ratio": 9.88,
+      "pass": true
+    }
+  ],
+  "casal.light": [
+    {
+      "fg": "ink",
+      "bg": "bg",
+      "min": 4.5,
+      "ratio": 15.61,
+      "pass": true
+    },
+    {
+      "fg": "ink",
+      "bg": "surface",
+      "min": 4.5,
+      "ratio": 14.38,
+      "pass": true
+    },
+    {
+      "fg": "ink-muted",
+      "bg": "bg",
+      "min": 4.5,
+      "ratio": 6.34,
+      "pass": true
+    },
+    {
+      "fg": "ink-muted",
+      "bg": "surface",
+      "min": 4.5,
+      "ratio": 5.84,
+      "pass": true
+    },
+    {
+      "fg": "primary-text",
+      "bg": "bg",
+      "min": 4.5,
+      "ratio": 7.82,
+      "pass": true
+    },
+    {
+      "fg": "primary-text",
+      "bg": "surface",
+      "min": 4.5,
+      "ratio": 7.2,
+      "pass": true
+    },
+    {
+      "fg": "on-primary",
+      "bg": "primary",
+      "min": 4.5,
+      "ratio": 8.05,
+      "pass": true
+    },
+    {
+      "fg": "on-accent",
+      "bg": "accent",
+      "min": 4.5,
+      "ratio": 10.17,
+      "pass": true
+    },
+    {
+      "fg": "on-highlight",
+      "bg": "highlight",
+      "min": 4.5,
+      "ratio": 8.33,
+      "pass": true
+    },
+    {
+      "fg": "on-panel",
+      "bg": "panel",
+      "min": 4.5,
+      "ratio": 13.4,
+      "pass": true
+    },
+    {
+      "fg": "on-gradient",
+      "bg": "gradient-start",
+      "min": 4.5,
+      "ratio": 8.05,
+      "pass": true
+    },
+    {
+      "fg": "on-gradient",
+      "bg": "gradient-end",
+      "min": 4.5,
+      "ratio": 10.21,
+      "pass": true
+    },
+    {
+      "fg": "on-danger",
+      "bg": "danger",
+      "min": 4.5,
+      "ratio": 6.58,
+      "pass": true
+    },
+    {
+      "fg": "success",
+      "bg": "surface",
+      "min": 4.5,
+      "ratio": 4.76,
+      "pass": true
+    },
+    {
+      "fg": "danger",
+      "bg": "surface",
+      "min": 4.5,
+      "ratio": 5.89,
+      "pass": true
+    },
+    {
+      "fg": "success",
+      "bg": "success-bg",
+      "min": 4.5,
+      "ratio": 4.6,
+      "pass": true
+    },
+    {
+      "fg": "danger",
+      "bg": "danger-bg",
+      "min": 4.5,
+      "ratio": 5.37,
+      "pass": true
+    },
+    {
+      "fg": "warning",
+      "bg": "warning-bg",
+      "min": 4.5,
+      "ratio": 5.24,
+      "pass": true
+    },
+    {
+      "fg": "info",
+      "bg": "info-bg",
+      "min": 4.5,
+      "ratio": 5.45,
+      "pass": true
+    },
+    {
+      "fg": "neutral",
+      "bg": "neutral-bg",
+      "min": 4.5,
+      "ratio": 5.26,
+      "pass": true
+    },
+    {
+      "fg": "chart-1",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 5.79,
+      "pass": true
+    },
+    {
+      "fg": "chart-2",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 5.41,
+      "pass": true
+    },
+    {
+      "fg": "chart-3",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 3.82,
+      "pass": true
+    },
+    {
+      "fg": "chart-4",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 3.34,
+      "pass": true
+    },
+    {
+      "fg": "chart-ref",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 5.84,
+      "pass": true
+    },
+    {
+      "fg": "focus",
+      "bg": "bg",
+      "min": 3,
+      "ratio": 7.82,
+      "pass": true
+    }
+  ],
+  "casal.dark": [
+    {
+      "fg": "ink",
+      "bg": "bg",
+      "min": 4.5,
+      "ratio": 15.89,
+      "pass": true
+    },
+    {
+      "fg": "ink",
+      "bg": "surface",
+      "min": 4.5,
+      "ratio": 14.54,
+      "pass": true
+    },
+    {
+      "fg": "ink-muted",
+      "bg": "bg",
+      "min": 4.5,
+      "ratio": 8.13,
+      "pass": true
+    },
+    {
+      "fg": "ink-muted",
+      "bg": "surface",
+      "min": 4.5,
+      "ratio": 7.44,
+      "pass": true
+    },
+    {
+      "fg": "primary-text",
+      "bg": "bg",
+      "min": 4.5,
+      "ratio": 9.87,
+      "pass": true
+    },
+    {
+      "fg": "primary-text",
+      "bg": "surface",
+      "min": 4.5,
+      "ratio": 9.03,
+      "pass": true
+    },
+    {
+      "fg": "on-primary",
+      "bg": "primary",
+      "min": 4.5,
+      "ratio": 7.85,
+      "pass": true
+    },
+    {
+      "fg": "on-accent",
+      "bg": "accent",
+      "min": 4.5,
+      "ratio": 11.25,
+      "pass": true
+    },
+    {
+      "fg": "on-highlight",
+      "bg": "highlight",
+      "min": 4.5,
+      "ratio": 8.36,
+      "pass": true
+    },
+    {
+      "fg": "on-panel",
+      "bg": "panel",
+      "min": 4.5,
+      "ratio": 14.21,
+      "pass": true
+    },
+    {
+      "fg": "on-gradient",
+      "bg": "gradient-start",
+      "min": 4.5,
+      "ratio": 12.56,
+      "pass": true
+    },
+    {
+      "fg": "on-gradient",
+      "bg": "gradient-end",
+      "min": 4.5,
+      "ratio": 14.21,
+      "pass": true
+    },
+    {
+      "fg": "on-danger",
+      "bg": "danger",
+      "min": 4.5,
+      "ratio": 8.82,
+      "pass": true
+    },
+    {
+      "fg": "success",
+      "bg": "surface",
+      "min": 4.5,
+      "ratio": 9.47,
+      "pass": true
+    },
+    {
+      "fg": "danger",
+      "bg": "surface",
+      "min": 4.5,
+      "ratio": 8.6,
+      "pass": true
+    },
+    {
+      "fg": "success",
+      "bg": "success-bg",
+      "min": 4.5,
+      "ratio": 6.84,
+      "pass": true
+    },
+    {
+      "fg": "danger",
+      "bg": "danger-bg",
+      "min": 4.5,
+      "ratio": 7.46,
+      "pass": true
+    },
+    {
+      "fg": "warning",
+      "bg": "warning-bg",
+      "min": 4.5,
+      "ratio": 8.15,
+      "pass": true
+    },
+    {
+      "fg": "info",
+      "bg": "info-bg",
+      "min": 4.5,
+      "ratio": 5.69,
+      "pass": true
+    },
+    {
+      "fg": "neutral",
+      "bg": "neutral-bg",
+      "min": 4.5,
+      "ratio": 6.68,
+      "pass": true
+    },
+    {
+      "fg": "chart-1",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 6.97,
+      "pass": true
+    },
+    {
+      "fg": "chart-2",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 7.57,
+      "pass": true
+    },
+    {
+      "fg": "chart-3",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 8.66,
+      "pass": true
+    },
+    {
+      "fg": "chart-4",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 5.95,
+      "pass": true
+    },
+    {
+      "fg": "chart-ref",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 7.44,
+      "pass": true
+    },
+    {
+      "fg": "focus",
+      "bg": "bg",
+      "min": 3,
+      "ratio": 8.37,
+      "pass": true
+    }
+  ],
+  "casa.light": [
+    {
+      "fg": "ink",
+      "bg": "bg",
+      "min": 4.5,
+      "ratio": 15.93,
+      "pass": true
+    },
+    {
+      "fg": "ink",
+      "bg": "surface",
+      "min": 4.5,
+      "ratio": 17.27,
+      "pass": true
+    },
+    {
+      "fg": "ink-muted",
+      "bg": "bg",
+      "min": 4.5,
+      "ratio": 5.91,
+      "pass": true
+    },
+    {
+      "fg": "ink-muted",
+      "bg": "surface",
+      "min": 4.5,
+      "ratio": 6.4,
+      "pass": true
+    },
+    {
+      "fg": "primary-text",
+      "bg": "bg",
+      "min": 4.5,
+      "ratio": 7.61,
+      "pass": true
+    },
+    {
+      "fg": "primary-text",
+      "bg": "surface",
+      "min": 4.5,
+      "ratio": 8.25,
+      "pass": true
+    },
+    {
+      "fg": "on-primary",
+      "bg": "primary",
+      "min": 4.5,
+      "ratio": 5.84,
+      "pass": true
+    },
+    {
+      "fg": "on-accent",
+      "bg": "accent",
+      "min": 4.5,
+      "ratio": 10.15,
+      "pass": true
+    },
+    {
+      "fg": "on-highlight",
+      "bg": "highlight",
+      "min": 4.5,
+      "ratio": 7,
+      "pass": true
+    },
+    {
+      "fg": "on-panel",
+      "bg": "panel",
+      "min": 4.5,
+      "ratio": 14.42,
+      "pass": true
+    },
+    {
+      "fg": "on-gradient",
+      "bg": "gradient-start",
+      "min": 4.5,
+      "ratio": 5.84,
+      "pass": true
+    },
+    {
+      "fg": "on-gradient",
+      "bg": "gradient-end",
+      "min": 4.5,
+      "ratio": 8.25,
+      "pass": true
+    },
+    {
+      "fg": "on-danger",
+      "bg": "danger",
+      "min": 4.5,
+      "ratio": 6.58,
+      "pass": true
+    },
+    {
+      "fg": "success",
+      "bg": "surface",
+      "min": 4.5,
+      "ratio": 5.32,
+      "pass": true
+    },
+    {
+      "fg": "danger",
+      "bg": "surface",
+      "min": 4.5,
+      "ratio": 6.58,
+      "pass": true
+    },
+    {
+      "fg": "success",
+      "bg": "success-bg",
+      "min": 4.5,
+      "ratio": 4.6,
+      "pass": true
+    },
+    {
+      "fg": "danger",
+      "bg": "danger-bg",
+      "min": 4.5,
+      "ratio": 5.37,
+      "pass": true
+    },
+    {
+      "fg": "warning",
+      "bg": "warning-bg",
+      "min": 4.5,
+      "ratio": 5.24,
+      "pass": true
+    },
+    {
+      "fg": "info",
+      "bg": "info-bg",
+      "min": 4.5,
+      "ratio": 5.45,
+      "pass": true
+    },
+    {
+      "fg": "neutral",
+      "bg": "neutral-bg",
+      "min": 4.5,
+      "ratio": 5.35,
+      "pass": true
+    },
+    {
+      "fg": "chart-1",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 6.47,
+      "pass": true
+    },
+    {
+      "fg": "chart-2",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 6.05,
+      "pass": true
+    },
+    {
+      "fg": "chart-3",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 4.27,
+      "pass": true
+    },
+    {
+      "fg": "chart-4",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 3.73,
+      "pass": true
+    },
+    {
+      "fg": "chart-ref",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 6.4,
+      "pass": true
+    },
+    {
+      "fg": "focus",
+      "bg": "bg",
+      "min": 3,
+      "ratio": 5.39,
+      "pass": true
+    }
+  ],
+  "casa.dark": [
+    {
+      "fg": "ink",
+      "bg": "bg",
+      "min": 4.5,
+      "ratio": 15.78,
+      "pass": true
+    },
+    {
+      "fg": "ink",
+      "bg": "surface",
+      "min": 4.5,
+      "ratio": 14.42,
+      "pass": true
+    },
+    {
+      "fg": "ink-muted",
+      "bg": "bg",
+      "min": 4.5,
+      "ratio": 7.56,
+      "pass": true
+    },
+    {
+      "fg": "ink-muted",
+      "bg": "surface",
+      "min": 4.5,
+      "ratio": 6.91,
+      "pass": true
+    },
+    {
+      "fg": "primary-text",
+      "bg": "bg",
+      "min": 4.5,
+      "ratio": 9.29,
+      "pass": true
+    },
+    {
+      "fg": "primary-text",
+      "bg": "surface",
+      "min": 4.5,
+      "ratio": 8.48,
+      "pass": true
+    },
+    {
+      "fg": "on-primary",
+      "bg": "primary",
+      "min": 4.5,
+      "ratio": 8.18,
+      "pass": true
+    },
+    {
+      "fg": "on-accent",
+      "bg": "accent",
+      "min": 4.5,
+      "ratio": 11.58,
+      "pass": true
+    },
+    {
+      "fg": "on-highlight",
+      "bg": "highlight",
+      "min": 4.5,
+      "ratio": 7.79,
+      "pass": true
+    },
+    {
+      "fg": "on-panel",
+      "bg": "panel",
+      "min": 4.5,
+      "ratio": 13.49,
+      "pass": true
+    },
+    {
+      "fg": "on-gradient",
+      "bg": "gradient-start",
+      "min": 4.5,
+      "ratio": 13.24,
+      "pass": true
+    },
+    {
+      "fg": "on-gradient",
+      "bg": "gradient-end",
+      "min": 4.5,
+      "ratio": 13.49,
+      "pass": true
+    },
+    {
+      "fg": "on-danger",
+      "bg": "danger",
+      "min": 4.5,
+      "ratio": 9.38,
+      "pass": true
+    },
+    {
+      "fg": "success",
+      "bg": "surface",
+      "min": 4.5,
+      "ratio": 9.43,
+      "pass": true
+    },
+    {
+      "fg": "danger",
+      "bg": "surface",
+      "min": 4.5,
+      "ratio": 8.57,
+      "pass": true
+    },
+    {
+      "fg": "success",
+      "bg": "success-bg",
+      "min": 4.5,
+      "ratio": 6.84,
+      "pass": true
+    },
+    {
+      "fg": "danger",
+      "bg": "danger-bg",
+      "min": 4.5,
+      "ratio": 7.46,
+      "pass": true
+    },
+    {
+      "fg": "warning",
+      "bg": "warning-bg",
+      "min": 4.5,
+      "ratio": 8.15,
+      "pass": true
+    },
+    {
+      "fg": "info",
+      "bg": "info-bg",
+      "min": 4.5,
+      "ratio": 5.69,
+      "pass": true
+    },
+    {
+      "fg": "neutral",
+      "bg": "neutral-bg",
+      "min": 4.5,
+      "ratio": 5.87,
+      "pass": true
+    },
+    {
+      "fg": "chart-1",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 6.94,
+      "pass": true
+    },
+    {
+      "fg": "chart-2",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 7.54,
+      "pass": true
+    },
+    {
+      "fg": "chart-3",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 8.63,
+      "pass": true
+    },
+    {
+      "fg": "chart-4",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 5.93,
+      "pass": true
+    },
+    {
+      "fg": "chart-ref",
+      "bg": "surface",
+      "min": 3,
+      "ratio": 6.91,
+      "pass": true
+    },
+    {
+      "fg": "focus",
+      "bg": "bg",
+      "min": 3,
+      "ratio": 8.18,
       "pass": true
     }
   ]

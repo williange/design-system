@@ -8,6 +8,7 @@
    Os breakpoints sm a 2xl são os mesmos do Tailwind; 3xl, 4xl e 5xl são novos. Em 4xl e 5xl a página cresce por zoom (1,5x e 2x). */
 
 @theme {
+  --breakpoint-xs: 30rem;
   --breakpoint-sm: 40rem;
   --breakpoint-md: 48rem;
   --breakpoint-lg: 64rem;
@@ -60,6 +61,7 @@
   --color-chart-2: var(--ds-color-chart-2);
   --color-chart-3: var(--ds-color-chart-3);
   --color-chart-4: var(--ds-color-chart-4);
+  --color-chart-ref: var(--ds-color-chart-ref);
   --color-gradient-start: var(--ds-color-gradient-start);
   --color-gradient-end: var(--ds-color-gradient-end);
   --color-on-gradient: var(--ds-color-on-gradient);
@@ -67,11 +69,15 @@
   --font-display: var(--ds-font-display);
   --font-sans: var(--ds-font-body);
   --font-num: var(--ds-font-num);
+  --font-serif: var(--ds-font-serif);
   --radius-sm: var(--ds-radius-sm);
   --radius-md: var(--ds-radius-md);
   --radius-lg: var(--ds-radius-lg);
   --radius-xl: var(--ds-radius-xl);
   --radius-pill: var(--ds-radius-pill);
+  --text-display: var(--ds-type-display-size);
+  --text-display--line-height: var(--ds-type-display-line);
+  --text-display--font-weight: var(--ds-type-display-weight);
   --text-title: var(--ds-type-title-size);
   --text-title--line-height: var(--ds-type-title-line);
   --text-title--font-weight: var(--ds-type-title-weight);

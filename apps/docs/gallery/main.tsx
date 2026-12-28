@@ -20,16 +20,18 @@ import * as Dados from '../src/Dados.stories';
 import * as Marcas from '../src/Marcas.stories';
 import * as Responsivo from '../src/Responsivo.stories';
 
+import * as Sites from '../src/Sites.stories';
+
 type Mod = Record<string, any>;
 const GROUPS: { title: string; mod: Mod }[] = [
   { title: 'Layout responsivo', mod: Responsivo }, { title: 'Base', mod: Base }, { title: 'Formulários', mod: Formularios }, { title: 'Retorno e estado', mod: Retorno }, { title: 'Estrutura', mod: Estrutura },
-  { title: 'Navegação', mod: Navegacao }, { title: 'Padrões dos apps', mod: Padroes }, { title: 'Dados, tempo e mídia', mod: Dados }, { title: 'Marca Pista', mod: Marcas },
+  { title: 'Navegação', mod: Navegacao }, { title: 'Padrões dos apps', mod: Padroes }, { title: 'Dados, tempo e mídia', mod: Dados }, { title: 'Sites e painéis (0.3)', mod: Sites }, { title: 'Marca Pista', mod: Marcas },
   { title: 'Temas lado a lado', mod: Temas }, { title: 'Fundamentos (tokens)', mod: Fundamentos },
 ];
 const slug = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const STORIES = GROUPS.flatMap((g) => Object.entries(g.mod).filter(([k, v]) => k !== 'default' && v && typeof v.render === 'function')
   .map(([k, v]) => ({ group: g.title, name: (v.name as string) ?? k, id: slug(g.title + '-' + ((v.name as string) ?? k)), render: v.render })));
-const LABEL: Record<ThemeName, string> = { somar: 'Somar', pista: 'Pista', prateleira: 'Prateleira' };
+const LABEL: Record<ThemeName, string> = { somar: 'Somar', pista: 'Pista', prateleira: 'Prateleira', casal: 'Casal', casa: 'Casa' };
 
 type St = { app: ThemeName; mode: 'light' | 'dark' };
 // ?app=pista&mode=dark fixa o tema (link direto, testes). ?bare=1 tira a moldura: cada história ocupa a tela toda (teste de 320px a 4K).

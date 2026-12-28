@@ -1,6 +1,6 @@
 {
   "name": "@williange/tokens",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Tokens de design (primitivos + semântica) com um tema por app, claro e escuro.",
   "type": "module",
   "sideEffects": [

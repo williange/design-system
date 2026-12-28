@@ -77,9 +77,9 @@ export const Tipografia: S = {
         <Head title="Tipografia" sub={`Título em ${t.font.display}, texto em ${t.font.body}, números em ${t.font.num} com algarismos tabulares.`} />
         <div style={{ marginTop: 24, display: 'grid', gap: 20 }}>
           {roles.map(([role, v]) => (
-            <div key={role} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 10rem) minmax(0, 1fr)', gap: 16, alignItems: 'baseline', overflowWrap: 'anywhere', borderBottom: '1px solid var(--ds-color-line)', paddingBottom: 12 }}>
+            <div key={role} className="ds-type-row">
               <div className="ds-meta"><strong>{role}</strong><br />{v.size}/{v.line} no celular, cresce na tela larga · {v.weight}{isProvisional(app, mode, `type-${role}-size`) && <> · <span className="ds-badge">provisório</span></>}</div>
-              <div style={{ fontFamily: `var(--ds-type-${role}-family)`, fontSize: `var(--ds-type-${role}-size)`, lineHeight: `var(--ds-type-${role}-line)`, fontWeight: `var(--ds-type-${role}-weight)` as any, textTransform: role === 'eyebrow' ? 'uppercase' : undefined, letterSpacing: role === 'eyebrow' ? '0.06em' : undefined }}>
+              <div style={{ fontFamily: `var(--ds-type-${role}-family)`, fontSize: `var(--ds-type-${role}-size)`, lineHeight: `var(--ds-type-${role}-line)`, fontWeight: `var(--ds-type-${role}-weight)` as any, textTransform: role === 'eyebrow' ? 'uppercase' : undefined, letterSpacing: role === 'eyebrow' ? '0.06em' : undefined, overflowWrap: 'anywhere' }}>
                 {role === 'eyebrow' ? 'Próxima etapa' : 'Saldo do mês: R$ 3.284,90'}
               </div>
             </div>

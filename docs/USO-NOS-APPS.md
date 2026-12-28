@@ -34,7 +34,7 @@ pnpm add recharts            # só se usar @williange/ui/charts
    ganha dos componentes e apaga fundo e espaçamento de botões e campos. */
 @layer theme, base, ds-ui, components, utilities;
 
-@import "@williange/tokens/css/somar.css";      /* somar | pista | prateleira */
+@import "@williange/tokens/css/somar.css";      /* somar | pista | prateleira | casal | casa */
 @import "@williange/ui/styles.css";
 
 /* Com Tailwind v4, adicione também (utilitários bg-primary, text-ink, rounded-md…): */
@@ -100,14 +100,36 @@ Dinheiro em formulário: guarde centavos (inteiro). `CurrencyInput`, `EditableTa
 
 React Native: só os tokens (`import { getTheme } from '@williange/tokens'`). Os componentes são só pra web.
 
-## 3c. Responsivo, de 320px a 4K (0.3)
+## 3c. Trocar componentes locais dos sites (0.3)
+
+Os sites guardam as peças que faltavam em `src/pendente-ds/`. Na 0.3:
+
+| Era local no site | Agora no `@williange/ui` |
+|---|---|
+| Menu lateral, barra do topo, navegação do celular | `Sidebar` (grupos, `current`, `linkAs`), `AppHeader`, `MobileNav` (gaveta; `{(close) => <Sidebar onNavigate={close} />}`), tudo junto em `AppShell` |
+| Abas embaixo (homepage) | `BottomTabs` (abas de conteúdo, fixas embaixo abaixo de 1024px, pílulas no topo acima). Pra trocar de página, `NavBar variant="bottom"` |
+| Barra de navegação do site e abertura com foto | `AppHeader variant="overlay"` por cima de `Hero` (`image`, `eyebrow`, `serif`, `size`) |
+| Medidor | `Gauge` (`bands` com tom e palavra, `target`) |
+| Tabela densa que vira lista no celular | `ResponsiveTable` (`primary` vira o título do cartão, `hideOnList`, `stackAt`) |
+| Gráfico de várias linhas com série tracejada | `LineChart` com `series[].dashed` e `color: 'chart-ref'`; linha de corte com `reference` |
+| Barras + linha | `ComboChart` (`bars` e `lines`) |
+| Lista de barras, barra de progresso, controle deslizante | já na 0.2: `BarList`, `ProgressBar`, `Slider` |
+| Linha do tempo, galeria em colunas, grade de fotos | `Timeline` (`layout="side"`, `headingLevel`), `MasonryGallery`, `PhotoGrid` (lightbox com setas) |
+| Tile de app com status, ícones do tempo | `AppTile` (`status` online/offline/degraded/unknown), `WeatherIcon` + `weatherFromWmo(code, isDay)` ou `weatherFromHA(state)` |
+| Tamanho display, fonte serif, cor de série de referência, trilho, largura do menu | `--ds-type-display-*` / `.ui-display`, `--ds-font-serif` / `.ui-serif`, `--ds-color-chart-ref`, `--ds-size-track`, `--ds-size-sidebar` |
+| Tema próprio | `@williange/tokens/css/casal.css` (site do casal) e `casa.css` (homepage). Valores provisórios: troque em `packages/tokens/src/themes/` quando escolher a identidade |
+| Ajustes locais: tabela do gráfico esticando a página, `Select` sem valor vazio | corrigidos: pode tirar o contorno local; `Select` aceita `{ value: '', label: 'Todas' }` e devolve `""` |
+
+## 3d. Responsivo, de 320px a 4K (0.4)
 
 | Largura | Breakpoint | O que muda sozinho |
 |---|---|---|
-| < 640 | (base) | Uma coluna; tabela vira cartões; diálogo vira folha de baixo; toast no topo |
+| < 480 | (base) | Celular pequeno: lista de lançamentos e passos mais compactos |
+| 480 | `xs` | Celular grande |
+| < 640 | até `sm` | Uma coluna; tabela vira cartões; diálogo vira folha de baixo; toast no topo |
 | 640 | `sm` | Grades em 2 colunas onde cabe |
 | 768 | `md` | Navegação do AppHeader volta pra mesma linha |
-| 1024 | `lg` | (sem toque) controles compactos de 36px |
+| 1024 | `lg` | Menu lateral do `AppShell` aparece; `BottomTabs` sobem pro topo |
 | 1280 / 1536 | `xl` / `2xl` | Títulos já no máximo (cresceram ~25% desde 375) |
 | 1920 | `3xl` | Conteúdo de 1200 → 1440px; corpo do texto +1px |
 | 2560 | `4xl` | Página inteira com zoom 1,5x (fica como numa tela de 1707px) |
@@ -126,14 +148,14 @@ React Native: só os tokens (`import { getTheme } from '@williange/tokens'`). Os
 ```md
 ## Design system
 
-Este app usa o design system `williange/design-system` (pacotes `@williange/tokens` e `@williange/ui`, tema `<somar|pista|prateleira>`).
+Este app usa o design system `williange/design-system` (pacotes `@williange/tokens` e `@williange/ui`, tema `<somar|pista|prateleira|casal|casa>`).
 
 - Use os componentes de `@williange/ui` (e `@williange/ui/charts` pra gráficos) antes de escrever um componente próprio.
-- Se algo não existir no design system, crie no repo `williange/design-system` (componente em `packages/ui`, com história no Storybook nos três temas e teste) e depois use aqui. Não crie a versão local.
+- Se algo não existir no design system, crie no repo `williange/design-system` (componente em `packages/ui`, com história no Storybook em todos os temas e teste) e depois use aqui. Não crie a versão local.
 - Nenhuma cor, raio, espaço ou fonte fixa no app: só tokens (`var(--ds-*)` ou as classes Tailwind do `theme.css`).
 - Estado nunca só por cor: ícone ou palavra junto (`Badge`, sinal +/− nos valores).
-- Gráficos: séries em `chart-1..4`; `success`/`danger` só pra entrada, saída e estouro.
-- Responsivo: página com `Container` + `Grid` + `PageHeader`; breakpoints só os dos tokens (sm 640 … 5xl 3840); sem escala ou zoom próprio pra tela grande (o design system já dá zoom 1,5x em 2560 e 2x em 3840); nada de `100vw` em largura.
+- Gráficos: séries em `chart-1..4`, referência (meta, plano) em `chart-ref` tracejada; `success`/`danger` só pra entrada, saída e estouro.
+- Responsivo: página com `Container` + `Grid` + `PageHeader`; breakpoints só os dos tokens (xs 480, sm 640 … 5xl 3840); sem escala ou zoom próprio pra tela grande (o design system já dá zoom 1,5x em 2560 e 2x em 3840); nada de `100vw` em largura.
 - Guia de instalação e uso: `docs/USO-NOS-APPS.md` no repo do design system.
 ```
 
@@ -141,6 +163,6 @@ Este app usa o design system `williange/design-system` (pacotes `@williange/toke
 
 1. Branch no `williange/design-system`.
 2. Componente em `packages/ui/src/components/`, exportado em `src/index.ts`, estilo em `src/styles.css` só com `var(--ds-*)` (o teste trava cor fixa).
-3. História em `apps/docs/src/*.stories.tsx` (o teste das histórias roda em 3 temas × 2 modos com axe) e teste em `packages/ui/test/`.
-4. Se faltar token, o token entra em `packages/tokens` nos três temas.
+3. História em `apps/docs/src/*.stories.tsx` (o teste das histórias roda em todos os temas × 2 modos com axe) e teste em `packages/ui/test/`.
+4. Se faltar token, o token entra em `packages/tokens` em todos os temas (e o tema novo entra em `ds.config.json`).
 5. `pnpm changeset` (minor pra componente novo, patch pra correção), PR, merge. O workflow abre o PR de versão; ao mergear esse, publica.

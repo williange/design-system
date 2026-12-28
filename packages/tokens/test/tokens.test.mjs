@@ -58,7 +58,7 @@ test('preset Tailwind v3 aponta pras variáveis', async () => {
 
 test('layout: breakpoints iguais aos do Tailwind (sm a 2xl), containers e clamp fluido', async () => {
   const { breakpoints, containers, media, fluid, themes } = await import(path.join(pkg, 'dist/ts/index.js'));
-  assert.deepEqual(breakpoints, { sm: 640, md: 768, lg: 1024, xl: 1280, '2xl': 1536, '3xl': 1920, '4xl': 2560, '5xl': 3840 });
+  assert.deepEqual(breakpoints, { xs: 480, sm: 640, md: 768, lg: 1024, xl: 1280, '2xl': 1536, '3xl': 1920, '4xl': 2560, '5xl': 3840 });
   assert.equal(containers.content, 1200);
   assert.equal(media.md, '(min-width: 48rem)');
   assert.equal(fluid['space-gutter'].min, 16);

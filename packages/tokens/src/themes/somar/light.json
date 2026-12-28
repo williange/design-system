@@ -168,6 +168,14 @@
         "$value": "{color.cinza.500}"
       }
     },
+    "chart-ref": {
+      "$value": "{color.somar.petroleo.500}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
     "gradient": {
       "start": {
         "$value": "{color.somar.petroleo.900}",

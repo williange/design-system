@@ -9,6 +9,14 @@
     },
     "num": {
       "$value": "{fontFamily.inter}"
+    },
+    "serif": {
+      "$value": "{fontFamily.fraunces}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
     }
   },
   "weight": {
@@ -47,6 +55,38 @@
     }
   },
   "type": {
+    "display": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{fontSize.48}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "line": {
+        "$type": "dimension",
+        "$value": "{lineHeight.52}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{fontWeight.bold}"
+      },
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.display}"
+      },
+      "stretch": {
+        "$type": "other",
+        "$value": "100%"
+      }
+    },
     "title": {
       "size": {
         "$type": "dimension",

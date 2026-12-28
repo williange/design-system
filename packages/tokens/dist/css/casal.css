@@ -1,0 +1,216 @@
+/* Gerado por @williange/tokens (scripts/build.mjs). Não edite: mude src/ e rode pnpm build. */
+/* Tema casal. Claro por padrão; escuro pelo sistema ou com data-theme="dark" no <html>. */
+:root {
+  --ds-space-0: 0px;
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 20px;
+  --ds-space-6: 24px;
+  --ds-space-8: 32px;
+  --ds-space-10: 40px;
+  --ds-space-12: 48px;
+  --ds-space-16: 64px;
+  --ds-space-gutter: clamp(1rem, 0.25rem + 3.75vw, 4rem);
+  --ds-space-section: clamp(1.5rem, 1rem + 2.5vw, 4rem);
+  --ds-size-touch: 44px;
+  --ds-size-touch-compact: 36px;
+  --ds-size-track: 8px;
+  --ds-size-sidebar: 264px;
+  --ds-breakpoint-xs: 480px;
+  --ds-breakpoint-sm: 640px;
+  --ds-breakpoint-md: 768px;
+  --ds-breakpoint-lg: 1024px;
+  --ds-breakpoint-xl: 1280px;
+  --ds-breakpoint-2xl: 1536px;
+  --ds-breakpoint-3xl: 1920px;
+  --ds-breakpoint-4xl: 2560px;
+  --ds-breakpoint-5xl: 3840px;
+  --ds-container-narrow: 640px;
+  --ds-container-content: 1200px;
+  --ds-container-wide: 1600px;
+  --ds-container-prose: 68ch;
+  --ds-viewport-min: 320px;
+  --ds-viewport-max: 1920px;
+  --ds-viewport-ultra: 3840px;
+  --ds-zoom-4xl: 1.5;
+  --ds-zoom-5xl: 2;
+  --ds-duration-fast: 120ms;
+  --ds-duration-base: 200ms;
+  --ds-duration-slow: 320ms;
+  --ds-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ds-easing-enter: cubic-bezier(0, 0, 0, 1);
+  --ds-easing-exit: cubic-bezier(0.3, 0, 1, 1);
+}
+@media (width >= 120rem) {
+  :root {
+    --ds-container-content: 1440px;
+    --ds-container-wide: 1840px;
+  }
+}
+@media (width >= 160rem) {
+  :root:not([data-zoom="off"]) {
+    zoom: 1.5;
+  }
+}
+@media (width >= 240rem) {
+  :root:not([data-zoom="off"]) {
+    zoom: 2;
+  }
+}
+:root, [data-app="casal"] {
+  color-scheme: light;
+  --ds-color-bg: #fffbf7;
+  --ds-color-surface: #f8f1ec;
+  --ds-color-surface-raised: #ffffff;
+  --ds-color-ink: #2a1e21;
+  --ds-color-ink-muted: #6b5a55;
+  --ds-color-line: #e3d5cb;
+  --ds-color-primary: #8c2f45;
+  --ds-color-on-primary: #ffffff;
+  --ds-color-primary-text: #8c2f45;
+  --ds-color-accent: #ecc98a;
+  --ds-color-on-accent: #2a1e21;
+  --ds-color-highlight: #f6e4e4;
+  --ds-color-on-highlight: #74243a;
+  --ds-color-panel: #3d1d26;
+  --ds-color-on-panel: #f8f1ec;
+  --ds-color-success: #1f7a4d;
+  --ds-color-success-bg: #e3f2ea;
+  --ds-color-danger: #a8323e;
+  --ds-color-danger-bg: #f9e3e5;
+  --ds-color-on-danger: #ffffff;
+  --ds-color-warning: #8a5a00;
+  --ds-color-warning-bg: #fbf0d9;
+  --ds-color-info: #2457c5;
+  --ds-color-info-bg: #e4ecfb;
+  --ds-color-neutral: #6b5a55;
+  --ds-color-neutral-bg: #efe5dd;
+  --ds-color-chart-1: #2457c5;
+  --ds-color-chart-2: #7347c9;
+  --ds-color-chart-3: #1b84a8;
+  --ds-color-chart-4: #7b8594;
+  --ds-color-chart-ref: #6b5a55;
+  --ds-color-gradient-start: #8c2f45;
+  --ds-color-gradient-end: #74243a;
+  --ds-color-on-gradient: #ffffff;
+  --ds-color-focus: #8c2f45;
+  --ds-font-display: Fraunces, Georgia, "Times New Roman", serif;
+  --ds-font-body: "Nunito Sans", system-ui, sans-serif;
+  --ds-font-num: "Nunito Sans", system-ui, sans-serif;
+  --ds-font-serif: Fraunces, Georgia, "Times New Roman", serif;
+  --ds-weight-display: 800;
+  --ds-weight-body: 400;
+  --ds-weight-strong: 700;
+  --ds-radius-sm: 8px;
+  --ds-radius-md: 12px;
+  --ds-radius-lg: 18px;
+  --ds-radius-xl: 28px;
+  --ds-radius-pill: 999px;
+  --ds-type-display-size: 48px;
+  --ds-type-display-line: 52px;
+  --ds-type-display-weight: 800;
+  --ds-type-display-family: Fraunces, Georgia, "Times New Roman", serif;
+  --ds-type-display-stretch: 100%;
+  --ds-type-title-size: clamp(1.75rem, 1.596rem + 0.6573vw, 2.1875rem);
+  --ds-type-title-line: clamp(2.125rem, 1.9269rem + 0.8451vw, 2.6875rem);
+  --ds-type-title-weight: 800;
+  --ds-type-title-family: Fraunces, Georgia, "Times New Roman", serif;
+  --ds-type-title-stretch: 100%;
+  --ds-type-section-size: clamp(1.125rem, 1.059rem + 0.2817vw, 1.3125rem);
+  --ds-type-section-line: clamp(1.5rem, 1.412rem + 0.3756vw, 1.75rem);
+  --ds-type-section-weight: 800;
+  --ds-type-section-family: Fraunces, Georgia, "Times New Roman", serif;
+  --ds-type-section-stretch: 100%;
+  --ds-type-body-size: clamp(1rem, 0.875rem + 0.1563vw, 1.0625rem);
+  --ds-type-body-line: clamp(1.5rem, 1.25rem + 0.3125vw, 1.625rem);
+  --ds-type-body-weight: 400;
+  --ds-type-body-family: "Nunito Sans", system-ui, sans-serif;
+  --ds-type-meta-size: clamp(0.8125rem, 0.6875rem + 0.1563vw, 0.875rem);
+  --ds-type-meta-line: clamp(1.125rem, 1rem + 0.1563vw, 1.1875rem);
+  --ds-type-meta-weight: 400;
+  --ds-type-meta-family: "Nunito Sans", system-ui, sans-serif;
+  --ds-type-eyebrow-size: clamp(0.75rem, 0.625rem + 0.1563vw, 0.8125rem);
+  --ds-type-eyebrow-line: clamp(1rem, 0.875rem + 0.1563vw, 1.0625rem);
+  --ds-type-eyebrow-weight: 700;
+  --ds-type-eyebrow-family: "Nunito Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]), [data-app="casal"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ds-color-bg: #150f11;
+    --ds-color-surface: #21181b;
+    --ds-color-surface-raised: #2c2124;
+    --ds-color-ink: #f3e9e6;
+    --ds-color-ink-muted: #b8a6a2;
+    --ds-color-line: #43333a;
+    --ds-color-primary: #eb94a0;
+    --ds-color-on-primary: #241318;
+    --ds-color-primary-text: #f2a7b1;
+    --ds-color-accent: #ecc98a;
+    --ds-color-on-accent: #241318;
+    --ds-color-highlight: #3b2e18;
+    --ds-color-on-highlight: #ecc98a;
+    --ds-color-panel: #2c161d;
+    --ds-color-on-panel: #f3e9e6;
+    --ds-color-success: #6fd39b;
+    --ds-color-success-bg: #163a2c;
+    --ds-color-danger: #ff9aa5;
+    --ds-color-danger-bg: #3d1d22;
+    --ds-color-on-danger: #241318;
+    --ds-color-warning: #f2c46b;
+    --ds-color-warning-bg: #3a2e14;
+    --ds-color-info: #7aa2ff;
+    --ds-color-info-bg: #1a2a4d;
+    --ds-color-neutral: #b8a6a2;
+    --ds-color-neutral-bg: #2c2124;
+    --ds-color-chart-1: #7aa2ff;
+    --ds-color-chart-2: #b59cff;
+    --ds-color-chart-3: #5cc4e6;
+    --ds-color-chart-4: #8e98a8;
+    --ds-color-chart-ref: #b8a6a2;
+    --ds-color-gradient-start: #3d1d26;
+    --ds-color-gradient-end: #2c161d;
+    --ds-color-on-gradient: #f3e9e6;
+    --ds-color-focus: #eb94a0;
+  }
+}
+:root[data-theme="dark"], [data-app="casal"][data-theme="dark"] {
+  color-scheme: dark;
+  --ds-color-bg: #150f11;
+  --ds-color-surface: #21181b;
+  --ds-color-surface-raised: #2c2124;
+  --ds-color-ink: #f3e9e6;
+  --ds-color-ink-muted: #b8a6a2;
+  --ds-color-line: #43333a;
+  --ds-color-primary: #eb94a0;
+  --ds-color-on-primary: #241318;
+  --ds-color-primary-text: #f2a7b1;
+  --ds-color-accent: #ecc98a;
+  --ds-color-on-accent: #241318;
+  --ds-color-highlight: #3b2e18;
+  --ds-color-on-highlight: #ecc98a;
+  --ds-color-panel: #2c161d;
+  --ds-color-on-panel: #f3e9e6;
+  --ds-color-success: #6fd39b;
+  --ds-color-success-bg: #163a2c;
+  --ds-color-danger: #ff9aa5;
+  --ds-color-danger-bg: #3d1d22;
+  --ds-color-on-danger: #241318;
+  --ds-color-warning: #f2c46b;
+  --ds-color-warning-bg: #3a2e14;
+  --ds-color-info: #7aa2ff;
+  --ds-color-info-bg: #1a2a4d;
+  --ds-color-neutral: #b8a6a2;
+  --ds-color-neutral-bg: #2c2124;
+  --ds-color-chart-1: #7aa2ff;
+  --ds-color-chart-2: #b59cff;
+  --ds-color-chart-3: #5cc4e6;
+  --ds-color-chart-4: #8e98a8;
+  --ds-color-chart-ref: #b8a6a2;
+  --ds-color-gradient-start: #3d1d26;
+  --ds-color-gradient-end: #2c161d;
+  --ds-color-on-gradient: #f3e9e6;
+  --ds-color-focus: #eb94a0;
+}

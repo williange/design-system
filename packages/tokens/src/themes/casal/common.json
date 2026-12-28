@@ -1,0 +1,374 @@
+{
+  "font": {
+    "$type": "fontFamily",
+    "display": {
+      "$value": "{fontFamily.fraunces}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "body": {
+      "$value": "{fontFamily.nunitoSans}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "num": {
+      "$value": "{fontFamily.nunitoSans}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "serif": {
+      "$value": "{fontFamily.fraunces}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    }
+  },
+  "weight": {
+    "$type": "fontWeight",
+    "display": {
+      "$value": "{fontWeight.extrabold}"
+    },
+    "body": {
+      "$value": "{fontWeight.regular}"
+    },
+    "strong": {
+      "$value": "{fontWeight.bold}"
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": {
+      "$value": "{radiusScale.8}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "md": {
+      "$value": "{radiusScale.12}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "lg": {
+      "$value": "{radiusScale.18}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "xl": {
+      "$value": "{radiusScale.28}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "pill": {
+      "$value": "{radiusScale.pill}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    }
+  },
+  "type": {
+    "display": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{fontSize.48}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "line": {
+        "$type": "dimension",
+        "$value": "{lineHeight.52}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{fontWeight.extrabold}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.display}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "stretch": {
+        "$type": "other",
+        "$value": "100%",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      }
+    },
+    "title": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{fontSize.28}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio",
+            "fluid": {
+              "max": "35px",
+              "from": "375px",
+              "to": "1440px"
+            }
+          }
+        }
+      },
+      "line": {
+        "$type": "dimension",
+        "$value": "{lineHeight.34}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{fontWeight.extrabold}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.display}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "stretch": {
+        "$type": "other",
+        "$value": "100%",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      }
+    },
+    "section": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{fontSize.18}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio",
+            "fluid": {
+              "max": "21px",
+              "from": "375px",
+              "to": "1440px"
+            }
+          }
+        }
+      },
+      "line": {
+        "$type": "dimension",
+        "$value": "{lineHeight.24}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{fontWeight.extrabold}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.display}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "stretch": {
+        "$type": "other",
+        "$value": "100%",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      }
+    },
+    "body": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{fontSize.16}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio",
+            "fluid": {
+              "max": "17px",
+              "from": "1280px",
+              "to": "1920px"
+            }
+          }
+        }
+      },
+      "line": {
+        "$type": "dimension",
+        "$value": "{lineHeight.24}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{fontWeight.regular}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.body}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      }
+    },
+    "meta": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{fontSize.13}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio",
+            "fluid": {
+              "max": "14px",
+              "from": "1280px",
+              "to": "1920px"
+            }
+          }
+        }
+      },
+      "line": {
+        "$type": "dimension",
+        "$value": "{lineHeight.18}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{fontWeight.regular}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.body}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      }
+    },
+    "eyebrow": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{fontSize.12}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio",
+            "fluid": {
+              "max": "13px",
+              "from": "1280px",
+              "to": "1920px"
+            }
+          }
+        }
+      },
+      "line": {
+        "$type": "dimension",
+        "$value": "{lineHeight.16}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{fontWeight.bold}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "family": {
+        "$type": "fontFamily",
+        "$value": "{font.body}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      }
+    }
+  }
+}

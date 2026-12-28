@@ -16,6 +16,8 @@
 .ds-table { border-collapse: collapse; width: 100%; max-width: 760px; font-size: var(--ds-type-meta-size); }
 .ds-table th, .ds-table td { text-align: left; padding: var(--ds-space-2) var(--ds-space-3); border-bottom: 1px solid var(--ds-color-line); }
 .ds-table td.num { font-variant-numeric: tabular-nums; text-align: right; }
+.ds-type-row { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); overflow-wrap: anywhere; gap: var(--ds-space-4); align-items: baseline; border-bottom: 1px solid var(--ds-color-line); padding-bottom: var(--ds-space-3); }
+@media (width < 40rem) { .ds-type-row { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-1); } }
 .ds-card { background: var(--ds-color-surface); border: 1px solid var(--ds-color-line); border-radius: var(--ds-radius-lg); padding: var(--ds-space-5); }
 .ds-btn { min-height: var(--ds-size-touch); padding: 0 var(--ds-space-5); border: 0; border-radius: var(--ds-radius-md); font: inherit; font-weight: var(--ds-weight-strong); cursor: pointer;
   background: var(--ds-color-primary); color: var(--ds-color-on-primary); transition: transform var(--ds-duration-fast) var(--ds-easing-standard); }

@@ -70,6 +70,14 @@
     "touch-compact": {
       "$value": "36px",
       "$description": "Altura de controle compacto (botão sm). Só com mouse: em tela de toque os componentes sobem pra size.touch."
+    },
+    "track": {
+      "$value": "8px",
+      "$description": "Altura do trilho de barras (ProgressBar, BarList, Gauge fino)"
+    },
+    "sidebar": {
+      "$value": "264px",
+      "$description": "Largura do menu lateral (Sidebar/AppShell)"
     }
   },
   "fontSize": {
@@ -118,7 +126,13 @@
     "44": {
       "$value": "44px"
     },
-    "$type": "dimension"
+    "$type": "dimension",
+    "48": {
+      "$value": "48px"
+    },
+    "56": {
+      "$value": "56px"
+    }
   },
   "lineHeight": {
     "14": {
@@ -160,7 +174,13 @@
     "48": {
       "$value": "48px"
     },
-    "$type": "dimension"
+    "$type": "dimension",
+    "52": {
+      "$value": "52px"
+    },
+    "60": {
+      "$value": "60px"
+    }
   },
   "radiusScale": {
     "0": {

@@ -15,7 +15,7 @@ const contrast = JSON.parse(read('json/contrast.json'));
 const css = read('css/all.css');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const data = JSON.stringify({ themes, themeNames, meta, contrast, breakpoints, containers, fluid, zoom, largeScreen }).replace(/</g, '\\u003c');
-const LABEL = { somar: 'Somar', pista: 'Pista (ANAC)', prateleira: 'Prateleira (estoque)' };
+const LABEL = { somar: 'Somar', pista: 'Pista (ANAC)', prateleira: 'Prateleira (estoque)', casal: 'Casal (site do casal)', casa: 'Casa (homepage)' };
 
 const html = `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -25,7 +25,7 @@ const html = `<!DOCTYPE html>
 <title>Design system dos apps: tokens</title>
 <meta name="claude:search" content="Prévia dos tokens de um design system com um tema por app, cada um em claro e escuro. Troque o app e o modo no topo e veja cores semânticas, contraste WCAG, tipografia, espaçamento e raio aplicados numa tela de exemplo. Parecido com uma página de Storybook ou um guia de estilo.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Nunito+Sans:wght@400;600;700&family=Archivo:wdth,wght@62..125,700..800&family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Nunito+Sans:wght@400;600;700&family=Archivo:wdth,wght@62..125,700..800&family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..700&family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..600&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 ${css}
 *{box-sizing:border-box;min-width:0}

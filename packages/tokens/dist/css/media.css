@@ -1,6 +1,8 @@
 /* Gerado por @williange/tokens (scripts/build.mjs). Não edite: mude src/ e rode pnpm build. */
 /* Precisa de PostCSS (postcss-custom-media / preset-env) ou Lightning CSS com customMedia. Sem isso, copie as queries.
    Ex.: @import "@williange/tokens/css/media.css";  @media (--ds-md) { ... } */
+@custom-media --ds-xs (min-width: 30rem);
+@custom-media --ds-below-xs (width < 30rem);
 @custom-media --ds-sm (min-width: 40rem);
 @custom-media --ds-below-sm (width < 40rem);
 @custom-media --ds-md (min-width: 48rem);

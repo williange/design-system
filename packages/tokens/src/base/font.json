@@ -50,6 +50,21 @@
         "Menlo",
         "monospace"
       ]
+    },
+    "fraunces": {
+      "$value": [
+        "Fraunces",
+        "Georgia",
+        "Times New Roman",
+        "serif"
+      ]
+    },
+    "spaceGrotesk": {
+      "$value": [
+        "Space Grotesk",
+        "system-ui",
+        "sans-serif"
+      ]
     }
   },
   "fontWeight": {

@@ -33,6 +33,7 @@ module.exports = {
         "chart-2": "var(--ds-color-chart-2)",
         "chart-3": "var(--ds-color-chart-3)",
         "chart-4": "var(--ds-color-chart-4)",
+        "chart-ref": "var(--ds-color-chart-ref)",
         "gradient-start": "var(--ds-color-gradient-start)",
         "gradient-end": "var(--ds-color-gradient-end)",
         "on-gradient": "var(--ds-color-on-gradient)",
@@ -41,7 +42,8 @@ module.exports = {
       "fontFamily": {
         "display": "var(--ds-font-display)",
         "sans": "var(--ds-font-body)",
-        "num": "var(--ds-font-num)"
+        "num": "var(--ds-font-num)",
+        "serif": "var(--ds-font-serif)"
       },
       "borderRadius": {
         "sm": "var(--ds-radius-sm)",
@@ -51,6 +53,13 @@ module.exports = {
         "pill": "var(--ds-radius-pill)"
       },
       "fontSize": {
+        "display": [
+          "var(--ds-type-display-size)",
+          {
+            "lineHeight": "var(--ds-type-display-line)",
+            "fontWeight": "var(--ds-type-display-weight)"
+          }
+        ],
         "title": [
           "var(--ds-type-title-size)",
           {
@@ -98,13 +107,18 @@ module.exports = {
       },
       "minHeight": {
         "touch": "var(--ds-size-touch)",
-        "touch-compact": "var(--ds-size-touch-compact)"
+        "touch-compact": "var(--ds-size-touch-compact)",
+        "track": "var(--ds-size-track)",
+        "sidebar": "var(--ds-size-sidebar)"
       },
       "minWidth": {
         "touch": "var(--ds-size-touch)",
-        "touch-compact": "var(--ds-size-touch-compact)"
+        "touch-compact": "var(--ds-size-touch-compact)",
+        "track": "var(--ds-size-track)",
+        "sidebar": "var(--ds-size-sidebar)"
       },
       "screens": {
+        "xs": "480px",
         "3xl": "1920px",
         "4xl": "2560px",
         "5xl": "3840px"

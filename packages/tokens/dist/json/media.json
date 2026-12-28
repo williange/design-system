@@ -1,4 +1,6 @@
 {
+  "xs": "(min-width: 30rem)",
+  "below-xs": "(width < 30rem)",
   "sm": "(min-width: 40rem)",
   "below-sm": "(width < 40rem)",
   "md": "(min-width: 48rem)",

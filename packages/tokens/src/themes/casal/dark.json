@@ -1,0 +1,289 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": {
+      "$value": "{color.casal.noite.950}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "surface": {
+      "$value": "{color.casal.noite.850}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "surface-raised": {
+      "$value": "{color.casal.noite.800}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "ink": {
+      "$value": "{color.casal.noite.100}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "ink-muted": {
+      "$value": "{color.casal.noite.400}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "line": {
+      "$value": "{color.casal.noite.700}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "primary": {
+      "$value": "{color.casal.vinho.350}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "on-primary": {
+      "$value": "{color.casal.vinho.950}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "primary-text": {
+      "$value": "{color.casal.vinho.300}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "accent": {
+      "$value": "{color.casal.dourado.300}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "on-accent": {
+      "$value": "{color.casal.vinho.950}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "highlight": {
+      "$value": "{color.casal.dourado.900}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "on-highlight": {
+      "$value": "{color.casal.dourado.300}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "panel": {
+      "$value": "{color.casal.vinho.850}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "on-panel": {
+      "$value": "{color.casal.noite.100}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "success": {
+      "$value": "{color.somar.verde.300}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "success-bg": {
+      "$value": "{color.somar.verde.900}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "danger": {
+      "$value": "{color.somar.vermelho.300}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "danger-bg": {
+      "$value": "{color.somar.vermelho.900}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "on-danger": {
+      "$value": "{color.casal.vinho.950}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "warning": {
+      "$value": "{color.ambar.300}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "warning-bg": {
+      "$value": "{color.ambar.900}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "info": {
+      "$value": "{color.azul.300}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "info-bg": {
+      "$value": "{color.azul.900}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "neutral": {
+      "$value": "{color.casal.noite.400}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "neutral-bg": {
+      "$value": "{color.casal.noite.800}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "chart": {
+      "1": {
+        "$value": "{color.azul.300}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "2": {
+        "$value": "{color.violeta.300}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "3": {
+        "$value": "{color.ciano.300}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "4": {
+        "$value": "{color.cinza.400}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      }
+    },
+    "chart-ref": {
+      "$value": "{color.casal.noite.400}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "gradient": {
+      "start": {
+        "$value": "{color.casal.vinho.800}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      },
+      "end": {
+        "$value": "{color.casal.vinho.850}",
+        "$extensions": {
+          "ds": {
+            "status": "provisorio"
+          }
+        }
+      }
+    },
+    "on-gradient": {
+      "$value": "{color.casal.noite.100}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    },
+    "focus": {
+      "$value": "{color.casal.vinho.350}",
+      "$extensions": {
+        "ds": {
+          "status": "provisorio"
+        }
+      }
+    }
+  }
+}
