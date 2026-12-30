@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { CheckboxGroup, CurrencyInput, Field, FileInput, FilterChips, RadioGroup, Slider, Textarea, ToggleGroup } from '@williange/ui';
+import { Button, CheckboxGroup, CurrencyInput, DecimalInput, MoneyInput, QuantityStepper, Field, FileInput, FilterChips, RadioGroup, Slider, Textarea, ToggleGroup } from '@williange/ui';
 import { useState } from 'react';
 
 const meta: Meta = { title: 'Componentes/Formulários' };
@@ -80,3 +80,36 @@ export const Arquivo: StoryObj = {
     </div>
   ),
 };
+
+function ControlesNumericos() {
+  const [taxa, setTaxa] = useState<string | null>('0.123456');
+  const [valor, setValor] = useState<string | null>('1250.50');
+  const [quantidade, setQuantidade] = useState<string | null>('1.25');
+  const [enviado, setEnviado] = useState('');
+  return (
+    <form style={col} onSubmit={(e) => {
+      e.preventDefault();
+      const data = new FormData(e.currentTarget);
+      setEnviado(`Taxa ${data.get('taxa')} · valor ${data.get('valor')} · quantidade ${data.get('quantidade')}`);
+    }}>
+      <h1 className="ds-h1">Campos numéricos exatos</h1>
+      <Field label="Taxa de conversão" required hint="Até 6 casas, sem arredondamento.">
+        <DecimalInput name="taxa" value={taxa} onValueChange={setTaxa} precision={6} min="0" />
+      </Field>
+      <Field label="Valor em reais" required hint="Aceita 1234,56 ou R$ 1.234,56.">
+        <MoneyInput name="valor" value={valor} onValueChange={setValor} allowNegative />
+      </Field>
+      <Field label="Quantidade de farinha" hint="De 0 a 5 kg; ajuste de 0,25. Use +/− ou as setas do teclado.">
+        <QuantityStepper name="quantidade" value={quantidade} onValueChange={setQuantidade} precision={2} min="0" max="5" step="0.25" suffix="kg"
+          decrementLabel="Diminuir farinha" incrementLabel="Aumentar farinha" />
+      </Field>
+      <Field label="Quantidade bloqueada" hint="O valor permanece visível, mas não é editável.">
+        <QuantityStepper disabled defaultValue="2" precision={0} />
+      </Field>
+      <Button type="submit">Conferir valores</Button>
+      <p className="ds-meta" aria-live="polite">{enviado || 'Os dados são exemplos e ficam no navegador.'}</p>
+    </form>
+  );
+}
+/** Entrada decimal textual, dinheiro e quantidade com limite; todos preservam a precisão na API. */
+export const Numericos: StoryObj = { name: 'DecimalInput, MoneyInput e QuantityStepper', render: () => <ControlesNumericos /> };

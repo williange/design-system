@@ -5,7 +5,7 @@ Componentes React em cima dos primitivos Radix, estilizados **só** pelos tokens
 | Grupo | Componentes |
 |---|---|
 | Base | `Button` (primary, secondary, ghost, danger, inverse, inverse-outline; sm/md/lg; `loading`, `asChild`), `Field` (rótulo + dica + erro), `Input` (prefixo/sufixo), `Select`, `Checkbox` (com indeterminado), `Switch`, `Badge` (neutral, success, warning, danger, info, brand) |
-| Formulários | `CurrencyInput` (reais → centavos, aceita 1.234,56), `Textarea` (contador, cresce), `CheckboxGroup` e `RadioGroup` (list ou card com certa/errada), `ToggleGroup` (segmented ou chips, único ou múltiplo, opção "Todas"), `FilterChips`, `Slider`, `FileInput` (arrastar, limite de tamanho) |
+| Formulários | `DecimalInput`, `MoneyInput`, `QuantityStepper` (decimais exatos), `CurrencyInput` (reais → centavos, aceita 1.234,56), `Textarea` (contador, cresce), `CheckboxGroup` e `RadioGroup` (list ou card com certa/errada), `ToggleGroup` (segmented ou chips, único ou múltiplo, opção "Todas"), `FilterChips`, `Slider`, `FileInput` (arrastar, limite de tamanho) |
 | Retorno e estado | `Alert` (inline, banner, fixo), `ProgressBar` (brand, goal, budget com "passou X%", linha de corte), `StatusList` + `StatusItem` (Em dia, Atenção, Falta), `KeyValueList`, `Amount` (+/− com cor), `Skeleton`, `Avatar`, `AvatarGroup` |
 | Estrutura | `Card` (surface, raised, panel), `Dialog` (folha de baixo no celular), `Tabs` (line, pill), `ToastProvider` + `useToast`, `Tooltip`, `Disclosure`, `Accordion` + `AccordionItem` |
 | Navegação | `AppHeader`, `NavBar` (tabs, pills, bottom; `linkAs` pro Link do Next.js; `aria-current`), `Steps`, `NumberGrid` (mapa de questões), `ColorModeToggle` + `useColorMode` + `colorModeScript` |
@@ -44,6 +44,40 @@ import { BarChart } from '@williange/ui/charts';
 ```
 
 Todo `.js` sai com `"use client"` no topo, então funciona importado direto de um Server Component.
+
+## Controles numéricos exatos
+
+`DecimalInput`, `MoneyInput` e `QuantityStepper` usam **strings decimais canônicas**, não números de ponto flutuante: `"1234.56"`, `"-0.125"` ou `null` (vazio). O controle mostra a vírgula decimal e formata milhares ao sair do campo, mantendo a precisão. A API aceita somente valores/limites canônicos com ponto decimal.
+
+```tsx
+import { DecimalInput, Field, MoneyInput, QuantityStepper } from '@williange/ui';
+import { useState } from 'react';
+
+function ExemploNumerico() {
+  const [taxa, setTaxa] = useState<string | null>('0.123456');
+  const [reais, setReais] = useState<string | null>('1250.50');
+  const [kg, setKg] = useState<string | null>('1.25');
+  return <>
+    <Field label="Taxa de conversão" required>
+      <DecimalInput value={taxa} onValueChange={setTaxa} precision={6} min="0" name="taxa" />
+    </Field>
+    <Field label="Valor em reais">
+      <MoneyInput value={reais} onValueChange={setReais} allowNegative name="valor" />
+    </Field>
+    <Field label="Quantidade em kg" hint="Passo de 0,25 kg; use os botões ou as setas.">
+      <QuantityStepper value={kg} onValueChange={setKg} precision={2}
+        min="0" max="5" step="0.25" suffix="kg"
+        incrementLabel="Aumentar farinha" decrementLabel="Diminuir farinha" />
+    </Field>
+  </>;
+}
+```
+
+- `precision`: máximo de casas decimais, de 0 a 18 (padrão 6); sem arredondamento. `minimumFractionDigits` define só a apresentação. `MoneyInput` usa duas casas e aceita colar um prefixo R$. Não equivale a `CurrencyInput`: o último continua com a API legada em centavos inteiros.
+- Digitação pt-BR: `1.234,56`, `1234,56` e `1234.56` valem o mesmo. Um único ponto com três algarismos após ele, como `1.234`, é ambíguo e fica inválido (use `1234` ou `1,234`). Agrupamentos malformados, expoentes, casas a mais ou negativos sem `allowNegative` não passam.
+- Limites `min`/`max` em strings canônicas. Quantidade começa em `min` (padrão `"0"`) se não houver valor inicial. Botões e setas ↑/↓ aplicam o passo exato a um valor válido; não arredondam, não ultrapassam limites, nem inventam valor se vazio/inválido. Customize os rótulos dos botões em listas. `disabled` e `readOnly` bloqueiam os ajustes.
+- `onValueChange` só recebe valores válidos; em uso controlado, atualize o estado sincronicamente. Rascunho inválido fica visível, com mensagem associada ao campo, sem substituir o último valor válido. `onValidationChange` entrega `{ valid: true, value }` ou `{ valid: false, reason, message }` (inclusive mudanças externas), útil para bloquear ações personalizadas. Um formulário HTML com `name` recebe o valor canônico no FormData; a validação nativa impede envio inválido, e campos inválidos/desabilitados não entram no FormData. Para ações fora do formulário, confira `valid` antes de usar o estado.
+- `Field` mantém label, dica, obrigatoriedade e erro externo associados ao controle visível. Use `aria-label` em controles sem `Field`. Valores muito grandes continuam precisos: até 80 algarismos, sem conversão para JS Number. Utilize `parseDecimalInput`, `validateDecimalValue`, `formatDecimal` e `stepDecimal` quando necessário fora dos componentes.
 
 ## Regras embutidas
 

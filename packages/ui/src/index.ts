@@ -22,6 +22,8 @@ export { EmptyState, type EmptyStateProps } from './components/EmptyState';
 export { Textarea, CurrencyInput, CheckboxGroup, RadioGroup, ToggleGroup, FilterChips, Slider, FileInput,
   type TextareaProps, type CurrencyInputProps, type CheckboxGroupProps, type ChoiceOption, type RadioGroupProps, type RadioOption,
   type ToggleGroupProps, type ToggleOption, type SliderProps, type FileInputProps } from './components/Forms';
+export { DecimalInput, MoneyInput, QuantityStepper, type DecimalInputProps, type MoneyInputProps, type QuantityStepperProps } from './components/NumericInputs';
+export { parseDecimalInput, validateDecimalValue, formatDecimal, stepDecimal, type DecimalValue, type DecimalOptions, type DecimalError, type DecimalValidation } from './lib/decimal';
 // Retorno e estado
 export { Alert, ProgressBar, StatusList, StatusItem, KeyValueList, Amount, Skeleton, Avatar, AvatarGroup,
   type AlertProps, type AlertTone, type ProgressBarProps, type ProgressTone, type ItemStatus, type StatusItemProps, type KeyValueItem, type KeyValueListProps,
