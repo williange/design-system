@@ -1,5 +1,14 @@
 # @williange/ui
 
+## 0.4.0
+
+### Minor Changes
+
+- `EditableTable`: modo opt-in de edição por linha (`editMode="row"`), com rascunho explícito, adicionar/editar/salvar/cancelar, mensagens de validação, foco do teclado e empilhamento responsivo. O modo imediato anterior permanece compatível.
+- `DecimalInput`, `MoneyInput` e `QuantityStepper`: texto decimal canônico com precisão exata, formato pt-BR, validação de valores ambíguos, limites, estados de erro, integração de formulário e controles de incremento/decremento acessíveis. `CurrencyInput` mantém a API anterior de centavos.
+- Correção de contraste em hover do botão primário e tipagem de ícone do AppTile; mantém tokens 0.3.0.
+- Novos exemplos e testes de galeria em Chromium, Firefox e WebKit.
+
 ## 0.3.1
 
 ### Patch Changes
