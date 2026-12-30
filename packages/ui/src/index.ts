@@ -34,7 +34,7 @@ export { AppHeader, NavBar, Disclosure, Accordion, AccordionItem, TransactionLis
   type StepsProps, type StepItem, type NumberGridProps, type GridItemStatus, type SourceListProps, type SourceItem } from './components/Layout';
 // Dados, tempo e mídia
 export { ShareBar, BarList, EditableTable, TicketCard, Countdown, useCountdown, formatClock, daysUntil, SpeechPlayer, ColorModeToggle, useColorMode, colorModeScript,
-  type ShareBarProps, type ShareItem, type BarListProps, type BarListItem, type EditableTableProps, type EditableColumn, type TicketCardProps,
+  type ShareBarProps, type ShareItem, type BarListProps, type BarListItem, type EditableTableProps, type EditableColumn, type EditableCellEditorContext, type TicketCardProps,
   type CountdownProps, type UseCountdown, type SpeechPlayerProps, type ColorMode, type ColorModeToggleProps } from './components/Data';
 // 0.3: layout de site/painel, dados e fotos
 export { Sidebar, MobileNav, AppShell, Hero, BottomTabs,

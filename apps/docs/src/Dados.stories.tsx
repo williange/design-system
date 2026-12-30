@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { BarList, Button, Card, CardDescription, CardHeader, CardTitle, Countdown, daysUntil, EditableTable, formatBRL, ShareBar, SpeechPlayer, StatCard, TicketCard, useCountdown } from '@williange/ui';
+import { Badge, BarList, Button, Card, CardDescription, CardHeader, CardTitle, Countdown, daysUntil, EditableTable, formatBRL, ShareBar, SpeechPlayer, StatCard, TicketCard, useCountdown } from '@williange/ui';
 import { BarChart } from '@williange/ui/charts';
 import { pistaIcons } from '@williange/ui/brands/pista';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { CATEGORIAS, SIMULADOS } from './samples';
 
 const meta: Meta = { title: 'Componentes/Dados, tempo e mídia' };
@@ -69,6 +69,32 @@ function Tabela() {
 }
 /** Tabela de campos com adicionar e remover linha. Controlada: o app guarda as linhas. */
 export const TabelaEditavel: StoryObj = { name: 'EditableTable', render: () => <Tabela /> };
+
+/** Exemplo sintético; edição explícita, valores persistem só após Salvar. */
+type Amostra = { id: string; item: string; qtd: number | null; valor: number | null; mes: string; status: string };
+function TabelaPorLinha(){
+  const [rows,setRows]=useState<Amostra[]>([
+    {id:'demo-1',item:'Kit de demonstração',qtd:2.5,valor:123456,mes:'2027-01',status:'pronto'},
+    {id:'demo-2',item:'Amostra azul',qtd:1,valor:4500,mes:'2027-02',status:'pendente'}
+  ]);
+  const next=useRef(3);
+  return <div style={{display:'grid',gap:16,minWidth:0,maxWidth:1100}}>
+    <h1 className="ds-h1">EditableTable por linha</h1>
+    <p className="ds-meta">Amostras fictícias. Edite ou adicione uma linha, confirme em Salvar ou descarte em Cancelar. Em telas estreitas, os campos viram cartões com rótulos. Enter salva nos campos de texto; Esc cancela.</p>
+    <EditableTable<Amostra> caption="Amostras de demonstração" rows={rows} onRowsChange={setRows}
+      editMode="row" newRow={()=>({id:'demo-'+next.current++,item:'',qtd:null,valor:null,mes:'',status:'pendente'})}
+      addLabel="Adicionar amostra" minRows={1}
+      columns={[
+        {key:'item',header:'Amostra',required:true,placeholder:'Nome da amostra'},
+        {key:'qtd',header:'Quantidade',type:'number',min:0,step:'any',required:true,width:'9rem'},
+        {key:'valor',header:'Valor',type:'currency',min:0,required:true,width:'10rem'},
+        {key:'mes',header:'Mês',type:'month',width:'9rem'},
+        {key:'status',header:'Situação',type:'select',required:true,width:'9rem',options:[{value:'pronto',label:'Pronto'},{value:'pendente',label:'Pendente'}],renderCell:r=><Badge tone={r.status==='pronto'?'success':'warning'}>{r.status==='pronto'?'Pronto':'Pendente'}</Badge>},
+      ]}
+      footer={{qtd:rows.reduce((n,r)=>n+(r.qtd??0),0),valor:formatBRL(rows.reduce((n,r)=>n+(r.valor??0),0)/100)}}/>
+  </div>;
+}
+export const TabelaPorLinhaEditavel: StoryObj = {name:'EditableTable: edição por linha',render:()=> <TabelaPorLinha/>};
 
 /** Degradê do tema com texto em `on-gradient` (corrige o painel claro do Pista) e botões `inverse`. */
 export const Cartoes: StoryObj = {
