@@ -27,3 +27,41 @@ jobs:
           name: gallery-browser-screenshots
           path: apps/docs/browser-screenshots
           if-no-files-found: ignore
+  component-browsers:
+    name: Components (${{ matrix.engine }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm --filter @williange/ui typecheck
+      - run: pnpm gallery
+      - run: pnpm --filter @williange/docs exec playwright install --with-deps ${{ matrix.engine }}
+      - name: Editable table
+        run: pnpm --filter @williange/docs exec node test/editable-table-browser.mjs
+        env:
+          DS_EDITABLE_ENGINES: ${{ matrix.engine }}
+          DS_BROWSER_SCREENSHOTS: browser-components-screenshots
+      - name: Decimal, money and quantity controls
+        run: pnpm --filter @williange/docs exec node test/numeric-browser.mjs
+        env:
+          DS_BROWSERS: ${{ matrix.engine }}
+          DS_NUMERIC_SCREENSHOTS: browser-components-screenshots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: component-screenshots-${{ matrix.engine }}
+          path: apps/docs/browser-components-screenshots
+          if-no-files-found: ignore
