@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from 'react';
 import { cn } from '../lib/cn';
 import { formatBRL, formatNumber, formatPercent } from '../lib/format';
-import { MonitorIcon, MoonIcon, PlayIcon, PlusIcon, StopIcon, SunIcon, TrashIcon } from '../lib/icons';
+import { MonitorIcon, MoonIcon, PlayIcon, StopIcon, SunIcon } from '../lib/icons';
 import { Button } from './Button';
-import { CurrencyInput, ToggleGroup } from './Forms';
-import { Select } from './Select';
+import { ToggleGroup } from './Forms';
 
 type Tone = 'chart-1' | 'chart-2' | 'chart-3' | 'chart-4' | 'success' | 'danger' | 'warning' | 'info' | 'neutral' | 'primary' | 'accent' | 'ink';
 const SEQ: Tone[] = ['chart-1', 'chart-2', 'chart-3', 'chart-4'];
@@ -95,90 +94,8 @@ export function BarList({ title, description, items, max, target, format = forma
   );
 }
 
-/* ---------------------------------------------------------------- EditableTable */
-
-export interface EditableColumn<R> {
-  key: keyof R & string;
-  header: string;
-  /** `text`, `number`, `currency` (centavos, aceita 1.234,56), `select` ou `date`. */
-  type?: 'text' | 'number' | 'currency' | 'select' | 'date';
-  options?: { value: string; label: string }[];
-  placeholder?: string;
-  /** Largura (CSS), ex.: "8rem". */
-  width?: string;
-  required?: boolean;
-}
-export interface EditableTableProps<R extends { id: string }> {
-  /** Título da tabela (caption) — também dá nome aos campos: "Valor, linha 2". */
-  caption: ReactNode;
-  columns: EditableColumn<R>[];
-  rows: R[];
-  onRowsChange: (rows: R[]) => void;
-  /** Linha nova vazia (com id único). Sem ela, não há botão de adicionar. */
-  newRow?: () => R;
-  addLabel?: string;
-  /** Mínimo de linhas (não deixa remover abaixo disso). */
-  minRows?: number;
-  /** Linha de total embaixo, por coluna. */
-  footer?: Partial<Record<keyof R & string, ReactNode>>;
-  className?: string;
-}
-/** Tabela de campos editáveis com adicionar e remover linhas (ex.: rendimentos, dependentes, bens). Controlada. */
-export function EditableTable<R extends { id: string }>({ caption, columns, rows, onRowsChange, newRow, addLabel = 'Adicionar linha', minRows = 0, footer, className }: EditableTableProps<R>) {
-  const capText = typeof caption === 'string' ? caption : 'Tabela';
-  const set = (i: number, key: keyof R, v: unknown) => onRowsChange(rows.map((r, j) => (j === i ? { ...r, [key]: v } : r)));
-  const add = () => newRow && onRowsChange([...rows, newRow()]);
-  const remove = (i: number) => onRowsChange(rows.filter((_, j) => j !== i));
-  return (
-    <div className={cn('ui-etable', className)}>
-      <div className="ui-table-wrap" tabIndex={0} role="region" aria-label={capText}>
-        <table className="ui-table ui-etable__table">
-          <caption className="ui-table__caption">{caption}</caption>
-          <thead>
-            <tr>
-              {columns.map((c) => <th key={c.key} scope="col" style={{ width: c.width }} className={c.type === 'currency' || c.type === 'number' ? 'ui-num' : undefined}>{c.header}{c.required && <span className="ui-label__req" aria-hidden="true"> *</span>}</th>)}
-              <th scope="col" className="ui-etable__actions"><span className="ui-sr-only">Ações</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.length === 0 && <tr><td colSpan={columns.length + 1} className="ui-etable__empty">Nenhuma linha ainda.</td></tr>}
-            {rows.map((r, i) => (
-              <tr key={r.id}>
-                {columns.map((c) => {
-                  const name = `${c.header}, linha ${i + 1}`;
-                  const v = r[c.key] as unknown;
-                  return (
-                    <td key={c.key}>
-                      {c.type === 'currency' ? (
-                        <CurrencyInput aria-label={name} value={(v as number | null) ?? null} onValueChange={(x) => set(i, c.key, x)} required={c.required} />
-                      ) : c.type === 'select' ? (
-                        <Select aria-label={name} options={c.options ?? []} value={(v as string) ?? ''} onValueChange={(x) => set(i, c.key, x)} placeholder={c.placeholder ?? 'Escolha'} />
-                      ) : (
-                        <input className="ui-input" aria-label={name} type={c.type === 'number' ? 'number' : c.type === 'date' ? 'date' : 'text'}
-                          inputMode={c.type === 'number' ? 'decimal' : undefined} placeholder={c.placeholder} required={c.required}
-                          value={(v as string | number | undefined) ?? ''}
-                          onChange={(e) => set(i, c.key, c.type === 'number' ? (e.target.value === '' ? null : Number(e.target.value)) : e.target.value)} />
-                      )}
-                    </td>
-                  );
-                })}
-                <td className="ui-etable__actions">
-                  <button type="button" className="ui-icon-btn" aria-label={`Remover linha ${i + 1}`} disabled={rows.length <= minRows} onClick={() => remove(i)}><TrashIcon /></button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-          {footer && (
-            <tfoot>
-              <tr>{columns.map((c, j) => (j === 0 && footer[c.key] == null ? <th key={c.key} scope="row">Total</th> : <td key={c.key} className={c.type === 'currency' || c.type === 'number' ? 'ui-num' : undefined}>{footer[c.key]}</td>))}<td /></tr>
-            </tfoot>
-          )}
-        </table>
-      </div>
-      {newRow && <Button variant="secondary" size="sm" onClick={add} className="ui-etable__add"><PlusIcon aria-hidden="true" /> {addLabel}</Button>}
-    </div>
-  );
-}
+// Mantém o caminho interno e os exports anteriores compatíveis.
+export { EditableTable, type EditableTableProps, type EditableColumn, type EditableCellEditorContext } from './EditableTable';
 
 /* ---------------------------------------------------------------- TicketCard */
 

@@ -9,7 +9,7 @@ Componentes React em cima dos primitivos Radix, estilizados **só** pelos tokens
 | Retorno e estado | `Alert` (inline, banner, fixo), `ProgressBar` (brand, goal, budget com "passou X%", linha de corte), `StatusList` + `StatusItem` (Em dia, Atenção, Falta), `KeyValueList`, `Amount` (+/− com cor), `Skeleton`, `Avatar`, `AvatarGroup` |
 | Estrutura | `Card` (surface, raised, panel), `Dialog` (folha de baixo no celular), `Tabs` (line, pill), `ToastProvider` + `useToast`, `Tooltip`, `Disclosure`, `Accordion` + `AccordionItem` |
 | Navegação | `AppHeader`, `NavBar` (tabs, pills, bottom; `linkAs` pro Link do Next.js; `aria-current`), `Steps`, `NumberGrid` (mapa de questões), `ColorModeToggle` + `useColorMode` + `colorModeScript` |
-| Padrões | `StatCard`, `TransactionTable` (telas largas), `TransactionList` + `TransactionListItem` (celular, abre e fecha), `EmptyState`, `TicketCard` (degradê com canhoto), `EditableTable` (linhas de campos, adicionar e remover), `ShareBar` (partes de um total), `BarList` (barras horizontais com linha de corte), `Countdown` + `useCountdown`, `SpeechPlayer` (voz do navegador), `SourceList`, `CodeBlock` |
+| Padrões | `StatCard`, `TransactionTable` (telas largas), `TransactionList` + `TransactionListItem` (celular, abre e fecha), `EmptyState`, `TicketCard` (degradê com canhoto), `EditableTable` (edição imediata ou rascunho explícito por linha, responsiva), `ShareBar` (partes de um total), `BarList` (barras horizontais com linha de corte), `Countdown` + `useCountdown`, `SpeechPlayer` (voz do navegador), `SourceList`, `CodeBlock` |
 | Gráficos (`@williange/ui/charts`) | `BarChart` (agora com `orientation="horizontal"` e `reference`), `LineChart`, `DonutChart` (Recharts, opcional) |
 | Marca Pista (`@williange/ui/brands/pista`) | `PistaLogo`, `PistaMark`, `pistaIcons` (13 pictogramas: home, exam, routes, english, plan, timer, source, plane, book, chart, speaker, settings, ticket) |
 | Utilidades | `formatBRL`, `formatSignedBRL`, `formatNumber`, `formatPercent`, `formatDay`, `parseBRL`, `formatCentsInput`, `formatClock`, `daysUntil`, `cn`, `icons` |
@@ -59,3 +59,28 @@ Todo `.js` sai com `"use client"` no topo, então funciona importado direto de u
 `pnpm --filter @williange/ui test`: 114 testes (Vitest + Testing Library + axe): teclado (Select, Tabs, Switch, Esc no Dialog e foco de volta), ligações aria, regras de cor do StatCard e da tabela, tabela escondida dos gráficos, CSS sem cor fixa e com toda `var(--ds-*)` existente em todos os temas.
 `pnpm --filter @williange/docs test`: cada história do Storybook em todos os temas × claro/escuro com axe.
 Contraste fica nos testes de `@williange/tokens` (jsdom não calcula cor).
+
+
+### EditableTable: edição por linha
+
+O modo existente continua padrão (`editMode="immediate"`, alterações imediatas). Para edição explícita use `editMode="row"`: apenas Salvar emite a nova lista ao consumidor. Cancelar/Esc descartam o rascunho, nova linha não entra na lista ou total até confirmar. O consumidor possui `rows`, fornece um `id` único e estável e guarda os dados em `onRowsChange` (pode ser assíncrona; rejeição mantém o rascunho). `minRows` impede remoção abaixo do mínimo. Se um campo editável mudar externamente enquanto está em edição, o componente exige cancelar/reabrir para não substituir a versão mais recente.
+
+```tsx
+<EditableTable
+  editMode="row"
+  caption="Amostras"
+  rows={rows}
+  onRowsChange={setRows}
+  newRow={() => ({ id: crypto.randomUUID(), nome: "", qtd: null, valor: null, mes: "" })}
+  columns={[
+    { key: "nome", header: "Amostra", required: true },
+    { key: "qtd", header: "Quantidade", type: "number", min: 0, step: "any" },
+    { key: "valor", header: "Valor", type: "currency", required: true },
+    { key: "mes", header: "Mês", type: "month" },
+  ]}
+/>
+```
+
+- Os valores monetários da coluna `currency` são **centavos inteiros**; o rascunho textual inválido não salva o valor anterior. `number` usa um número JS (sem arredondamento explícito), não serve para precisão decimal arbitrária; `month` e `date` guardam strings ISO. `min/max/step` são nas unidades do valor (centavos para currency). `required`, limites e `validate(value,row)` dão erro por campo; `readOnly` e `renderCell(row)` exibem colunas, inclusive resultados e status. ID não é editável no modo por linha.
+- `renderEditor(ctx)` permite usar um componente controlado específico. Passe `id`, `label` (aria-label), `invalid`, `required`, `disabled`, `describedBy` (aria-describedby) e `onChange` ao controle focalizável. Se mantiver texto inválido internamente, chame `ctx.reportError(mensagem)` e limpe com `undefined` quando corrigir; não deixe a tabela salvar o último valor válido silenciosamente.
+- A tabela empilha os campos no contêiner até 720 px (`stackAt={480|560|720|false}`); não duplica os controles. Tab percorre os campos, Enter confirma a partir de campos de texto/número, Ctrl/Cmd+Enter confirma, Esc cancela, e o foco retorna à ação da linha. O Select aberto responde às próprias teclas primeiro. Use a galeria "EditableTable: edição por linha" para ver o comportamento nos temas.
