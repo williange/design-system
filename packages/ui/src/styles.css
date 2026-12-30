@@ -638,6 +638,64 @@
   .ui-etable__empty { color: var(--ds-color-ink-muted); text-align: center; padding: var(--ds-space-5); }
   .ui-icon-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
+  /* EditableTable: modo por linha. Um único conjunto de células/controles; sem clone oculto. */
+  .ui-etable--row { container-type: inline-size; width: 100%; min-width: 0; justify-items: stretch; }
+  .ui-etable--row .ui-etable__add { justify-self: start; }
+  .ui-etable--row .ui-etable__table { width: 100%; }
+  .ui-etable--row .ui-etable__table td, .ui-etable--row .ui-etable__table th { vertical-align: top; }
+  .ui-etable--row .ui-table__caption { padding-inline: var(--ds-space-2); }
+  .ui-etable--row .ui-etable__table thead th { white-space: normal; overflow-wrap: anywhere; }
+  .ui-etable--row .ui-etable__table .ui-input, .ui-etable--row .ui-etable__table .ui-select,
+  .ui-etable--row .ui-etable__table .ui-input-group { width: 100%; min-width: 0; }
+  .ui-etable--row .ui-etable__table .ui-select { min-height: 44px; }
+  .ui-etable--row .ui-etable__table .ui-input { min-height: 44px; }
+  .ui-etable--row .ui-etable__table .ui-input-group .ui-input { min-width: 0; }
+  .ui-etable--row .ui-etable__table .ui-num { white-space: normal; overflow-wrap: anywhere; }
+  .ui-etable--row .ui-etable__actions { width: auto; }
+  .ui-etable__buttons { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2); }
+  .ui-etable__editor { display: grid; gap: var(--ds-space-1); min-width: 0; }
+  .ui-etable__editor .ui-field__error { overflow-wrap: anywhere; }
+  .ui-etable__mobile-label { display: none; }
+  .ui-etable__value { overflow-wrap: anywhere; min-width: 0; }
+  .ui-etable--row [data-editing] { background: var(--ds-color-surface-raised); }
+  .ui-etable--row [role="alert"] { margin: 0; }
+  @container (max-width: 480px) {
+    .ui-etable--at-480 > .ui-table-wrap { overflow: visible; }
+    .ui-etable--at-480 .ui-etable__table, .ui-etable--at-480 .ui-etable__table tbody, .ui-etable--at-480 .ui-etable__table tfoot, .ui-etable--at-480 .ui-etable__table tr { display: block; width: 100%; }
+    .ui-etable--at-480 .ui-etable__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .ui-etable--at-480 .ui-table__caption { display: block; }
+    .ui-etable--at-480 .ui-etable__table tr { padding: var(--ds-space-3); border-bottom: 1px solid var(--ds-color-line); }
+    .ui-etable--at-480 .ui-etable__table td, .ui-etable--at-480 .ui-etable__table th { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--ds-space-2); padding: var(--ds-space-1) 0; border: 0; text-align: start; width: auto !important; }
+    .ui-etable--at-480 .ui-etable__table [data-editing] td { grid-template-columns: minmax(0, 1fr); }
+    .ui-etable--at-480 .ui-etable__mobile-label { display: block; color: var(--ds-color-ink-muted); font-family: var(--ds-font-body); font-size: var(--ds-type-meta-size); font-weight: var(--ds-weight-strong); overflow-wrap: anywhere; }
+    .ui-etable--at-480 .ui-etable__table .ui-etable__actions, .ui-etable--at-480 .ui-etable__table .ui-etable__empty { display: block; padding-top: var(--ds-space-2); }
+    .ui-etable--at-480 .ui-etable__table tfoot td:empty { display: none; }
+  }
+  @container (max-width: 560px) {
+    .ui-etable--at-560 > .ui-table-wrap { overflow: visible; }
+    .ui-etable--at-560 .ui-etable__table, .ui-etable--at-560 .ui-etable__table tbody, .ui-etable--at-560 .ui-etable__table tfoot, .ui-etable--at-560 .ui-etable__table tr { display: block; width: 100%; }
+    .ui-etable--at-560 .ui-etable__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .ui-etable--at-560 .ui-table__caption { display: block; }
+    .ui-etable--at-560 .ui-etable__table tr { padding: var(--ds-space-3); border-bottom: 1px solid var(--ds-color-line); }
+    .ui-etable--at-560 .ui-etable__table td, .ui-etable--at-560 .ui-etable__table th { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--ds-space-2); padding: var(--ds-space-1) 0; border: 0; text-align: start; width: auto !important; }
+    .ui-etable--at-560 .ui-etable__table [data-editing] td { grid-template-columns: minmax(0, 1fr); }
+    .ui-etable--at-560 .ui-etable__mobile-label { display: block; color: var(--ds-color-ink-muted); font-family: var(--ds-font-body); font-size: var(--ds-type-meta-size); font-weight: var(--ds-weight-strong); overflow-wrap: anywhere; }
+    .ui-etable--at-560 .ui-etable__table .ui-etable__actions, .ui-etable--at-560 .ui-etable__table .ui-etable__empty { display: block; padding-top: var(--ds-space-2); }
+    .ui-etable--at-560 .ui-etable__table tfoot td:empty { display: none; }
+  }
+  @container (max-width: 720px) {
+    .ui-etable--at-720 > .ui-table-wrap { overflow: visible; }
+    .ui-etable--at-720 .ui-etable__table, .ui-etable--at-720 .ui-etable__table tbody, .ui-etable--at-720 .ui-etable__table tfoot, .ui-etable--at-720 .ui-etable__table tr { display: block; width: 100%; }
+    .ui-etable--at-720 .ui-etable__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .ui-etable--at-720 .ui-table__caption { display: block; }
+    .ui-etable--at-720 .ui-etable__table tr { padding: var(--ds-space-3); border-bottom: 1px solid var(--ds-color-line); }
+    .ui-etable--at-720 .ui-etable__table td, .ui-etable--at-720 .ui-etable__table th { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--ds-space-2); padding: var(--ds-space-1) 0; border: 0; text-align: start; width: auto !important; }
+    .ui-etable--at-720 .ui-etable__table [data-editing] td { grid-template-columns: minmax(0, 1fr); }
+    .ui-etable--at-720 .ui-etable__mobile-label { display: block; color: var(--ds-color-ink-muted); font-family: var(--ds-font-body); font-size: var(--ds-type-meta-size); font-weight: var(--ds-weight-strong); overflow-wrap: anywhere; }
+    .ui-etable--at-720 .ui-etable__table .ui-etable__actions, .ui-etable--at-720 .ui-etable__table .ui-etable__empty { display: block; padding-top: var(--ds-space-2); }
+    .ui-etable--at-720 .ui-etable__table tfoot td:empty { display: none; }
+  }
+
   /* ---------- TicketCard ---------- */
   .ui-ticket { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-radius: var(--ds-radius-md); overflow: hidden; background: linear-gradient(135deg, var(--ds-color-gradient-start), var(--ds-color-gradient-end)); color: var(--ds-color-on-gradient); }
   .ui-ticket__main { display: grid; gap: var(--ds-space-2); padding: var(--ds-space-4) var(--ds-space-4); }
