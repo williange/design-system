@@ -174,7 +174,7 @@ export function AppTile({ name, icon, description, href, linkAs, status, statusL
   const L: ElementType = linkAs ?? (href ? 'a' : 'div');
   const ext = external && href ? { target: '_blank', rel: 'noreferrer noopener' } : {};
   return (
-    <L href={href} className={cn('ui-apptile', icon && 'ui-apptile--icon', href && 'ui-apptile--link', className)} {...ext} {...p}>
+    <L href={href} className={cn('ui-apptile', !!icon && 'ui-apptile--icon', href && 'ui-apptile--link', className)} {...ext} {...p}>
       {icon && <span className="ui-apptile__icon" aria-hidden="true">{icon}</span>}
       <span className="ui-apptile__text">
         <span className="ui-apptile__name">{name}{external && href && <span className="ui-sr-only"> (abre em nova aba)</span>}</span>
