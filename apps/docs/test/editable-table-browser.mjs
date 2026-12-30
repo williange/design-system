@@ -66,8 +66,12 @@ export async function checkEditableTable(page,base,{engine='chromium'}={}){
     await page.keyboard.press('Escape');await page.getByRole('listbox').waitFor({state:'hidden'});
     assert.equal(await nome.count(),1,label+' select escape should not cancel row');
     await select.focus();await page.keyboard.press('Enter');await page.getByRole('listbox').waitFor();
-    await page.keyboard.press('End');await page.keyboard.press('Enter');
+    await page.waitForFunction(()=>document.activeElement?.getAttribute('role')==='option');
+    await page.keyboard.press('End');
+    await page.waitForFunction(()=>document.activeElement?.textContent.includes('Pendente'));
+    await page.keyboard.press('Enter');
     await page.getByRole('listbox').waitFor({state:'hidden'});
+    assert.match(await select.textContent(),/Pendente/,label+' select keyboard value');
     await fits(page,story,label+' edited');
     if(screenshotDir&&(width===320||width===1440)&&mode==='light'){
       await nome.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(screenshotDir,'editable-row-'+engine+'-'+width+'.png')});
