@@ -94,6 +94,44 @@ describe('DecimalInput / MoneyInput', () => {
     expect(form.checkValidity()).toBe(true);
     expect(new FormData(form).get('numero')).toBe('10.02');
   });
+  it('não envia rascunho válido recusado/atrasado pelo consumidor controlado, nem reverte silenciosamente ao desfocar', () => {
+    const change=vi.fn(), validation=vi.fn();
+    const {rerender}=render(<form aria-label="Teste"><Field label="Valor"><MoneyInput value="1.00" name="valor"
+      onValueChange={change} onValidationChange={validation}/></Field></form>);
+    const form=screen.getByRole('form') as HTMLFormElement;
+    const field=screen.getByLabelText('Valor') as HTMLInputElement;
+    expect(new FormData(form).get('valor')).toBe('1.00');
+    fireEvent.change(field,{target:{value:'2,35'}});
+    expect(change).toHaveBeenLastCalledWith('2.35');
+    expect(validation).toHaveBeenLastCalledWith(expect.objectContaining({valid:false,reason:'uncommitted'}));
+    expect(new FormData(form).has('valor')).toBe(false);
+    expect(form.checkValidity()).toBe(false);
+    fireEvent.blur(field);
+    expect(field).toHaveValue('2,35');
+    expect(field).toHaveAccessibleDescription(/ainda não confirmado/);
+    rerender(<form aria-label="Teste"><Field label="Valor"><MoneyInput value="2.35" name="valor"
+      onValueChange={change} onValidationChange={validation}/></Field></form>);
+    expect(field).toHaveValue('2,35');
+    expect(form.checkValidity()).toBe(true);
+    expect(validation).toHaveBeenLastCalledWith({valid:true,value:'2.35'});
+    expect(new FormData(form).get('valor')).toBe('2.35');
+  });
+  it('aceita normalização de zeros sem perder o rascunho focado, e envia a string canônica do app', async () => {
+    function Demo(){
+      const [value,setValue]=useState<string|null>('1');
+      return <form aria-label="Teste"><DecimalInput aria-label="Valor" name="valor" value={value}
+        onValueChange={next=>setValue(next?.replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'') ?? null)}/></form>;
+    }
+    render(<Demo/>);
+    const form=screen.getByRole('form') as HTMLFormElement, field=screen.getByLabelText('Valor');
+    await userEvent.click(field);
+    fireEvent.change(field,{target:{value:'2,3500'}});
+    expect(field).toHaveValue('2,3500');
+    expect(form.checkValidity()).toBe(true);
+    expect(new FormData(form).get('valor')).toBe('2.35');
+    await userEvent.tab();
+    expect(field).toHaveValue('2,35');
+  });
   it('não reformata ao digitar, aceita moeda colada, negativa e mantém centavos exatos', async () => {
     const changed = vi.fn();
     render(<Field label="Valor em reais"><MoneyInput defaultValue="9007199254740993.01" allowNegative onValueChange={changed} /></Field>);

@@ -1,6 +1,6 @@
 /** Decimal values use a period (canonical text), never IEEE-754 numbers. */
 export type DecimalValue = string | null;
-export type DecimalError = 'required' | 'format' | 'ambiguous' | 'precision' | 'negative' | 'min' | 'max' | 'external';
+export type DecimalError = 'required' | 'format' | 'ambiguous' | 'precision' | 'negative' | 'min' | 'max' | 'external' | 'uncommitted';
 export type DecimalValidation =
   | { valid: true; value: DecimalValue }
   | { valid: false; reason: DecimalError; message: string };

@@ -26,6 +26,14 @@ export interface QuantityStepperProps extends DecimalInputProps {
   incrementLabel?: string;
 }
 
+// The canonical decimal string also carries scale. A parent may intentionally
+// normalize trailing zeros without changing the numerical value/caret.
+function sameDecimal(a: DecimalValue | undefined, b: DecimalValue | undefined) {
+  const strip = (v: string) => v.replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '');
+  return typeof a === 'string' && typeof b === 'string' ? strip(a) === strip(b) : a === b;
+}
+const uncommitted = { valid: false, reason: 'uncommitted', message: 'Valor ainda não confirmado. Revise ou aguarde a atualização.' } as const;
+
 interface NumericFieldProps extends DecimalInputProps {
   stepper?: { step: string; decrementLabel: string; incrementLabel: string };
   inputRef: ForwardedRef<HTMLInputElement>;
@@ -60,23 +68,30 @@ function NumericField({
   // replaces the old draft, including invalid drafts. A matching echo retains the caret.
   useEffect(() => {
     if (previous.current !== value) {
-      if (value !== lastEmitted.current) setDraft(null);
+      if (!sameDecimal(value, lastEmitted.current) || !focused) setDraft(null);
       previous.current = value;
       lastEmitted.current = undefined;
     }
-  }, [value]);
+  }, [value, focused]);
 
-  const result = draft === null ? validateDecimalValue(current, options) : parseDecimalInput(draft, options);
+  const committed = validateDecimalValue(current, options);
+  const result = draft === null ? committed : parseDecimalInput(draft, options);
+  const awaiting = (candidate: DecimalValidation) => controlled && candidate.valid && (!committed.valid || !sameDecimal(candidate.value, committed.value));
   const invalidExternal = !!invalid || ariaInvalid === true || ariaInvalid === 'true' || !!field?.invalid;
-  const errorMessage = result.valid ? (invalidExternal ? 'Confira o valor informado.' : '') : result.message;
-  const showError = !disabled && !result.valid && (touched || current != null || draft !== null);
+  const pending = awaiting(result);
+  // Never submit a draft that the application hasn't accepted, even if it parses.
+  const reported: DecimalValidation = !result.valid ? result
+    : pending ? uncommitted
+    : invalidExternal ? { valid: false, reason: 'external', message: 'Confira o valor informado.' }
+    : controlled && committed.valid ? committed : result;
+  const errorMessage = reported.valid ? '' : reported.message;
+  const showError = !disabled && !reported.valid && reported.reason !== 'external' && (touched || current != null || draft !== null);
   const mergedDescribedBy = [describedBy, showError ? errorId : null].filter(Boolean).join(' ') || undefined;
-  const reported: DecimalValidation = result.valid && invalidExternal ? { valid: false, reason: 'external', message: 'Confira o valor informado.' } : result;
   const resultKey = reported.valid ? `ok:${reported.value ?? ''}` : `${reported.reason}:${reported.message}`;
   const resultRef = useRef(reported);
   resultRef.current = reported;
   useEffect(() => { callback.current?.(resultRef.current); }, [resultKey]);
-  useEffect(() => { input.current?.setCustomValidity(disabled || readOnly ? '' : errorMessage); }, [errorMessage, disabled, readOnly]);
+  useEffect(() => { input.current?.setCustomValidity(disabled || readOnly ? '' : errorMessage); }, [errorMessage, resultKey, disabled, readOnly]);
 
   const assignRef = useCallback((node: HTMLInputElement | null) => {
     input.current = node;
@@ -91,8 +106,8 @@ function NumericField({
   }
 
   function nextValue(direction: 1 | -1) {
-    return stepper && !disabled && !readOnly && !invalidExternal && result.valid && result.value !== null
-      ? stepDecimal(result.value, stepper.step, direction, options) : null;
+    return stepper && !disabled && !readOnly && !invalidExternal && reported.valid && reported.value !== null
+      ? stepDecimal(reported.value, stepper.step, direction, options) : null;
   }
   const lower = nextValue(-1), upper = nextValue(1);
   function changeStep(next: string | null, direction?: 1 | -1) {
@@ -100,7 +115,7 @@ function NumericField({
     // The button may become disabled at a limit. Preserve a meaningful keyboard focus.
     if (direction && stepper && stepDecimal(next, stepper.step, direction, options) === null) input.current?.focus();
     setTouched(true);
-    setDraft(null);
+    setDraft(controlled ? formatDecimal(next, { grouping: false, minimumFractionDigits }) : null);
     emit(next);
   }
 
@@ -131,7 +146,7 @@ function NumericField({
       onBlur={(e) => {
         setFocused(false);
         setTouched(true);
-        if (result.valid) setDraft(null);
+        if (result.valid && !pending) setDraft(null);
         onBlur?.(e);
       }}
       onKeyDown={handleKey}
@@ -141,7 +156,7 @@ function NumericField({
         const parsed = parseDecimalInput(nextText, options);
         setTouched(true);
         setDraft(nextText);
-        e.currentTarget.setCustomValidity(parsed.valid ? (invalidExternal ? 'Confira o valor informado.' : '') : parsed.message);
+        e.currentTarget.setCustomValidity(!parsed.valid ? parsed.message : awaiting(parsed) ? uncommitted.message : invalidExternal ? 'Confira o valor informado.' : '');
         if (parsed.valid) emit(parsed.value);
       }}
     />
@@ -155,8 +170,8 @@ function NumericField({
           <Button variant="secondary" className="ui-quantity__button" aria-label={stepper.incrementLabel} disabled={upper === null} onClick={() => changeStep(upper, 1)}>+</Button>
         </div>
       ) : control}
-      {name && <input type="hidden" form={props.form} name={name} value={result.valid ? result.value ?? '' : ''} disabled={disabled || invalidExternal || !result.valid} />}
-      {showError && <p className="ui-field__error" id={errorId} role="alert">{!result.valid && result.message}</p>}
+      {name && <input type="hidden" form={props.form} name={name} value={reported.valid ? reported.value ?? '' : ''} disabled={disabled || !reported.valid} />}
+      {showError && <p className="ui-field__error" id={errorId} role="alert">{!reported.valid && reported.message}</p>}
     </div>
   );
 }

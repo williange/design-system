@@ -88,11 +88,20 @@ export async function checkNumericControls(page, base, engine = 'Chromium') {
     assert.equal(await plus.isDisabled(), true, context);
     assert.equal(await minus.isDisabled(), true, context);
     await quantity.fill('1,25');
+    await quantity.focus();
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    // The quantity '+' is followed by a disabled fieldset and this submit button.
+    assert.ok(await submit.evaluate(e=>e === document.activeElement && e.matches(':focus-visible')), `keyboard primary focus ${context}`);
+    const focusStyle = await submit.evaluate(e=>({style:getComputedStyle(e).outlineStyle,width:getComputedStyle(e).outlineWidth}));
+    assert.equal(focusStyle.style,'solid',context);
+    assert.ok(parseFloat(focusStyle.width)>=2,context);
     await page.mouse.move(0,0);
     const primaryColors = await submit.evaluate(e => ({ color: getComputedStyle(e).color, background: getComputedStyle(e).backgroundColor }));
     await submit.hover();
     assert.deepEqual(await submit.evaluate(e => ({ color: getComputedStyle(e).color, background: getComputedStyle(e).backgroundColor })), primaryColors, `primary hover contrast tokens ${context}`);
     assert.notEqual(await submit.evaluate(e => getComputedStyle(e).boxShadow), 'none', `primary hover feedback ${context}`);
+    assert.deepEqual(await submit.evaluate(e=>({style:getComputedStyle(e).outlineStyle,width:getComputedStyle(e).outlineWidth})),focusStyle,`hover preserves focus ${context}`);
     await submit.click();
     await story.getByText('Taxa 1234.500000 · valor -9007199254740993.01 · quantidade 1.25', { exact: true }).waitFor();
     assert.deepEqual(await submitted(), [['taxa','1234.500000'],['valor','-9007199254740993.01'],['quantidade','1.25']], context);
